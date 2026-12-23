@@ -1,0 +1,1429 @@
+{
+ "slug": "photos-steves-farewell-party",
+ "path": "/photos-steves-farewell-party",
+ "title": "Steve's Farewell Party",
+ "seo": {
+  "title": "Steve's Farewell Party | Kardia United Methodist Church",
+  "description": null,
+  "image": null
+ },
+ "sections": [
+  {
+   "id": "666924d7c50dba7b7f2840d9",
+   "type": "grid",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 13,
+     "desktop": 29
+    }
+   },
+   "blocks": [
+    {
+     "id": "9322e2c37ebe3ea3a97e",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h2 style=\"text-align:center\" class=\"fit\"><span class=\"c-black\">Pastor Steve’s Farewell Party</span></h2>",
+     "fit": true
+    },
+    {
+     "id": "934825890a9fdc2abb94",
+     "type": "gallery",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        29
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        3,
+        14
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1
+      }
+     },
+     "design": "slideshow",
+     "autoplay": true,
+     "autoplaySeconds": 3,
+     "controls": true,
+     "thumbnails": true,
+     "thumbnailHeight": 80,
+     "squareThumbs": true,
+     "images": [
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0023.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0023.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0021.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0021.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0018.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0018.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0022.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0022.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0024.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0024.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0026.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0026.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0028.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0028.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0027.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0027.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0029.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0029.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0032.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0032.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0030.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0030.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0019.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0019.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0034.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0034.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0033.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0033.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0031.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0031.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0035.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0035.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0037.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0037.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0036.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0036.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0039.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0039.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0038.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0038.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0043.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0043.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0046.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0046.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0053.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0053.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0054.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0054.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0055.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0055.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0056.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0056.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0058.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0058.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0057.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0057.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0059.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0059.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0061.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0061.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0060.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0060.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0062.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0062.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0063.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0063.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0064.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0064.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0065.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0065.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0066.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0066.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0067.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0067.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0069.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0069.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0070.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0070.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0071.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0071.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0068.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0068.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0073.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0073.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0072.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0072.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0074.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0074.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0076.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0076.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0075.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0075.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0077.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0077.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0078.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0078.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0079.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0079.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0080.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0080.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0082.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0082.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0083.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0083.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0081.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0081.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0086.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0086.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0085.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0085.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0087.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0087.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0088.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0088.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0089.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0089.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0090.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0090.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0099.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0099.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0040.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0040.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0050.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0050.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0091.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0091.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0092.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0092.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0097.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0097.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0094.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0094.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0098.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0098.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0100.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0100.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0105.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0105.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0106.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0106.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0108.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0108.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0110.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0110.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0113.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0113.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0115.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0115.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0116.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0116.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0119.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0119.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0122.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0122.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0124.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0124.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0126.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0126.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0129.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0129.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0139.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0139.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0144.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0144.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0133.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0133.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0147.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0147.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0153.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0153.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0149.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0149.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0154.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0154.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0158.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0158.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0157.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0157.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0162.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0162.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0164.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0164.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0167.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0167.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0174.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0174.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0172.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0172.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0176.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0176.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0183.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0183.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0187.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0187.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0185.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0185.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0189.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0189.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0184.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0184.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0191.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0191.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0194.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0194.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0195.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0195.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0197.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0197.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0207.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0207.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0199.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0199.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0201.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0201.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0208.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0208.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0216.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0216.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0212.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0212.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0209.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0209.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0218.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0218.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0220.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0220.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0222.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0222.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0226.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0226.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0235.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0235.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0229.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0229.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0231.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0231.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0232.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0232.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0238.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0238.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0241.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0241.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0244.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0244.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0243.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0243.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0246.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0246.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0247.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0247.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0251.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0251.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0256.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0256.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0254.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0254.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0262.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0262.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0266.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0266.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0268.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0268.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0270.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0270.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0271.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0271.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0278.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0278.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0277.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0277.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0273.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0273.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0280.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0280.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0283.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0283.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0293.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0293.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0290.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0290.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0297.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0297.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0299.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0299.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0307.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0307.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0303.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0303.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0305.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0305.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0310.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0310.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0312.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0312.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0314.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0314.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0318.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0318.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0323.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0323.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0325.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0325.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0326.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0326.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0329.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0329.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0332.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0332.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0334.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0334.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0336.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0336.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0337.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0337.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0338.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0338.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0340.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0340.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0343.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0343.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0347.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0347.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0345.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0345.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0349.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0349.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0350.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0350.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0352.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0352.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0356.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0356.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0359.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0359.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0357.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0357.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0362.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0362.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0369.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0369.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0364.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0364.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0367.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0367.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0365.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0365.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0370.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0370.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0372.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0372.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0378.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0378.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0382.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0382.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0384.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0384.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0385.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0385.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0387.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0387.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0389.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0389.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0394.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0394.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0391.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0391.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0396.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0396.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0398.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0398.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0399.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0399.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0400.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0400.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0403.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0403.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0405.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0405.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0407.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0407.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0409.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0409.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0412.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0412.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0416.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0416.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0417.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0417.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0422.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0422.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0420.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0420.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0425.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0425.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0427.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0427.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0428.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0428.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0431.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0431.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0437.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0437.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0442.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0442.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0449.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0449.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0453.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0453.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0451.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0451.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0454.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0454.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0459.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0459.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0462.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0462.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0467.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0467.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0470.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0470.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0474.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0474.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0481.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0481.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0484.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0484.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0488.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0488.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0486.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0486.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0489.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0489.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0490.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0490.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-farewell-party-20240608-0492.jpg",
+       "alt": "kardia-christian-church-pastor-steve-farewell-party-20240608-0492.jpg",
+       "width": 2500,
+       "height": 1667
+      }
+     ],
+     "_settings": {
+      "methodOption": "transient",
+      "existingGallery": null,
+      "newWindow": false,
+      "transparentBackground": false,
+      "aspectRatio": null,
+      "auto-crop": false,
+      "autoplay": true,
+      "autoplay-duration": 3,
+      "blockAnimation": "none",
+      "controls": true,
+      "design": "slideshow",
+      "meta-position": "bottom",
+      "show-meta": false,
+      "show-meta-basic": true,
+      "show-meta-only-title": false,
+      "show-meta-only-description": false,
+      "show-meta-on-hover": false,
+      "square-thumbs": true,
+      "thumbnail-strip-height": 80,
+      "thumbnail-strip-margin": 0,
+      "thumbnails": true,
+      "vSize": null
+     }
+    }
+   ]
+  }
+ ]
+}

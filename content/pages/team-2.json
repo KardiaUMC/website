@@ -1,0 +1,166 @@
+{
+ "slug": "team-2",
+ "path": "/team-2",
+ "title": "About us",
+ "seo": {
+  "title": "About us | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/img-3259.jpg"
+ },
+ "sections": [
+  {
+   "id": "67abc361207fb436563ae7e0",
+   "type": "grid",
+   "theme": "dark",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 24,
+     "desktop": 26
+    }
+   },
+   "blocks": [
+    {
+     "id": "0781476d5b3ab895bde3",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        16
+       ],
+       "col": [
+        3,
+        13
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        9
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/img-3259.jpg",
+      "alt": "",
+      "width": 4032,
+      "height": 3024
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "cd7f5daf21f86024b806",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        13,
+        22
+       ],
+       "col": [
+        5,
+        11
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        9,
+        17
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia10-10-24-aweb0500-2.jpg",
+      "alt": "",
+      "width": 800,
+      "height": 534
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "41e9733743f80a8ce0fe",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        5,
+        8
+       ],
+       "col": [
+        14,
+        22
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        18,
+        20
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h2>About Kardia</h2>"
+    },
+    {
+     "id": "9c69d634d64a0d4aaac8",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        8,
+        23
+       ],
+       "col": [
+        14,
+        25
+       ],
+       "z": 3
+      },
+      "mobile": {
+       "row": [
+        20,
+        25
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p>Kardia UMC was established in 2007 with the merger of two churches - First UMC of West Los Angeles, and Ascension Ministry, the English language ministry of Los Angeles Korean UMC. Kardia Church is a loving and spiritual home for people seeking to know and encounter God in what was originally a Korean American/Asian American community, but which has since become a much more diverse church environment. <br>At our church, we strive to be a blessing to the world by serving the marginalized and those experiencing poverty with tangible expressions of the love of Jesus. <br><br>Our worship blends contemporary and traditional elements, and we preach and teach from the Bible, guided by the Holy Spirit. If you’re looking for a Christian church that values diversity, community, and worshiping in spirit and truth, then we invite you to join us. Come and worship with us and experience the transformative power of the Holy Spirit at Kardia Church.</p>"
+    }
+   ]
+  }
+ ]
+}

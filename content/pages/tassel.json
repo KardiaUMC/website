@@ -1,0 +1,231 @@
+{
+ "slug": "tassel",
+ "path": "/tassel",
+ "title": "TASSEL",
+ "seo": {
+  "title": "TASSEL | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/screenshot-2025-01-10-at-10-52-41-am.png"
+ },
+ "sections": [
+  {
+   "id": "63b22637dcfeba07f2e3f27e",
+   "type": "grid",
+   "theme": "dark",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "image": {
+     "src": "/media/screenshot-2025-01-10-at-10-52-41-am.png",
+     "alt": "",
+     "width": 1068,
+     "height": 690
+    },
+    "overlayOpacity": 0.15
+   },
+   "grid": {
+    "rows": {
+     "mobile": 1,
+     "desktop": 6
+    }
+   },
+   "blocks": []
+  },
+  {
+   "id": "6786daedca851d5cfaeec395",
+   "type": "grid",
+   "theme": "white",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 27,
+     "desktop": 22
+    }
+   },
+   "blocks": [
+    {
+     "id": "a60d067c92c001825bf5",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h3>TASSEL Cambodia</h3>"
+    },
+    {
+     "id": "b4f96ea5a3aec2475d66",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        17
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        3,
+        8
+       ],
+       "col": [
+        2,
+        9
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p class=\"t-large\">Teaching and Sharing Skills to Enrich Lives</p><p class=\"t-small\">TASSEL Inc. is a 501(c)(3) charity founded in 2012 by Joji Tatsugi, a Kardia church member.&nbsp; TASSEL serves the poor in rural Cambodia by providing free English education, food and medical aid, emotional care and Bible study.&nbsp; TASSEL currently has almost 4,000 students, <br>age 8 through 20, in eight villages who typically study and receive care for 10 years.&nbsp; <br>TASSEL also provides food aid to over 5,000 impoverished families and operates eight Senior Centers where 280 elderly suffering from severe food shortages and war-related PTSD are <br>cared for.</p><p class=\"t-small\">Kardia has been a financial supporter of TASSEL since its inception.&nbsp;Kardia members also actively volunteer as English and Bible teachers remotely and in-person (i.e. by travelling to Cambodia in the summer).</p><p class=\"t-small\"><a href=\"https://www.tasselcambodia.org/\" target=\"_blank\">https://www.tasselcambodia.org</a><br><br><strong>Joji Tatsugi</strong><br><em>Founder and President<br>TASSEL, Inc.</em></p>"
+    },
+    {
+     "id": "4fb056972b88447cc007",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        14,
+        21
+       ],
+       "col": [
+        11,
+        18
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        8,
+        18
+       ],
+       "col": [
+        4,
+        10
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/screenshot-2025-01-10-at-10-52-55-am.png",
+      "alt": "",
+      "width": 1031,
+      "height": 684
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "33e480da516aee90db8d",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        14
+       ],
+       "col": [
+        11,
+        25
+       ],
+       "z": 3,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        10,
+        16
+       ],
+       "col": [
+        2,
+        9
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/screenshot-2025-01-10-at-10-53-12-am.png",
+      "alt": "",
+      "width": 1032,
+      "height": 689
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "6fb01d476c0d05f9a2fa",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        14,
+        21
+       ],
+       "col": [
+        18,
+        25
+       ],
+       "z": 5,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        18,
+        28
+       ],
+       "col": [
+        4,
+        10
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/tassel-group.jpg",
+      "alt": "",
+      "width": 1788,
+      "height": 727
+     },
+     "fit": "cover"
+    }
+   ]
+  }
+ ]
+}

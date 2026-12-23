@@ -1,0 +1,17 @@
+{
+  "name": "kardia-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Website for Kardia United Methodist Church, Los Angeles. Static pages built from JSON content.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:preview": "node build.mjs --preview",
+    "dev": "node build.mjs && node serve.mjs",
+    "serve": "node serve.mjs"
+  }
+}

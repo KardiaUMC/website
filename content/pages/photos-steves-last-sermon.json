@@ -1,0 +1,535 @@
+{
+ "slug": "photos-steves-last-sermon",
+ "path": "/photos-steves-last-sermon",
+ "title": "Steve's Last Sermon",
+ "seo": {
+  "title": "Steve's Last Sermon | Kardia United Methodist Church",
+  "description": null,
+  "image": null
+ },
+ "sections": [
+  {
+   "id": "66736b19b39eef313e68aed9",
+   "type": "grid",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 13,
+     "desktop": 29
+    }
+   },
+   "blocks": [
+    {
+     "id": "d6fe1b8f36a95192b2ba",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h2 style=\"text-align:center\" class=\"fit\"><span class=\"c-black\">Pastor Steve’s Last Sermon</span></h2>",
+     "fit": true
+    },
+    {
+     "id": "f8bf9fad57ecc7a35628",
+     "type": "gallery",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        29
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        3,
+        14
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1
+      }
+     },
+     "design": "slideshow",
+     "autoplay": true,
+     "autoplaySeconds": 3,
+     "controls": true,
+     "thumbnails": true,
+     "thumbnailHeight": 80,
+     "squareThumbs": true,
+     "images": [
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0005.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0005.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0006.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0006.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0022.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0022.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0028.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0028.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0035.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0035.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0044.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0044.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0052.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0052.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0058.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0058.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0070.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0070.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0085.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0085.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0095.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0095.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0118.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0118.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0136.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0136.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0137.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0137.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0161.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0161.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0179.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0179.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0186.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0186.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0206.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0206.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0207.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0207.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0211.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0211.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0228.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0228.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0237.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0237.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0248.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0248.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0251.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0251.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0255.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0255.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0258.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0258.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0259.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0259.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0261.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0261.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0265.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0265.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0268.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0268.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0270.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0270.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0274.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0274.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0275.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0275.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0279.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0279.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0288.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0288.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0290.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0290.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0293.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0293.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0294.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0294.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0298.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0298.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0300.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0300.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0303.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0303.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0304.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0304.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0306.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0306.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0310.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0310.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0311.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0311.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0313.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0313.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0320.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0320.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0326.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0326.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0330.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0330.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0332.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0332.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0340.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0340.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0347.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0347.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0350.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0350.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0353.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0353.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0360.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0360.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0370.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0370.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0374.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0374.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0377.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0377.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0386.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0386.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0388.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0388.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0390.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0390.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0391.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0391.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0402.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0402.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0406.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0406.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0409.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0409.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0410.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0410.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0411.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0411.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0413.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0413.jpg",
+       "width": 2500,
+       "height": 1667
+      },
+      {
+       "src": "/media/kardia-christian-church-pastor-steve-last-sermon-20240616-0415.jpg",
+       "alt": "kardia-christian-church-pastor-steve-last-sermon-20240616-0415.jpg",
+       "width": 2500,
+       "height": 1667
+      }
+     ],
+     "_settings": {
+      "methodOption": "transient",
+      "aspectRatio": null,
+      "auto-crop": false,
+      "autoplay": true,
+      "autoplay-duration": 3,
+      "blockAnimation": "none",
+      "controls": true,
+      "design": "slideshow",
+      "meta-position": "bottom",
+      "show-meta": false,
+      "show-meta-basic": true,
+      "show-meta-only-title": false,
+      "show-meta-only-description": false,
+      "show-meta-on-hover": false,
+      "square-thumbs": true,
+      "thumbnail-strip-height": 80,
+      "thumbnail-strip-margin": 0,
+      "thumbnails": true,
+      "vSize": null,
+      "existingGallery": null,
+      "newWindow": false,
+      "transparentBackground": false
+     }
+    }
+   ]
+  }
+ ]
+}

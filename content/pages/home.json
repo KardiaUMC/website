@@ -1,0 +1,1675 @@
+{
+ "slug": "home",
+ "path": "/",
+ "title": "Home",
+ "seo": {
+  "title": "Kardia United Methodist Church | Christian church Los Angeles, CA",
+  "description": "Kardia Church embraces Jesus's teachings, seeking to glorify God and share the uplifting message of the gospel. As Christians, we are called to be a blessing to the world. Our church, located in Los Angeles, CA, aims to fulfill this calling.",
+  "image": "/media/kardia-church-christmas-eve-christian-church-los-angeles-20231224-0098.jpg"
+ },
+ "sections": [
+  {
+   "id": "63b22620b2fb68158b770665",
+   "type": "grid",
+   "theme": "black",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "video": {
+     "src": "/media/video/homepage-banner-1080p.mp4",
+     "poster": "/media/video/homepage-banner-poster.jpg",
+     "playbackSpeed": 1,
+     "duration": 30.791667
+    },
+    "overlayOpacity": 0.35
+   },
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 419
+    },
+    "stroke": {
+     "style": "solid",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 12,
+     "desktop": 12
+    }
+   },
+   "blocks": [
+    {
+     "id": "3d7d49098f65dde27591",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        7
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 0
+      },
+      "mobile": {
+       "row": [
+        1,
+        9
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0
+      }
+     },
+     "html": "<h1 style=\"text-align:center\" class=\"fit\"><span class=\"c-white\">BE A BLESSING</span></h1>",
+     "fit": true
+    },
+    {
+     "id": "yui_3_17_2_1_1699728634318_16716",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        7,
+        11
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        9,
+        11
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<p style=\"text-align:center\" class=\"t-large\">We're gathering in-person<br><strong>Sunday Service 11am</strong><br>Free lunch after service</p>"
+    },
+    {
+     "id": "yui_3_17_2_1_1699742624348_75139",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        11,
+        13
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        11,
+        13
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h4 style=\"text-align:center\"><a href=\"https://maps.app.goo.gl/G1N51rg8ymotVNs89\" target=\"_blank\"><span class=\"c-white\">1637 Butler Avenue Los Angeles, CA 90025</span></a></h4>"
+    }
+   ]
+  },
+  {
+   "id": "63b22620b2fb68158b770668",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 56,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "none",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 446
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 65,
+     "desktop": 46
+    }
+   },
+   "blocks": [
+    {
+     "id": "yui_3_17_2_1_1712342885353_6805",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        12,
+        21
+       ],
+       "col": [
+        15,
+        26
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        5,
+        13
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia-church-christmas-eve-christian-church-los-angeles-20231224-0098.jpg",
+      "alt": "",
+      "width": 2500,
+      "height": 1875
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "126dbe904c231129f14b",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        12
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 3,
+       "valign": "bottom",
+       "halign": "right"
+      },
+      "mobile": {
+       "row": [
+        1,
+        6
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 4,
+       "valign": "bottom",
+       "halign": "right"
+      }
+     },
+     "html": "<h1 class=\"fit\"><span class=\"c-darkAccent\">WELCOME </span></h1><h1><span class=\"c-darkAccent\">tO KARDIA</span></h1>",
+     "fit": true
+    },
+    {
+     "id": "3d4d46c405652ce21b3e",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        13,
+        21
+       ],
+       "col": [
+        2,
+        14
+       ],
+       "z": 5
+      },
+      "mobile": {
+       "row": [
+        13,
+        24
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<p>Kardia is a United Methodist Congregation whose vision is to Be a Blessing to the World. We do that by helping people follow Jesus. We are <span class=\"hl\" data-highlight=\"{&quot;shape&quot;:&quot;underlineCurve&quot;,&quot;color&quot;:&quot;hsla(328.64,100%,43.14%,1)&quot;,&quot;thickness&quot;:&quot;0.1em&quot;,&quot;animate&quot;:true,&quot;duration&quot;:1.7,&quot;front&quot;:false}\">multicultural, multi-generational, contemporary and passionate about loving God and loving people</span>. We are excited for you to know how amazing God is and to experience his grace, truth and power at work in your life. We long to see God's influence in our society and in the larger world and we work together to each play our role in God's good work.</p>"
+    },
+    {
+     "id": "c23fe98763318b9b7078",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        24,
+        30
+       ],
+       "col": [
+        8,
+        14
+       ],
+       "z": 6,
+       "valign": "bottom",
+       "halign": "right"
+      },
+      "mobile": {
+       "row": [
+        24,
+        30
+       ],
+       "col": [
+        4,
+        11
+       ],
+       "z": 6,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia10-10-24-aweb0505.jpg",
+      "alt": "",
+      "width": 968,
+      "height": 645
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "1bac7007d47d1fe1928c",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        27,
+        38
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        29,
+        35
+       ],
+       "col": [
+        1,
+        8
+       ],
+       "z": 5,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/easter-service-kardia-christian-church-20230409-0084.jpg",
+      "alt": "Easter service at Kardia christian church in Los Angeles, CA.",
+      "width": 2500,
+      "height": 1667
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "ec9762b5ba1ca8a53899",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        33,
+        42
+       ],
+       "col": [
+        6,
+        12
+       ],
+       "z": 8
+      },
+      "mobile": {
+       "row": [
+        34,
+        40
+       ],
+       "col": [
+        4,
+        11
+       ],
+       "z": 7,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia10-10-24-aweb0500.jpg",
+      "alt": "",
+      "width": 800,
+      "height": 534
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "80b978e6d8aeabd13d0c",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        24,
+        28
+       ],
+       "col": [
+        17,
+        24
+       ],
+       "z": 7,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        38,
+        42
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 8,
+       "valign": "bottom",
+       "halign": "right"
+      }
+     },
+     "html": "<h1 class=\"fit\"><span class=\"c-darkAccent\">VISIT US</span></h1>",
+     "fit": true
+    },
+    {
+     "id": "01b4e3394a8895488df4",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        27,
+        36
+       ],
+       "col": [
+        16,
+        25
+       ],
+       "z": 9
+      },
+      "mobile": {
+       "row": [
+        42,
+        56
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<p><span class=\"c-black\"><strong>Worship:</strong> We have a contemporary worship with an awesome praise band. Our atmosphere may seem casual, but we are serious about praising our Lord Jesus Christ!</span></p><p><span class=\"c-black\"><strong>What to wear:</strong> Casual attire welcome.</span></p><p><span class=\"c-black\"><strong>Parking:</strong> We have </span><span class=\"hl\" data-highlight=\"{&quot;shape&quot;:&quot;circle&quot;,&quot;color&quot;:&quot;hsla(328.64,100%,43.14%,1)&quot;,&quot;thickness&quot;:&quot;0.1em&quot;,&quot;animate&quot;:true,&quot;duration&quot;:1.4,&quot;front&quot;:false}\"><span class=\"c-black\">free parking</span></span><span class=\"c-black\"> across the street from church on Butler Ave. Street parking is free on Sundays.</span></p><p><span class=\"c-black\"><strong>Free lunch:</strong> </span>Join us after the church service for complimentary lunch. It's a wonderful opportunity to fellowship with other members.</p>"
+    },
+    {
+     "id": "05802710aeacdecb2676",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        37,
+        43
+       ],
+       "col": [
+        19,
+        25
+       ],
+       "z": 11,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        55,
+        61
+       ],
+       "col": [
+        4,
+        11
+       ],
+       "z": 9,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia10-10-24-aweb0541.jpg",
+      "alt": "",
+      "width": 800,
+      "height": 534
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "7ec2157a058cc0d38ff2",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        39,
+        47
+       ],
+       "col": [
+        13,
+        21
+       ],
+       "z": 10,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        60,
+        66
+       ],
+       "col": [
+        1,
+        8
+       ],
+       "z": 10,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia-christian-church-20221225-service-on-christmas-day-0026.jpg",
+      "alt": "Christmas service at Kardia christian church. Praise and worship at our church is in Los Angeles, CA.",
+      "width": 2500,
+      "height": 1667
+     },
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "id": "67aa53e44911a02767819cba",
+   "type": "grid",
+   "theme": "black",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "bottom",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "image": {
+     "src": "/media/img-3605.jpg",
+     "alt": "",
+     "width": 4032,
+     "height": 3024
+    },
+    "overlayOpacity": 0.15
+   },
+   "grid": {
+    "rows": {
+     "mobile": 9,
+     "desktop": 6
+    }
+   },
+   "blocks": [
+    {
+     "id": "e8a872d5e6360809747b",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        5
+       ],
+       "col": [
+        2,
+        20
+       ],
+       "z": 0
+      },
+      "mobile": {
+       "row": [
+        1,
+        8
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0
+      }
+     },
+     "html": "<h2>2025 Kardia Men’s Group Fundraiser Golf Tournament </h2>"
+    },
+    {
+     "id": "f935325ea1bbdec74d3e",
+     "type": "button",
+     "layout": {
+      "desktop": {
+       "row": [
+        5,
+        7
+       ],
+       "col": [
+        2,
+        8
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        8,
+        10
+       ],
+       "col": [
+        2,
+        6
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "text": "View Photos from Golf Tournament 2025",
+     "href": "/golf-tournament-2025",
+     "newWindow": false,
+     "size": "medium",
+     "variant": "primary",
+     "align": "center",
+     "stretch": true
+    }
+   ]
+  },
+  {
+   "id": "63b22620b2fb68158b77066b",
+   "type": "grid",
+   "theme": "dark",
+   "height": "custom",
+   "customHeight": 55,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": -366
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 19,
+     "desktop": 21
+    }
+   },
+   "blocks": [
+    {
+     "id": "yui_3_17_2_1_1721858436955_19806",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        16
+       ],
+       "col": [
+        2,
+        17
+       ],
+       "z": 2,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        7
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 8,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/3.png",
+      "alt": "",
+      "width": 1280,
+      "height": 720
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "cc1571e21ed688121689",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        2,
+        9
+       ],
+       "col": [
+        12,
+        26
+       ],
+       "z": 3
+      },
+      "mobile": {
+       "row": [
+        7,
+        11
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h2 class=\"fit\"><span class=\"hl\" data-highlight=\"{&quot;shape&quot;:&quot;underline&quot;,&quot;thickness&quot;:&quot;0.1em&quot;,&quot;animate&quot;:false,&quot;duration&quot;:0.5,&quot;front&quot;:false}\">WATCH oUR</span></h2><h2 class=\"fit\"><span class=\"hl\" data-highlight=\"{&quot;shape&quot;:&quot;underline&quot;,&quot;thickness&quot;:&quot;0.1em&quot;,&quot;animate&quot;:false,&quot;duration&quot;:0.5,&quot;front&quot;:false}\">lATEST sERMON</span></h2>",
+     "fit": true
+    },
+    {
+     "id": "eb1cd2cf4590f53ca478",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        11,
+        16
+       ],
+       "col": [
+        17,
+        26
+       ],
+       "z": 4
+      },
+      "mobile": {
+       "row": [
+        11,
+        17
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p>Explore our YouTube page to view our latest sermon as well as past sermons for a deeper spiritual journey and meaningful insights. Discover a wealth of valuable content waiting for you to explore and engage with on our channel.</p>"
+    },
+    {
+     "id": "21d49aa7be9e5bfdee30",
+     "type": "button",
+     "layout": {
+      "desktop": {
+       "row": [
+        16,
+        18
+       ],
+       "col": [
+        17,
+        22
+       ],
+       "z": 5,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        17,
+        19
+       ],
+       "col": [
+        3,
+        9
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "text": "Watch Now",
+     "href": "https://www.youtube.com/live/XT0iIMeX6Ro?si=fZQImFAbuyjQw5AU",
+     "newWindow": true,
+     "size": "medium",
+     "variant": "primary",
+     "align": "left",
+     "stretch": true
+    }
+   ]
+  },
+  {
+   "id": "65503d0460fa2c2687d68e76",
+   "type": "list",
+   "theme": "white",
+   "background": {
+    "image": {
+     "src": "/media/easter-service-kardia-christian-church-20230409-0077.jpg",
+     "alt": "",
+     "width": 2500,
+     "height": 1667
+    },
+    "overlayOpacity": 0.45
+   },
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "value": 100,
+     "unit": "vw"
+    },
+    "height": {
+     "value": 6,
+     "unit": "vw"
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "value": 0,
+     "unit": "px"
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "accent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "value": 15,
+      "unit": "px"
+     },
+     "dashLength": {
+      "value": 5,
+      "unit": "px"
+     },
+     "gapLength": {
+      "value": 15,
+      "unit": "px"
+     },
+     "linecap": "square"
+    }
+   },
+   "list": {
+    "layout": "simple",
+    "title": null,
+    "titleAlign": null,
+    "columns": 1,
+    "contentOrder": "media-first",
+    "verticalAlign": "top",
+    "gap": [
+     60,
+     60
+    ],
+    "padding": {
+     "top": "6.6vmax",
+     "bottom": "6.6vmax"
+    },
+    "fontSizes": {
+     "title": 2.2,
+     "body": 1.2,
+     "button": 1.0
+    },
+    "options": {
+     "maxColumns": 1,
+     "isCardEnabled": true,
+     "isMediaEnabled": true,
+     "isTitleEnabled": true,
+     "isBodyEnabled": true,
+     "isButtonEnabled": false,
+     "mediaAspectRatio": "3:2",
+     "layoutWidth": "inset",
+     "mediaWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "mediaAlignment": "center",
+     "contentWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "cardVerticalAlignment": "top",
+     "contentOrder": "media-first",
+     "verticalPaddingTop": {
+      "value": 6.6,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 6.6,
+      "unit": "vmax"
+     },
+     "spaceBetweenColumns": {
+      "value": 60,
+      "unit": "px"
+     },
+     "spaceBetweenRows": {
+      "value": 60,
+      "unit": "px"
+     },
+     "spaceBetweenContentAndMedia": {
+      "value": 5,
+      "unit": "%"
+     },
+     "spaceBelowTitle": {
+      "value": 7,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 20,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingRight": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingBottom": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingLeft": {
+      "value": 6,
+      "unit": "%"
+     },
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 2.2,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 1.2,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 1,
+       "unit": "rem"
+      }
+     }
+    },
+    "items": [
+     {
+      "title": "Kardia Kids update",
+      "description": "<p>Tell your friends that our children's ministry is up and running! Our Kardia Kids program runs from toddlers to middle school. Contact <a href=\"mailto:Kids@kardiachurch.org\">Kids@kardiachurch.org</a> for more info!</p>",
+      "image": {
+       "src": "/media/kardia-church-christian-church-los-angeles-easter-20240331-0056.jpg",
+       "alt": "",
+       "width": 2500,
+       "height": 1667
+      },
+      "button": null
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "false",
+     "spaceBelowSectionTitleValue": "53",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "inset"
+    },
+    "_dataset": {
+     "controller": "UserItemsListSimple",
+     "numColumns": "1",
+     "contentOrder": "media-first",
+     "alignmentVertical": "top",
+     "sectionId": "65503d0460fa2c2687d68e76",
+     "currentContext": null,
+     "mediaAlignment": "center",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "layoutWidth": "inset",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "spaceBetweenRows": "60px",
+     "spaceBetweenColumns": "60px",
+     "verticalPaddingTopValue": "6.6",
+     "verticalPaddingBottomValue": "6.6",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListSimple"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgb(244, 244, 243)",
+      "border-radius": "0px",
+      "padding-top": "81.2031px",
+      "padding-left": "81.2031px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "38.736px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "43.6062px",
+      "text-align": "center"
+     },
+     "descStyle": {
+      "font-size": "21.456px",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "37.944px",
+      "text-align": "center"
+     },
+     "buttonStyle": null,
+     "sectionTitleStyle": null
+    }
+   }
+  },
+  {
+   "id": "655454965150e524f9c7dec1",
+   "type": "grid",
+   "theme": "bright",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 8
+    },
+    "isFlipX": false,
+    "isFlipY": true,
+    "offset": {
+     "unit": "px",
+     "value": 0
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "accent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 13,
+     "desktop": 6
+    }
+   },
+   "blocks": [
+    {
+     "id": "73f3f4cf8c95a05c61e1",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        4
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h1>BE INSPIRED</h1>"
+    },
+    {
+     "id": "347e769ba48bbd9364fc",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        4,
+        7
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 3
+      },
+      "mobile": {
+       "row": [
+        3,
+        8
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p>Subscribe to our email list to receive weekly updates about our church's activities. Expect the email to arrive every Friday morning, keeping you informed about our ongoing events and news.</p>"
+    },
+    {
+     "id": "yui_3_17_2_1_1700022302565_55255",
+     "type": "form",
+     "layout": {
+      "desktop": {
+       "row": [
+        2,
+        7
+       ],
+       "col": [
+        14,
+        23
+       ],
+       "z": 4
+      },
+      "mobile": {
+       "row": [
+        8,
+        14
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 4
+      }
+     },
+     "form": {
+      "name": "Email Newsletter Form",
+      "fields": [
+       {
+        "id": "name-e5990bd7-58c6-4ac6-8243-3c0d15da3830",
+        "type": "name",
+        "label": "Name",
+        "required": false,
+        "parts": [
+         {
+          "key": "first",
+          "label": "First Name"
+         },
+         {
+          "key": "last",
+          "label": "Last Name"
+         }
+        ]
+       },
+       {
+        "id": "email-yui_3_17_2_1_1700026470457_12592",
+        "type": "email",
+        "label": "Email",
+        "required": false
+       }
+      ],
+      "submitLabel": "Subscribe",
+      "successMessage": "Thank you for subscribing!",
+      "heading": null,
+      "description": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "65503afeb5462b2aad0b3454",
+   "type": "grid",
+   "theme": "dark",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 419
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 21,
+     "desktop": 10
+    }
+   },
+   "blocks": [
+    {
+     "id": "915426bf6db7177282ca",
+     "type": "instagram",
+     "layout": {
+      "desktop": {
+       "row": [
+        4,
+        11
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        2,
+        22
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1
+      }
+     },
+     "handle": "kardiachurch",
+     "_settings": {
+      "pageSize": 6,
+      "title": true,
+      "thumbnail": true,
+      "excerpt": true,
+      "filter": {
+       "published": false,
+       "featured": false,
+       "pageSize": 250,
+       "reversePaginate": false,
+       "skip": 0,
+       "view": 1
+      },
+      "pageCollectionId": null,
+      "containingItemId": null,
+      "search-deprecated-warning": null,
+      "connectedAccountId": "6663748d7b7e76725827656d",
+      "enable-search": false,
+      "enable-search-disabled": null,
+      "socialCollectionId": "",
+      "previewCollectionId": "",
+      "status": "",
+      "searchId": "",
+      "searchTerm": "",
+      "refresh": null,
+      "newWindow": true,
+      "unsafeSearch": null,
+      "aspect-ratio": "square",
+      "aspectRatio": null,
+      "auto-crop": true,
+      "blockAnimation": "none",
+      "collectionId": "6663748d7b7e76725827656d",
+      "design": "grid",
+      "lightbox": false,
+      "lightboxTheme": "dark",
+      "padding": 20,
+      "show-meta": true,
+      "show-meta-basic": true,
+      "show-meta-only-title": false,
+      "show-meta-only-description": false,
+      "square-thumbs": true,
+      "thumbnails-per-row": 6,
+      "vSize": null
+     }
+    },
+    {
+     "id": "5bd137d69ee4d64f6575",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        5
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 2,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "html": "<h1 style=\"text-align:center\" class=\"fit\"><a href=\"https://www.instagram.com/kardiachurch\" target=\"_blank\">FOLLOW US oN INSTAGRAM</a></h1>",
+     "fit": true
+    }
+   ]
+  },
+  {
+   "id": "655039718b89a310f585fbb4",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 0,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 419
+    },
+    "stroke": {
+     "style": "dashed",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 15
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 5,
+     "desktop": 6
+    }
+   },
+   "blocks": [
+    {
+     "id": "34baff9f7cb94143d401",
+     "type": "marquee",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        7
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        1,
+        6
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "items": [
+      "BE A BLESSING"
+     ],
+     "textStyle": "heading-1",
+     "speed": 2,
+     "direction": "left",
+     "waveFrequency": 4,
+     "waveIntensity": 60,
+     "pauseOnHover": false,
+     "link": null,
+     "_settings": {
+      "marquee-items": [
+       {
+        "text": "BE A BLESSING"
+       }
+      ],
+      "link-to": "",
+      "new-window": false,
+      "text-style": "heading-1",
+      "container-styles": {
+       "backgroundEnabled": false,
+       "borderRadii": {
+        "topLeft": {
+         "unit": "px",
+         "value": 0
+        },
+        "topRight": {
+         "unit": "px",
+         "value": 0
+        },
+        "bottomLeft": {
+         "unit": "px",
+         "value": 0
+        },
+        "bottomRight": {
+         "unit": "px",
+         "value": 0
+        }
+       },
+       "padding": {
+        "top": {
+         "unit": "%",
+         "value": 3
+        },
+        "right": {
+         "unit": "%",
+         "value": 0
+        },
+        "bottom": {
+         "unit": "%",
+         "value": 3
+        },
+        "left": {
+         "unit": "%",
+         "value": 0
+        }
+       },
+       "stretchedToFill": false,
+       "backgroundColor": {
+        "type": "THEME_COLOR"
+       },
+       "stroke": {
+        "style": "none",
+        "color": {
+         "type": "THEME_COLOR"
+        },
+        "thickness": {
+         "unit": "px",
+         "value": 6
+        },
+        "dashLength": {
+         "unit": "px",
+         "value": 5
+        },
+        "gapLength": {
+         "unit": "px",
+         "value": 15
+        },
+        "linecap": "square"
+       },
+       "blendMode": "normal",
+       "blur": {
+        "enabled": false,
+        "filterType": "backdrop",
+        "blurRadius": {
+         "unit": "px",
+         "value": 15
+        }
+       }
+      },
+      "block-id": "34baff9f7cb94143d401",
+      "animation-speed": 2,
+      "animation-direction": "left",
+      "wave-frequency": 4,
+      "wave-intensity": 60,
+      "paused-on-hover": false,
+      "bpo": "",
+      "breakpoints": [
+       {
+        "id": "system_desktop",
+        "name": "Desktop"
+       },
+       {
+        "id": "system_mobile",
+        "name": "Mobile",
+        "maxWidth": "767px"
+       }
+      ],
+      "ready": true
+     },
+     "_rendered": {
+      "viewBox": null,
+      "width": 1440,
+      "height": 255,
+      "paths": [
+       "M-550,129.09  L-550,129.09 S-183.15,189.09 0,189.09 S366.85,129.09 550,129.09 S916.85,189.09 1100,189.09 S1466.85,129.09 1650,129.09 S2016.85,189.09 2200,189.09",
+       "M-550,129.09  L-550,129.09 S-183.15,189.09 0,189.09 S366.85,129.09 550,129.09 S916.85,189.09 1100,189.09 S1466.85,129.09 1650,129.09 S2016.85,189.09 2200,189.09",
+       "\n      M-550,255\n       L-550,175.5 S-183.15,235.5 0,235.5 S366.85,175.5 550,175.5 S916.85,235.5 1100,235.5 S1466.85,175.5 1650,175.5 S2016.85,235.5 2200,235.5\n      M-550,60\n       L-550,19.5 S-183.15,79.5 0,79.5 S366.85,19.5 550,19.5 S916.85,79.5 1100,79.5 S1466.85,19.5 1650,19.5 S2016.85,79.5 2200,79.5\n    "
+      ],
+      "textStyle": {
+       "font-size": "138.96px",
+       "font-weight": "700",
+       "fill": "rgb(0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "letter-spacing": "normal",
+       "text-transform": "capitalize"
+      }
+     },
+     "_text": {
+      "font-size": "138.96px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "letter-spacing": "normal",
+      "text-transform": "capitalize"
+     },
+     "fontSize": 8.0,
+     "itemGap": 1.0
+    }
+   ]
+  }
+ ]
+}

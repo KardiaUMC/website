@@ -1,0 +1,363 @@
+{
+ "slug": "contact",
+ "path": "/contact",
+ "title": "Contact",
+ "seo": {
+  "title": "Contact | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/screenshot-2024-12-27-at-1-43-38-pm.png"
+ },
+ "sections": [
+  {
+   "id": "654fd634bc33fe197b1b5aa8",
+   "type": "list",
+   "theme": "white",
+   "background": {
+    "image": {
+     "src": "/media/screenshot-2024-12-27-at-1-43-38-pm.png",
+     "alt": "",
+     "width": 637,
+     "height": 476
+    },
+    "overlayOpacity": 0.36
+   },
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "value": 100,
+     "unit": "vw"
+    },
+    "height": {
+     "value": 6,
+     "unit": "vw"
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "value": 0,
+     "unit": "px"
+    },
+    "stroke": {
+     "style": "solid",
+     "color": {
+      "type": "SITE_PALETTE_COLOR",
+      "sitePaletteColor": {
+       "colorName": "darkAccent",
+       "alphaModifier": 1
+      }
+     },
+     "thickness": {
+      "value": 6,
+      "unit": "px"
+     },
+     "dashLength": {
+      "value": 5,
+      "unit": "px"
+     },
+     "gapLength": {
+      "value": 15,
+      "unit": "px"
+     },
+     "linecap": "square"
+    }
+   },
+   "list": {
+    "layout": "carousel",
+    "title": null,
+    "titleAlign": null,
+    "columns": null,
+    "contentOrder": "media-first",
+    "verticalAlign": "middle",
+    "gap": null,
+    "padding": {
+     "top": "6.6vmax",
+     "bottom": "6.6vmax"
+    },
+    "fontSizes": {
+     "title": 3.0,
+     "body": 1.4,
+     "button": 1.1
+    },
+    "options": {
+     "maxColumns": 1,
+     "isCardEnabled": true,
+     "isMediaEnabled": false,
+     "isTitleEnabled": true,
+     "isBodyEnabled": true,
+     "isButtonEnabled": false,
+     "isShowAdjacentSlides": false,
+     "isInfiniteEnabled": false,
+     "isAutoplayEnabled": false,
+     "slideDurationMs": 1000,
+     "mediaAspectRatio": "original",
+     "layoutWidth": "inset",
+     "mediaWidth": {
+      "value": 75,
+      "unit": "%"
+     },
+     "mediaAlignment": "center",
+     "contentWidth": {
+      "value": 50,
+      "unit": "%"
+     },
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "cardVerticalAlignment": "middle",
+     "contentOrder": "media-first",
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 3,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 1.4,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 1.1,
+       "unit": "rem"
+      }
+     },
+     "verticalPaddingTop": {
+      "value": 6.6,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 6.6,
+      "unit": "vmax"
+     },
+     "spaceBetweenSlides": {
+      "value": 60,
+      "unit": "px"
+     },
+     "spaceBetweenContentAndMedia": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowTitle": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 10,
+      "unit": "%"
+     },
+     "cardPaddingRight": {
+      "value": 10,
+      "unit": "%"
+     },
+     "cardPaddingBottom": {
+      "value": 10,
+      "unit": "%"
+     },
+     "cardPaddingLeft": {
+      "value": 10,
+      "unit": "%"
+     },
+     "navigationOffset": {
+      "value": 3,
+      "unit": "vw"
+     },
+     "navigationControls": "none",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "spaceAboveNavigation": {
+      "value": 30,
+      "unit": "px"
+     },
+     "progressIndicators": "bars"
+    },
+    "items": [
+     {
+      "title": "Contact Kardia",
+      "description": "<p>For more information, visit our webpage at&nbsp;<a target=\"_blank\" href=\"/\"><strong>www.kardiachurch.org</strong></a></p><p></p><p>Leslie Kim's email (Kardia admin):&nbsp;<a target=\"_blank\" href=\"mailto:lyk.mb@verizon.net\"><strong>lyk.mb@verizon.net</strong></a></p><p>Pastor Sam's email:&nbsp;<a target=\"_blank\" href=\"mailto:pastorsam@kardiachurch.org\"><strong>pastorsam@kardiachurch.org</strong></a></p><p>\"Prayer hotline\" text line (goes directly to Pastor Sam):&nbsp;</p><p><a target=\"_blank\" href=\"tel:213-785-7499\"><strong>213-785-7499</strong></a></p><p>Outreach email:&nbsp;<a target=\"_blank\" href=\"mailto:outreach@kardiachurch.org\"><strong>outreach@kardiachurch.org</strong></a></p><p>Outreach text/voicemail:&nbsp;<a target=\"_blank\" href=\"tel:424-652-6882\"><strong>424-652-6882</strong></a></p><p>﻿Note: Pastor Sam is on campus at Kardia on <strong>M/W/Th</strong></p><p>(<strong><em>Friday is his day off</em></strong>).</p><p>(You can also drop off messages to Pastor Sam in his cubby outside the church office.)</p>",
+      "image": {
+       "src": "/media/justice-rising-echo-and-earl-7.jpg",
+       "alt": "",
+       "width": 1500,
+       "height": 1000
+      },
+      "button": null
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "false",
+     "spaceBelowSectionTitleValue": "70",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "inset"
+    },
+    "_dataset": {
+     "controller": "UserItemsListCarousel",
+     "maxColumns": "1",
+     "showAdjacentSlides": "false",
+     "spaceBetweenSlidesValue": "60",
+     "spaceBetweenSlidesUnit": "px",
+     "mediaAspectRatio": "original",
+     "isInfiniteEnabled": "false",
+     "navigationControls": "none",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "alignmentVertical": "middle",
+     "sectionId": "654fd634bc33fe197b1b5aa8",
+     "currentContext": null,
+     "mediaAlignment": "center",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "layoutWidth": "inset",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "isMediaEnabled": "false",
+     "isCardEnabled": "true",
+     "mediaWidthValue": "75",
+     "mediaWidthUnit": "%",
+     "contentOrder": "media-first",
+     "spaceBetweenColumns": "",
+     "verticalPaddingTopValue": "6.6",
+     "verticalPaddingBottomValue": "6.6",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListCarousel"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgb(244, 244, 243)",
+      "border-radius": "0px",
+      "padding-top": "135.359px",
+      "padding-left": "135.359px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "52.56px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "59.1683px",
+      "text-align": "center"
+     },
+     "descStyle": {
+      "font-size": "24.912px",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "37.944px",
+      "text-align": "center"
+     },
+     "buttonStyle": null,
+     "sectionTitleStyle": null
+    }
+   }
+  },
+  {
+   "id": "67860705298c982631decca5",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 10,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "inset",
+   "grid": {
+    "rows": {
+     "mobile": 19,
+     "desktop": 12
+    }
+   },
+   "blocks": [
+    {
+     "id": "89b57e0c388ffc7c9543",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        10
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 0
+      },
+      "mobile": {
+       "row": [
+        2,
+        9
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0
+      }
+     },
+     "html": "<h3>Get in touch.</h3><p>Have questions or need more information? We'd love to hear from you! Fill out the contact form below, and a member of our team will get back to you as soon as possible. Whether you're looking to connect, learn more about our ministries, or share a prayer request, we're here to help.</p>"
+    },
+    {
+     "id": "e402b389420117d15993",
+     "type": "form",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        12
+       ],
+       "col": [
+        15,
+        26
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        10,
+        20
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "form": {
+      "name": "New Form 2",
+      "fields": [
+       {
+        "id": "email-yui_3_17_2_1_1553888888520_3745",
+        "type": "email",
+        "label": "Email",
+        "required": true
+       },
+       {
+        "id": "textarea-yui_3_17_2_1_1553888888520_3747",
+        "type": "textarea",
+        "label": "Message",
+        "required": true
+       }
+      ],
+      "submitLabel": "Send",
+      "successMessage": "Thank you!",
+      "heading": null,
+      "description": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,584 @@
+// Kardia Church site script: scaled text, highlights, section dividers, scrolling text band,
+// menus, slideshows, lightbox, forms and the Instagram feed. No libraries.
+(() => {
+  'use strict';
+
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const SVG = 'http://www.w3.org/2000/svg';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r2 = (n) => Math.round(n * 100) / 100;
+
+  // ---------- scaled ("fit") text ----------
+  const fitText = () => {
+    for (const box of $$('.fit')) {
+      const span = box.firstElementChild;
+      const w = box.clientWidth;
+      if (!w) continue;
+      span.style.fontSize = '100px';
+      const natural = span.getBoundingClientRect().width;
+      if (natural) span.style.fontSize = `${Math.floor((100 * w) / natural * 10) / 10}px`;
+      span.classList.add('is-fit');
+    }
+  };
+
+  // ---------- text highlights ----------
+  // Same shapes as the old site: straight underline, hand-drawn curve, circle. One shape per line of text.
+  const shapePath = (shape, w, h) => {
+    if (shape === 'underline') return `M0,${r2(h * 0.9)} L${r2(w)},${r2(h * 0.9)}`;
+    if (shape === 'circle') {
+      const X = (f) => r2(f * w);
+      const Y = (f) => r2(f * h);
+      return `M${X(0.3262)},${Y(1.1052)} C ${X(0.5626)},${Y(1.1643)} ${X(1.0794)},${Y(1.0917)} ${X(1.0794)},${Y(0.5269)} C ${X(1.0794)},${Y(0.0495)} ${X(0.7387)},0 ${X(0.4954)},0 S ${X(-0.0678)},${Y(0.0495)} ${X(-0.0678)},${Y(0.5108)} S ${X(0.1999)},${Y(1.2249)} ${X(0.7781)},${Y(1.1643)}`;
+    }
+    // underlineCurve
+    return `M 0,${r2(h * 0.99)} c ${r2(w / 8)},${r2(-h * 0.0275)} ${r2(w / 4)},${r2(-h * 0.085)} ${r2(w / 2)},${r2(-h * 0.11)} c ${r2(w / 4)},${r2(-h * 0.025)} ${r2(w * 0.38)},0 ${r2(w / 2)},${r2(h * 0.01)} c ${r2(w * 0.024)},${r2(h * 0.002)} ${r2(-w * 0.019)},${r2(h * 0.0285)} ${r2(-w * 0.02)},${r2(h * 0.03)}`;
+  };
+
+  const highlights = () => {
+    $$('.hl-layer').forEach((l) => l.remove());
+    for (const el of $$('.hl[data-highlight]')) {
+      let opt;
+      try { opt = JSON.parse(el.dataset.highlight); } catch { continue; }
+      const host = el.closest('.blk') || el.parentElement;
+      const hostRect = host.getBoundingClientRect();
+      let layer = host.querySelector(`:scope > .hl-layer${opt.front ? '.is-front' : ':not(.is-front)'}`);
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.className = `hl-layer${opt.front ? ' is-front' : ''}`;
+        layer.setAttribute('aria-hidden', 'true');
+        host.appendChild(layer);
+      }
+      const fs = Math.floor(parseFloat(getComputedStyle(el).fontSize));
+      for (const r of el.getClientRects()) {
+        if (r.width < 1) continue;
+        let x = r.left - hostRect.left;
+        let w = r.width;
+        if (opt.shape === 'underline') { x -= 0.075 * fs; w += 0.15 * fs; }
+        if (opt.shape === 'circle') { x -= 0.0125 * w; w *= 1.025; }
+        x = Math.round(x); w = Math.round(w);
+        const h = Math.round(r.height);
+        const node = document.createElement('div');
+        node.className = 'hl-shape';
+        node.style.cssText = `font-size:${fs}px;left:${x}px;top:${Math.round(r.top - hostRect.top)}px;width:${w}px;height:${h}px;${opt.color ? `--hl-color:${opt.color};` : ''}`;
+        const svg = document.createElementNS(SVG, 'svg');
+        const path = document.createElementNS(SVG, 'path');
+        path.setAttribute('d', shapePath(opt.shape, w, h));
+        if (opt.thickness) path.style.strokeWidth = opt.thickness;
+        svg.appendChild(path);
+        node.appendChild(svg);
+        layer.appendChild(node);
+        if (opt.animate && !reduceMotion) {
+          const len = Math.ceil(path.getTotalLength());
+          path.style.strokeDasharray = `${len}`;
+          path.style.strokeDashoffset = `${len}`;
+          path.dataset.len = len;
+          path.dataset.dur = opt.duration || 0.5;
+          drawObserver.observe(node);
+        }
+      }
+    }
+  };
+
+  const drawObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const p = e.target.querySelector('path');
+        p.style.transition = `stroke-dashoffset ${p.dataset.dur}s ease`;
+        requestAnimationFrame(() => { p.style.strokeDashoffset = '0'; });
+        drawObserver.unobserve(e.target);
+      }
+    }, { threshold: 0.5 })
+    : { observe: () => {}, unobserve: () => {} };
+
+  // ---------- section dividers (wavy / rounded edges with an optional stroke) ----------
+  const wavePath = (d, W, H, D, flip) => {
+    const t = d.t || 0;
+    if (d.type === 'none' || !D) return { clip: null, stroke: `M0,${H} L${W},${H}` };
+    const P = (d.w / 100) * window.innerWidth + t;
+    const top = H - D;
+    let x0 = -(d.offset || 0) / 2 - P - t / 2;
+    const n = Math.ceil((W - x0) / P) + 1;
+    let seg = '';
+    let y0;
+    if (d.type === 'rounded') {
+      const down = d.flipY ? -D : D;
+      y0 = d.flipY ? H : top;
+      for (let i = 0; i < n; i++) seg += ` c0,0 ${r2(P / 4 * flip)},${r2(down)} ${r2(P / 2 * flip)},${r2(down)} s${r2(P / 2 * flip)},${r2(-down)} ${r2(P / 2 * flip)},${r2(-down)}`;
+    } else {
+      const A = 0.6315 * D;
+      const h = P / 2;
+      y0 = H - D / 2;
+      for (let i = 0; i < n; i++) seg += ` c${r2(h / 2 * flip)},${r2(-A)} ${r2(h / 2 * flip)},${r2(-A)} ${r2(h * flip)},0 s${r2(h / 2 * flip)},${r2(A)} ${r2(h * flip)},0`;
+    }
+    if (flip < 0) x0 = W - x0;
+    const start = `M${r2(x0)},${r2(y0)}`;
+    const endX = x0 + flip * n * P;
+    // keep everything above the wave
+    return { clip: `${start}${seg} L${r2(endX)},-1 L${r2(x0)},-1 Z`, stroke: `${start}${seg}` };
+  };
+
+  const dividers = () => {
+    for (const sec of $$('.sec[data-div]')) {
+      let d;
+      try { d = JSON.parse(sec.dataset.div); } catch { continue; }
+      const bg = sec.querySelector(':scope > .sec-bg');
+      const W = sec.clientWidth;
+      const prev = -parseFloat(getComputedStyle(bg).top) || 0;
+      const H = sec.offsetHeight + prev;
+      const D = d.h ? parseFloat(getComputedStyle(sec).paddingBottom) : 0;
+      const p = wavePath(d, W, H, D, d.flipX ? -1 : 1);
+      if (bg) bg.style.clipPath = p.clip ? `path('${p.clip}')` : '';
+      let svg = sec.querySelector(':scope > .sec-stroke');
+      if (!d.stroke) { if (svg) svg.remove(); continue; }
+      if (!svg) {
+        svg = document.createElementNS(SVG, 'svg');
+        svg.setAttribute('class', 'sec-stroke');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.appendChild(document.createElementNS(SVG, 'path'));
+        sec.appendChild(svg);
+      }
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      const path = svg.firstChild;
+      path.setAttribute('d', p.stroke);
+      path.style.stroke = d.color;
+      path.style.strokeWidth = `${d.t}px`;
+      path.style.strokeLinecap = d.cap;
+      path.style.strokeDasharray = d.stroke === 'dashed' ? `${d.dash}px ${d.gap + (d.cap === 'butt' ? 0 : d.t)}px` : 'none';
+    }
+  };
+
+  // ---------- scrolling text band ----------
+  const marquees = [];
+  const buildMarquee = (el) => {
+    const items = JSON.parse(el.dataset.items || '[]');
+    if (!items.length) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    const amp = parseFloat(el.dataset.amp) || 0;
+    const half = 2200 / (parseFloat(el.dataset.freq) || 4);
+    const W = el.clientWidth;
+    const H = Math.round(fs / 0.7125 + amp);
+    const low = (H - amp) / 2 + 0.2275 * fs;
+    const shift = 0.1 * (H - amp);
+    const gapEm = parseFloat(el.dataset.gap) || 0.5;
+    const id = `mq-${Math.random().toString(36).slice(2, 9)}`;
+    el.querySelector('svg')?.remove();
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.style.transform = `translateY(${r2(shift)}px)`;
+    // measure each item once
+    const probe = document.createElementNS(SVG, 'text');
+    probe.setAttribute('font-size', fs);
+    svg.appendChild(probe);
+    el.appendChild(svg);
+    const widths = items.map((t) => { probe.textContent = t; return probe.getComputedTextLength(); });
+    probe.remove();
+    const gap = gapEm * fs;
+    const cycle = widths.reduce((a, b) => a + b + gap, 0);
+    // wave path from one half-period before the left edge to past the right edge
+    const g = document.createElementNS(SVG, 'g');
+    g.setAttribute('transform', `translate(0, ${r2(shift / 2)})`);
+    const path = document.createElementNS(SVG, 'path');
+    let d = `M${-half},${r2(low)}`;
+    for (let k = 0; k * half < W + half; k++) d += ` S${r2(k * half - half / 3)},${r2(k % 2 ? low : low + amp)} ${k * half},${r2(k % 2 ? low : low + amp)}`;
+    path.setAttribute('d', d);
+    path.setAttribute('id', id);
+    path.setAttribute('fill', 'none');
+    g.appendChild(path);
+    svg.appendChild(g);
+    const total = path.getTotalLength();
+    const text = document.createElementNS(SVG, 'text');
+    text.setAttribute('font-size', fs);
+    const tp = document.createElementNS(SVG, 'textPath');
+    tp.setAttribute('href', `#${id}`);
+    let x = 0;
+    for (let rep = 0; x < total + cycle; rep++) {
+      items.forEach((t, i) => {
+        const ts = document.createElementNS(SVG, 'tspan');
+        ts.setAttribute('x', r2(x));
+        ts.textContent = t;
+        tp.appendChild(ts);
+        x += widths[i] + gap;
+      });
+      if (rep > 50) break;
+    }
+    text.appendChild(tp);
+    svg.appendChild(text);
+    const state = marquees.find((m) => m.el === el) || { el, offset: 0 };
+    Object.assign(state, { tp, cycle, speed: 60 * (parseFloat(el.dataset.speed) || 1), dir: el.dataset.dir === 'right' ? 1 : -1 });
+    if (!marquees.includes(state)) marquees.push(state);
+    tp.setAttribute('startOffset', r2(state.offset));
+  };
+
+  let last = 0;
+  const tick = (now) => {
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    for (const m of marquees) {
+      if (m.paused || !m.visible) continue;
+      m.offset += m.dir * m.speed * dt;
+      if (m.offset <= -m.cycle) m.offset += m.cycle;
+      if (m.offset > 0) m.offset -= m.cycle;
+      m.tp.setAttribute('startOffset', r2(m.offset));
+    }
+    requestAnimationFrame(tick);
+  };
+
+  // ---------- layout pass (runs on load, font load and resize) ----------
+  const layout = () => {
+    // The first section starts below the header, which grows when its links wrap.
+    const hdr = document.querySelector('.hdr');
+    if (hdr) document.documentElement.style.setProperty('--hdr-h', `${hdr.offsetHeight}px`);
+    fitText();
+    $$('.marquee').forEach(buildMarquee);
+    highlights();
+    dividers();
+    $$('.car').forEach(carouselLayout);
+  };
+
+  // ---------- header: dropdowns and mobile menu ----------
+  const initHeader = () => {
+    for (const f of $$('.nav-folder')) {
+      const btn = f.querySelector('.nav-folder-title');
+      btn.addEventListener('click', () => {
+        const open = !f.classList.contains('is-open');
+        $$('.nav-folder.is-open').forEach((x) => { x.classList.remove('is-open'); x.querySelector('.nav-folder-title').setAttribute('aria-expanded', 'false'); });
+        f.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-folder')) $$('.nav-folder.is-open').forEach((x) => x.classList.remove('is-open'));
+    });
+
+    const burger = document.querySelector('.burger');
+    const menu = document.getElementById('site-menu');
+    if (!burger || !menu) return;
+    const root = menu.querySelector('.menu-root');
+    const showPanel = (sub) => {
+      $$('.menu-sub', menu).forEach((p) => { p.classList.remove('is-active'); });
+      menu.classList.toggle('in-sub', !!sub);
+      if (sub) {
+        sub.hidden = false;
+        requestAnimationFrame(() => sub.classList.add('is-active'));
+        root.classList.add('is-away');
+      } else {
+        root.classList.remove('is-away');
+      }
+    };
+    const setOpen = (open) => {
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
+      if (open) {
+        menu.hidden = false;
+        requestAnimationFrame(() => menu.classList.add('is-visible'));
+      } else {
+        menu.classList.remove('is-visible');
+        setTimeout(() => { if (!document.body.classList.contains('menu-open')) { menu.hidden = true; showPanel(null); } }, 300);
+      }
+    };
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+    menu.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-folder]');
+      if (f) return showPanel(document.getElementById(f.dataset.folder));
+      if (e.target.closest('[data-back]')) return showPanel(null);
+      if (e.target.closest('a')) setOpen(false);
+      return undefined;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setOpen(false); });
+    window.matchMedia('(min-width: 800px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  };
+
+  // ---------- carousels (list sections) ----------
+  // Columns follow the old site: one up to 575px wide, at most two up to 991px, then the section's count.
+  const carCols = (car) => {
+    const max = parseInt(car.dataset.cols, 10) || 1;
+    const w = window.innerWidth;
+    return w <= 575 ? 1 : w <= 991 ? Math.min(2, max) : max;
+  };
+  const carouselLayout = (car) => {
+    const media = car.querySelector('.li-media');
+    if (media) car.style.setProperty('--arrow-top', `${media.offsetTop + media.offsetHeight / 2}px`);
+    car._go?.(car._i || 0, true);
+  };
+  const initCarousels = () => {
+    for (const car of $$('.car')) {
+      const track = car.querySelector('.car-track');
+      const items = $$(':scope > .li', track);
+      const n = items.length;
+      const loop = car.dataset.loop === 'true' && n > 1;
+      // A looping carousel gets a full set of copies on each side, so the neighbor slides
+      // that peek in at the screen edges are always filled, as on the old site.
+      let lead = 0;
+      if (loop) {
+        const copy = (li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.classList.add('is-copy'); return c; };
+        track.prepend(...items.map(copy));
+        track.append(...items.map(copy));
+        lead = n;
+      }
+      const prev = car.querySelector('.car-prev');
+      const next = car.querySelector('.car-next');
+      const step = () => { const all = track.children; return all[1] ? all[1].getBoundingClientRect().left - all[0].getBoundingClientRect().left : 0; };
+      const place = (i, animate) => {
+        track.classList.toggle('is-moving', !!animate);
+        track.style.transform = `translateX(${-(i + lead) * step()}px)`;
+      };
+      const go = (i, instant) => {
+        const max = Math.max(0, n - carCols(car));
+        if (!loop) i = Math.max(0, Math.min(max, i));
+        car._i = i;
+        place(i, !instant && !reduceMotion);
+        if (prev && !loop) prev.classList.toggle('is-hidden', i <= 0);
+        if (next && !loop) next.classList.toggle('is-hidden', i >= max);
+        if (loop && (i < 0 || i >= n)) {
+          const wrapped = (i + n) % n;
+          const snap = () => { car._i = wrapped; place(wrapped, false); };
+          if (track.classList.contains('is-moving')) track.addEventListener('transitionend', snap, { once: true });
+          else snap();
+        }
+      };
+      car._go = go;
+      prev?.addEventListener('click', () => go((car._i || 0) - 1));
+      next?.addEventListener('click', () => go((car._i || 0) + 1));
+      swipe(car, () => go((car._i || 0) + 1), () => go((car._i || 0) - 1));
+      go(0, true);
+    }
+  };
+
+  const swipe = (el, next, prev) => {
+    let x0 = null;
+    el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+      x0 = null;
+    });
+  };
+
+  // ---------- banner slideshow ----------
+  const initBanners = () => {
+    for (const bn of $$('.bn')) {
+      const slides = $$('.bn-slide', bn);
+      if (slides.length < 2) continue;
+      let i = 0;
+      const go = (n) => {
+        slides[i].classList.remove('is-active');
+        i = (n + slides.length) % slides.length;
+        slides[i].classList.add('is-active');
+      };
+      bn.querySelector('.bn-prev')?.addEventListener('click', () => go(i - 1));
+      bn.querySelector('.bn-next')?.addEventListener('click', () => go(i + 1));
+      swipe(bn, () => go(i + 1), () => go(i - 1));
+    }
+  };
+
+  // ---------- gallery block slideshow ----------
+  const loadImg = (img) => {
+    if (!img || img.getAttribute('src')) return;
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+  };
+  const initSlideshows = () => {
+    for (const gs of $$('.gs')) {
+      const slides = $$('.gs-slide', gs);
+      const thumbs = $$('.gs-thumb', gs);
+      const strip = gs.querySelector('.gs-thumbs');
+      let i = 0;
+      let timer = null;
+      const go = (n) => {
+        slides[i].classList.remove('is-active');
+        thumbs[i]?.classList.remove('is-active');
+        i = (n + slides.length) % slides.length;
+        [i, (i + 1) % slides.length, (i - 1 + slides.length) % slides.length].forEach((k) => loadImg(slides[k].querySelector('img')));
+        slides[i].classList.add('is-active');
+        const t = thumbs[i];
+        if (t) {
+          t.classList.add('is-active');
+          if (strip) strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      };
+      const secs = parseFloat(gs.dataset.autoplay);
+      const start = () => { if (secs && !reduceMotion && !timer) timer = setInterval(() => go(i + 1), secs * 1000); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      gs.querySelector('.gs-prev')?.addEventListener('click', () => { stop(); go(i - 1); });
+      gs.querySelector('.gs-next')?.addEventListener('click', () => { stop(); go(i + 1); });
+      thumbs.forEach((t, k) => t.addEventListener('click', () => { stop(); go(k); }));
+      swipe(gs.querySelector('.gs-stage'), () => { stop(); go(i + 1); }, () => { stop(); go(i - 1); });
+      gs.addEventListener('mouseenter', stop);
+      gs.addEventListener('mouseleave', start);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) { loadImg(slides[1]?.querySelector('img')); start(); } else stop(); }).observe(gs);
+      } else start();
+    }
+  };
+
+  // ---------- lightbox (photo grids) ----------
+  const initLightbox = () => {
+    const groups = $$('[data-lightbox-group]');
+    if (!groups.length) return;
+    const lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Photo viewer');
+    // Light see-through backdrop with thin dark controls, as on the old site.
+    lb.innerHTML = '<div class="lb-bg"></div><div class="lb-stage"><img alt=""></div>'
+      + '<button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4.3 35.7 35.7 4.3M4.3 4.3l31.4 31.4"/></svg></button>'
+      + '<button type="button" class="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 9.75 18" aria-hidden="true"><path d="M7.3 16.5 2.5 9l4.8-7.5"/></svg></button>'
+      + '<button type="button" class="lb-next" aria-label="Next photo"><svg viewBox="0 0 9.75 18" aria-hidden="true"><path d="M2.45 1.5 7.25 9l-4.8 7.5"/></svg></button>';
+    document.body.appendChild(lb);
+    const im = lb.querySelector('img');
+    let links = [];
+    let i = 0;
+    let opener = null;
+    const show = (n) => {
+      i = (n + links.length) % links.length;
+      im.src = links[i].href;
+      im.alt = links[i].querySelector('img')?.alt || '';
+    };
+    const close = () => { lb.hidden = true; document.body.style.overflow = ''; opener?.focus(); };
+    for (const g of groups) {
+      g.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-lightbox]');
+        if (!a) return;
+        e.preventDefault();
+        links = $$('a[data-lightbox]', g);
+        opener = a;
+        show(links.indexOf(a));
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
+      });
+    }
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', (e) => { if (e.target.matches('.lb, .lb-bg, .lb-stage')) close(); });
+    swipe(lb, () => show(i + 1), () => show(i - 1));
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  };
+
+  // ---------- forms (Web3Forms) ----------
+  const initForms = () => {
+    for (const form of $$('form.form')) {
+      const msg = form.querySelector('.form-msg');
+      const say = (text) => { msg.hidden = false; msg.textContent = text; };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.dataset.ready !== 'true') {
+          say('Online forms are not connected yet. Please email info@kardiachurch.org and we will get back to you.');
+          return;
+        }
+        if (!form.reportValidity()) return;
+        const btn = form.querySelector('.form-submit');
+        btn.disabled = true;
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error(out.message || 'Send failed');
+          form.classList.add('is-sent');
+          say(msg.dataset.success || 'Thank you!');
+        } catch {
+          say('Sorry, that did not go through. Please try again, or email info@kardiachurch.org.');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+  };
+
+  // ---------- Instagram (Behold.so JSON feed, when configured) ----------
+  const initInstagram = async () => {
+    for (const box of $$('.ig[data-feed]')) {
+      try {
+        const res = await fetch(box.dataset.feed);
+        const data = await res.json();
+        const posts = (Array.isArray(data) ? data : data.posts || []).slice(0, parseInt(box.dataset.count, 10) || 6);
+        if (!posts.length) continue;
+        box.innerHTML = '';
+        box.classList.remove('is-empty');
+        for (const p of posts) {
+          const src = (p.sizes && (p.sizes.medium || p.sizes.small || {}).mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+          const a = document.createElement('a');
+          a.className = 'ig-post';
+          a.href = p.permalink;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = (p.prunedCaption || p.caption || 'Instagram post').slice(0, 120);
+          img.loading = 'lazy';
+          a.appendChild(img);
+          box.appendChild(a);
+        }
+      } catch { /* keep the plain link */ }
+    }
+  };
+
+  // ---------- reveal on scroll ----------
+  const initReveal = () => {
+    const html = document.documentElement;
+    if (!('IntersectionObserver' in window)) { html.classList.remove('anim'); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -5% 0px' });
+    $$('.fe-block, .g-anim .g-item').forEach((el) => io.observe(el));
+    const mio = new IntersectionObserver((entries) => {
+      for (const e of entries) { const m = marquees.find((x) => x.el === e.target); if (m) m.visible = e.isIntersecting; }
+    });
+    $$('.marquee').forEach((el) => mio.observe(el));
+  };
+
+  // ---------- start ----------
+  const start = () => {
+    document.documentElement.classList.add('js-ready');
+    $$('video[data-rate]').forEach((v) => { v.playbackRate = parseFloat(v.dataset.rate); });
+    initHeader();
+    initCarousels();
+    initBanners();
+    initSlideshows();
+    initLightbox();
+    initForms();
+    layout();
+    initReveal();
+    for (const el of $$('.marquee[data-pause]')) {
+      el.addEventListener('mouseenter', () => { const m = marquees.find((x) => x.el === el); if (m) m.paused = true; });
+      el.addEventListener('mouseleave', () => { const m = marquees.find((x) => x.el === el); if (m) m.paused = false; });
+    }
+    if (!reduceMotion) requestAnimationFrame(tick);
+    initInstagram();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    window.addEventListener('load', layout);
+    let rt;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(layout, 120);
+    });
+    if ('ResizeObserver' in window) {
+      let pending = false;
+      new ResizeObserver(() => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => { pending = false; dividers(); });
+      }).observe(document.querySelector('main') || document.body);
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

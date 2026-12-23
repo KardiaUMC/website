@@ -1,0 +1,601 @@
+{
+ "slug": "photos",
+ "path": "/photos",
+ "title": "Photos",
+ "seo": {
+  "title": "Photos | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/kardia-christian-church-20230101-building-photos-0011.jpg"
+ },
+ "sections": [
+  {
+   "id": "67174570393020254795de75",
+   "type": "grid",
+   "theme": "black",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "image": {
+     "src": "/media/kardia-christian-church-20230101-building-photos-0011.jpg",
+     "alt": "",
+     "width": 5760,
+     "height": 3840
+    },
+    "overlayOpacity": 0.15
+   },
+   "grid": {
+    "rows": {
+     "mobile": 18,
+     "desktop": 20
+    },
+    "gap": 0.0
+   },
+   "blocks": [
+    {
+     "id": "863c34859666e46c2923",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        6,
+        18
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        2,
+        18
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "html": "<h1 style=\"text-align:center\">From worship gatherings to outreach events, these images reflect our mission to connect hearts, build faith, and serve with love.</h1>"
+    }
+   ]
+  },
+  {
+   "id": "67aa3ed9b5474b1ea66024a6",
+   "type": "list",
+   "theme": "white",
+   "background": {
+    "image": {
+     "src": "/media/img-3614.jpg",
+     "alt": "",
+     "width": 2500,
+     "height": 1666
+    },
+    "overlayOpacity": 0.16
+   },
+   "list": {
+    "layout": "banner-slideshow",
+    "title": null,
+    "titleAlign": null,
+    "columns": null,
+    "contentOrder": null,
+    "verticalAlign": null,
+    "gap": null,
+    "padding": {
+     "top": "0vmax",
+     "bottom": "0vmax"
+    },
+    "fontSizes": {
+     "title": 5.1,
+     "body": 1.4,
+     "button": 1.3
+    },
+    "options": {
+     "isCardEnabled": false,
+     "isShowAdjacentSlides": false,
+     "isInfiniteEnabled": true,
+     "slideDurationMs": 1000,
+     "isMediaEnabled": true,
+     "isTitleEnabled": true,
+     "isBodyEnabled": false,
+     "isButtonEnabled": true,
+     "layoutWidth": "full-bleed",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "cardHorizontalPosition": "center",
+     "cardVerticalPosition": "middle",
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 5.1,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 1.4,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 1.3,
+       "unit": "rem"
+      }
+     },
+     "minSlideHeight": {
+      "value": 100,
+      "unit": "vh"
+     },
+     "verticalPaddingTop": {
+      "value": 0,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 0,
+      "unit": "vmax"
+     },
+     "slideContentPaddingTop": {
+      "value": 2,
+      "unit": "%"
+     },
+     "slideContentPaddingRight": {
+      "value": 2,
+      "unit": "%"
+     },
+     "slideContentPaddingBottom": {
+      "value": 2,
+      "unit": "%"
+     },
+     "slideContentPaddingLeft": {
+      "value": 2,
+      "unit": "%"
+     },
+     "spaceBetweenSlides": {
+      "value": 0,
+      "unit": "px"
+     },
+     "spaceBelowTitle": {
+      "value": 10,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 10,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingRight": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingBottom": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingLeft": {
+      "value": 20,
+      "unit": "px"
+     },
+     "navigationOffset": {
+      "value": 0,
+      "unit": "vw"
+     },
+     "slideContentWidth": {
+      "value": 50,
+      "unit": "%"
+     },
+     "navigationControls": "arrows",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "progressIndicators": "bars"
+    },
+    "items": [
+     {
+      "title": "2025 Kardia Men's group Fundraiser golf tournament",
+      "description": null,
+      "image": {
+       "src": "/media/img-3614-2.jpg",
+       "alt": "",
+       "width": 3505,
+       "height": 2629
+      },
+      "button": {
+       "text": "See Photos from Golf Tournament 2025",
+       "href": "/golf-tournament-2025",
+       "newWindow": false
+      }
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "false",
+     "spaceBelowSectionTitleValue": "120",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "full-bleed"
+    },
+    "_dataset": {
+     "controller": "UserItemsListBannerSlideshow",
+     "progressIndicatorsPlacement": "",
+     "isInfiniteEnabled": "true",
+     "isCardEnabled": "false",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "showAdjacentSlides": "false",
+     "cardVerticalPosition": "middle",
+     "cardHorizontalPosition": "center",
+     "navigationControls": "arrows",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "spaceBetweenSlidesValue": "0",
+     "spaceBetweenSlidesUnit": "px",
+     "sectionId": "67aa3ed9b5474b1ea66024a6",
+     "currentContext": null,
+     "layoutWidth": "full-bleed",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "verticalPaddingTopValue": "0",
+     "verticalPaddingBottomValue": "0",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListBannerSlideshow"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-radius": "0px",
+      "padding-top": "28.7969px",
+      "padding-left": "28.7969px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "88.848px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "100.019px",
+      "text-align": "center"
+     },
+     "descStyle": null,
+     "buttonStyle": {
+      "font-size": "23.184px",
+      "background-color": "rgb(252, 243, 0)",
+      "color": "rgb(0, 0, 0)",
+      "padding-top": "25.5024px",
+      "padding-left": "42.589px",
+      "border-radius": "0px"
+     },
+     "sectionTitleStyle": null
+    }
+   }
+  },
+  {
+   "id": "66736faa0054d246ecdae6a2",
+   "type": "gallery",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "gallery": {
+    "layout": "grid",
+    "aspectRatio": "square",
+    "columns": 3,
+    "gutter": 24,
+    "width": "inset",
+    "lightbox": true,
+    "animation": "fade-up",
+    "showCaptions": true,
+    "images": [
+     {
+      "src": "/media/kardia10-10-24-aweb0536-1.jpg",
+      "alt": "Kardia10-10-24-AWEB0536-(1).jpg",
+      "width": 1800,
+      "height": 1201
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0529.jpg",
+      "alt": "Kardia10-10-24-AWEB0529.jpg",
+      "width": 1200,
+      "height": 880
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0500-2.jpg",
+      "alt": "Kardia10-10-24-AWEB0500.jpg",
+      "width": 800,
+      "height": 534
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0492.jpg",
+      "alt": "Kardia10-10-24-AWEB0492.jpg",
+      "width": 1800,
+      "height": 1201
+     },
+     {
+      "src": "/media/img-6102.jpg",
+      "alt": "IMG_6102.jpg",
+      "width": 1200,
+      "height": 900
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0541-2.jpg",
+      "alt": "Kardia10-10-24-AWEB0541.jpg",
+      "width": 800,
+      "height": 534
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0511.jpg",
+      "alt": "Kardia10-10-24-AWEB0511.jpg",
+      "width": 800,
+      "height": 534
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0509.jpg",
+      "alt": "Kardia10-10-24-AWEB0509.jpg",
+      "width": 1800,
+      "height": 1201
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0506.jpg",
+      "alt": "Kardia10-10-24-AWEB0506.jpg",
+      "width": 800,
+      "height": 534
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0505-2.jpg",
+      "alt": "Kardia10-10-24-AWEB0505.jpg",
+      "width": 1200,
+      "height": 800
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0557-1.jpg",
+      "alt": "Kardia10-10-24-AWEB0557-(1).jpg",
+      "width": 1800,
+      "height": 1201
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0390.jpg",
+      "alt": "Kardia10-10-24-AWEB0390.jpg",
+      "width": 1800,
+      "height": 1200
+     },
+     {
+      "src": "/media/kardia10-10-24-aweb0369.jpg",
+      "alt": "Kardia10-10-24-AWEB0369.jpg",
+      "width": 1800,
+      "height": 1200
+     },
+     {
+      "src": "/media/kardia-church-jesus-worship-baby-shower-christian-church-in-los-angeles-20231029.jpg",
+      "alt": "kardia-church-jesus-worship-baby-shower-christian-church-in-los-angeles-20231029-0025.jpg",
+      "width": 1800,
+      "height": 1350
+     },
+     {
+      "src": "/media/kardia-church-community-outreach-christian-church-in-los-angeles-20230820-0039.jpg",
+      "alt": "kardia-church-community-outreach-christian-church-in-los-angeles-20230820-0039.jpg",
+      "width": 1800,
+      "height": 1200
+     },
+     {
+      "src": "/media/img-3860.jpg",
+      "alt": "IMG_3860.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-3124.jpg",
+      "alt": "IMG_3124.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2961.jpg",
+      "alt": "IMG_2961.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/kardia-christian-church-20221217-community-outreach-0017-2.jpg",
+      "alt": "kardia-christian-church-20221217-community-outreach-0017.jpg",
+      "width": 1200,
+      "height": 800
+     },
+     {
+      "src": "/media/kardia-church-sack-lunch-christian-church-in-los-angeles-20230520-0006-2.jpg",
+      "alt": "kardia-church-sack-lunch-christian-church-in-los-angeles-20230520-0006-2.jpg",
+      "width": 1800,
+      "height": 1800
+     },
+     {
+      "src": "/media/kardia-church-sack-lunch-christian-church-in-los-angeles-20230520-0002.jpg",
+      "alt": "kardia-church-sack-lunch-christian-church-in-los-angeles-20230520-0002.jpg",
+      "width": 1800,
+      "height": 1129
+     },
+     {
+      "src": "/media/kardia-christian-church-20230101-building-photos-0011-2.jpg",
+      "alt": "kardia-christian-church-20230101-building-photos-0011.jpg",
+      "width": 5760,
+      "height": 3840
+     },
+     {
+      "src": "/media/img-0048-2.jpg",
+      "alt": "IMG_0048.jpg",
+      "width": 1536,
+      "height": 1024
+     },
+     {
+      "src": "/media/img-3840.jpg",
+      "alt": "IMG_3840.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-3560.jpg",
+      "alt": "IMG_3560.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-2963.jpg",
+      "alt": "IMG_2963.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-2947.jpg",
+      "alt": "IMG_2947.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2948.jpg",
+      "alt": "IMG_2948.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2940.jpg",
+      "alt": "IMG_2940.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2943.jpg",
+      "alt": "IMG_2943.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2944.jpg",
+      "alt": "IMG_2944.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2938.jpg",
+      "alt": "IMG_2938.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2829.jpg",
+      "alt": "IMG_2829.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2795.jpg",
+      "alt": "IMG_2795.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2799.jpg",
+      "alt": "IMG_2799.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-2783.jpg",
+      "alt": "IMG_2783.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2254.jpg",
+      "alt": "IMG_2254.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-1914.jpg",
+      "alt": "IMG_1914.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-1612.jpg",
+      "alt": "IMG_1612.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-4608.jpg",
+      "alt": "IMG_4608.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-4602.jpg",
+      "alt": "IMG_4602.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-4605.jpg",
+      "alt": "IMG_4605.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-4220.jpg",
+      "alt": "IMG_4220.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-4172.jpg",
+      "alt": "IMG_4172.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-3972.jpg",
+      "alt": "IMG_3972.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-2957.jpg",
+      "alt": "IMG_2957.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2893.jpg",
+      "alt": "IMG_2893.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-2892.jpg",
+      "alt": "IMG_2892.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-2890.jpg",
+      "alt": "IMG_2890.jpeg",
+      "width": 3024,
+      "height": 4032
+     }
+    ]
+   }
+  }
+ ]
+}

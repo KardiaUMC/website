@@ -1,0 +1,753 @@
+{
+ "name": "Kardia United Methodist Church",
+ "shortName": "Kardia Church",
+ "url": "https://www.kardiachurch.org",
+ "homeTitle": "Kardia United Methodist Church | Christian church Los Angeles, CA",
+ "titleSuffix": "Kardia United Methodist Church",
+ "description": "Kardia Church embraces Jesus's teachings, seeking to glorify God and share the uplifting message of the gospel. As Christians, we are called to be a blessing to the world. Our church, located in Los Angeles, CA, aims to fulfill this calling.",
+ "language": "en-US",
+ "contact": {
+  "street": "1637 Butler Avenue",
+  "city": "Los Angeles",
+  "region": "CA",
+  "postalCode": "90025",
+  "country": "US",
+  "phone": "(310) 473-1285",
+  "email": "info@kardiachurch.org"
+ },
+ "services": [
+  {
+   "name": "Sunday Service",
+   "day": "Sunday",
+   "start": "11:00",
+   "end": "12:30"
+  }
+ ],
+ "officeHours": [
+  "Tu 09:00-13:00",
+  "We 09:00-13:00",
+  "Th 09:00-13:00"
+ ],
+ "social": [
+  {
+   "network": "instagram",
+   "url": "https://www.instagram.com/kardiachurch/"
+  },
+  {
+   "network": "facebook",
+   "url": "https://www.facebook.com/KardiaChurch"
+  },
+  {
+   "network": "threads",
+   "url": "https://www.threads.net/@kardiachurch"
+  },
+  {
+   "network": "yelp",
+   "url": "https://www.yelp.com/biz/kardia-united-methodist-church-los-angeles"
+  },
+  {
+   "network": "maps",
+   "url": "https://maps.app.goo.gl/LQunLRtspGjzm13w8"
+  }
+ ],
+ "donateUrl": "https://secure.myvanco.com/L-Z48A/home",
+ "sermonsUrl": "https://www.youtube.com/@kardiachurchla/featured",
+ "redirects": {
+  "/ministry": "/ministries",
+  "/outreach": "/education-for-teachers"
+ },
+ "instagram": {
+  "handle": "kardiachurch",
+  "feedUrl": ""
+ },
+ "analytics": {
+  "ga4": "G-VYPD4TW3J4"
+ },
+ "forms": {
+  "provider": "web3forms",
+  "accessKey": "49d2f1e9-477a-40da-8065-de468225967f"
+ },
+ "seoImage": null,
+ "typography": {
+  "baseFontSize": 18,
+  "maxPageWidth": 1800,
+  "pagePadding": "3vw",
+  "mobilePadding": "6vw",
+  "headingFont": "DM Sans",
+  "headingWeight": 700,
+  "headingTransform": "capitalize",
+  "headingLineHeight": "1.27em",
+  "headingLetterSpacing": "0em",
+  "bodyFont": "DM Sans",
+  "bodyWeight": 400,
+  "bodyLineHeight": "1.7em",
+  "bodyLetterSpacing": "0em",
+  "metaWeight": 300,
+  "metaTransform": "uppercase",
+  "metaLineHeight": "1.06em",
+  "sizes": {
+   "h1": 4.8,
+   "h2": 3.84,
+   "h3": 2.4,
+   "h4": 1.92,
+   "large": 1.44,
+   "normal": 1.25,
+   "small": 0.96,
+   "nav": 1.25
+  },
+  "buttons": {
+   "primary": 1.2,
+   "secondary": 0.96,
+   "tertiary": 0.72,
+   "lineHeight": "1.27em"
+  }
+ },
+ "colors": {
+  "white": "hsla(0,0%,100%,1)",
+  "black": "hsla(0,0%,0%,1)",
+  "accent": "hsla(57.86,100%,49.41%,1)",
+  "darkAccent": "hsla(188.28,47.03%,63.73%,1)",
+  "lightAccent": "hsla(60,4.35%,95.49%,1)"
+ },
+ "themes": {
+  "white": {
+   "--backgroundOverlayColor": "hsla(0,0%,100%,1)",
+   "--headingExtraLargeColor": "hsla(0,0%,0%,1)",
+   "--headingLargeColor": "hsla(0,0%,0%,1)",
+   "--headingLinkColor": "hsla(0,0%,0%,1)",
+   "--headingMediumColor": "hsla(0,0%,0%,1)",
+   "--headingSmallColor": "hsla(0,0%,0%,1)",
+   "--image-block-overlay-color": "hsla(0,0%,0%,.5)",
+   "--list-section-banner-slideshow-arrow-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-arrow-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-card-color": "hsla(60,4.35%,95.49%,1)",
+   "--list-section-banner-slideshow-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-description-link-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-arrow-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-arrow-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-card-color": "hsla(60,4.35%,95.49%,1)",
+   "--list-section-carousel-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-description-link-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-card-color": "hsla(60,4.35%,95.49%,1)",
+   "--list-section-simple-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-description-link-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-title-color": "hsla(0,0%,0%,1)",
+   "--menuOverlayBackgroundColor": "hsla(0,0%,100%,1)",
+   "--menuOverlayButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--menuOverlayButtonTextColor": "hsla(0,0%,0%,1)",
+   "--menuOverlayNavigationLinkColor": "hsla(188.28,47.03%,63.73%,1)",
+   "--navigationLinkColor": "hsla(0,0%,0%,1)",
+   "--paragraphLargeColor": "hsla(0,0%,0%,1)",
+   "--paragraphLinkColor": "hsla(0,0%,0%,1)",
+   "--paragraphMediumColor": "hsla(0,0%,0%,1)",
+   "--paragraphSmallColor": "hsla(0,0%,0%,1)",
+   "--primaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--primaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--secondaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--secondaryButtonTextColor": "hsla(0,0%,0%,.96)",
+   "--section-divider-stroke-color": "hsla(0,0%,0%,1)",
+   "--siteBackgroundColor": "hsla(0,0%,100%,1)",
+   "--siteTitleColor": "hsla(0,0%,0%,1)",
+   "--social-links-block-main-icon-color": "hsla(0,0%,0%,1)",
+   "--social-links-block-secondary-icon-color": "hsla(0,0%,100%,1)",
+   "--tertiaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--tertiaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--text-highlight-color": "hsla(0,0%,0%,1)",
+   "--text-highlight-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-background-color": "hsla(60,4.35%,95.49%,1)",
+   "--tweak-form-block-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-button-background-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color-on-background": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-caption-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-caption-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-description-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-description-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-accent-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accent-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accessory-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-accessory-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-border-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-border-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-fill-color": "hsla(60,4.35%,95.49%,1)",
+   "--tweak-form-block-field-fill-color-on-background": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-input-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-input-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-option-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-option-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-stroke-color": "hsla(0,0%,0%,1)"
+  },
+  "black": {
+   "--backgroundOverlayColor": "hsla(0,0%,0%,1)",
+   "--headingExtraLargeColor": "hsla(0,0%,100%,1)",
+   "--headingLargeColor": "hsla(0,0%,100%,1)",
+   "--headingLinkColor": "hsla(60,4.35%,95.49%,1)",
+   "--headingMediumColor": "hsla(0,0%,100%,1)",
+   "--headingSmallColor": "hsla(0,0%,100%,1)",
+   "--image-block-overlay-color": "hsla(0,0%,0%,.5)",
+   "--list-section-banner-slideshow-arrow-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-arrow-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-title-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-arrow-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-arrow-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-title-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-title-color": "hsla(0,0%,100%,1)",
+   "--menuOverlayBackgroundColor": "hsla(0,0%,0%,1)",
+   "--menuOverlayButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--menuOverlayButtonTextColor": "hsla(0,0%,0%,1)",
+   "--menuOverlayNavigationLinkColor": "hsla(0,0%,100%,1)",
+   "--navigationLinkColor": "hsla(0,0%,100%,1)",
+   "--paragraphLargeColor": "hsla(0,0%,100%,1)",
+   "--paragraphLinkColor": "hsla(57.86,100%,49.41%,1)",
+   "--paragraphMediumColor": "hsla(0,0%,100%,1)",
+   "--paragraphSmallColor": "hsla(0,0%,100%,1)",
+   "--primaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--primaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--secondaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--secondaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--section-divider-stroke-color": "hsla(57.86,100%,49.41%,1)",
+   "--siteBackgroundColor": "hsla(0,0%,0%,1)",
+   "--siteTitleColor": "hsla(0,0%,100%,1)",
+   "--social-links-block-main-icon-color": "hsla(0,0%,100%,1)",
+   "--social-links-block-secondary-icon-color": "hsla(0,0%,0%,1)",
+   "--tertiaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--tertiaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--text-highlight-color": "hsla(57.86,100%,49.41%,1)",
+   "--text-highlight-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-background-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-button-background-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color-on-background": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-caption-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-caption-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-description-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-description-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-accent-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accent-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accessory-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-accessory-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-border-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-border-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-fill-color": "hsla(188.28,47.03%,63.73%,1)",
+   "--tweak-form-block-field-fill-color-on-background": "hsla(60,4.35%,95.49%,1)",
+   "--tweak-form-block-field-input-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-input-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-option-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-option-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-stroke-color": "hsla(57.86,100%,49.41%,1)"
+  },
+  "dark": {
+   "--backgroundOverlayColor": "hsla(188.28,47.03%,63.73%,1)",
+   "--headingExtraLargeColor": "hsla(0,0%,100%,1)",
+   "--headingLargeColor": "hsla(0,0%,100%,1)",
+   "--headingLinkColor": "hsla(60,4.35%,95.49%,1)",
+   "--headingMediumColor": "hsla(0,0%,100%,1)",
+   "--headingSmallColor": "hsla(0,0%,100%,1)",
+   "--image-block-overlay-color": "hsla(0,0%,0%,.5)",
+   "--list-section-banner-slideshow-arrow-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-arrow-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-banner-slideshow-title-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-arrow-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-arrow-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-carousel-title-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-button-text-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-card-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-card-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-description-color": "hsla(0,0%,100%,1)",
+   "--list-section-simple-title-color": "hsla(0,0%,100%,1)",
+   "--menuOverlayBackgroundColor": "hsla(188.28,47.03%,63.73%,1)",
+   "--menuOverlayButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--menuOverlayButtonTextColor": "hsla(0,0%,0%,1)",
+   "--menuOverlayNavigationLinkColor": "hsla(0,0%,100%,1)",
+   "--navigationLinkColor": "hsla(0,0%,100%,1)",
+   "--paragraphLargeColor": "hsla(0,0%,100%,1)",
+   "--paragraphLinkColor": "hsla(57.86,100%,49.41%,1)",
+   "--paragraphMediumColor": "hsla(0,0%,100%,1)",
+   "--paragraphSmallColor": "hsla(0,0%,100%,1)",
+   "--primaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--primaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--secondaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--secondaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--section-divider-stroke-color": "hsla(57.86,100%,49.41%,1)",
+   "--siteBackgroundColor": "hsla(188.28,47.03%,63.73%,1)",
+   "--siteTitleColor": "hsla(0,0%,100%,1)",
+   "--social-links-block-main-icon-color": "hsla(0,0%,100%,1)",
+   "--social-links-block-secondary-icon-color": "hsla(188.28,47.03%,63.73%,1)",
+   "--tertiaryButtonBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--tertiaryButtonTextColor": "hsla(0,0%,0%,1)",
+   "--text-highlight-color": "hsla(57.86,100%,49.41%,1)",
+   "--text-highlight-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-background-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-button-background-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-text-color-on-background": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-caption-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-caption-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-description-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-description-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-accent-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accent-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accessory-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-accessory-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-border-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-border-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-fill-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-fill-color-on-background": "hsla(60,4.35%,95.49%,1)",
+   "--tweak-form-block-field-input-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-input-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-option-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-option-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-stroke-color": "hsla(57.86,100%,49.41%,1)"
+  },
+  "bright": {
+   "--backgroundOverlayColor": "hsla(57.86,100%,49.41%,1)",
+   "--headingExtraLargeColor": "hsla(0,0%,0%,1)",
+   "--headingLargeColor": "hsla(0,0%,0%,1)",
+   "--headingLinkColor": "hsla(0,0%,0%,1)",
+   "--headingMediumColor": "hsla(0,0%,0%,1)",
+   "--headingSmallColor": "hsla(0,0%,0%,1)",
+   "--image-block-overlay-color": "hsla(0,0%,0%,.5)",
+   "--list-section-banner-slideshow-arrow-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-arrow-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-button-text-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-card-description-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-card-title-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-banner-slideshow-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-banner-slideshow-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-arrow-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-arrow-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-button-text-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-card-description-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-card-title-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-carousel-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-carousel-title-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-button-background-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-button-text-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-button-background-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-button-text-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-card-description-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-description-link-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-card-title-color": "hsla(57.86,100%,49.41%,1)",
+   "--list-section-simple-description-color": "hsla(0,0%,0%,1)",
+   "--list-section-simple-title-color": "hsla(0,0%,0%,1)",
+   "--menuOverlayBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--menuOverlayButtonBackgroundColor": "hsla(0,0%,0%,1)",
+   "--menuOverlayButtonTextColor": "hsla(57.86,100%,49.41%,1)",
+   "--menuOverlayNavigationLinkColor": "hsla(0,0%,0%,1)",
+   "--navigationLinkColor": "hsla(0,0%,0%,1)",
+   "--paragraphLargeColor": "hsla(0,0%,0%,1)",
+   "--paragraphLinkColor": "hsla(0,0%,0%,1)",
+   "--paragraphMediumColor": "hsla(0,0%,0%,1)",
+   "--paragraphSmallColor": "hsla(0,0%,0%,1)",
+   "--primaryButtonBackgroundColor": "hsla(0,0%,0%,1)",
+   "--primaryButtonTextColor": "hsla(57.86,100%,49.41%,1)",
+   "--secondaryButtonBackgroundColor": "hsla(0,0%,0%,1)",
+   "--secondaryButtonTextColor": "hsla(57.86,100%,49.41%,1)",
+   "--section-divider-stroke-color": "hsla(0,0%,0%,1)",
+   "--siteBackgroundColor": "hsla(57.86,100%,49.41%,1)",
+   "--siteTitleColor": "hsla(0,0%,0%,1)",
+   "--social-links-block-main-icon-color": "hsla(0,0%,0%,1)",
+   "--social-links-block-secondary-icon-color": "hsla(57.86,100%,49.41%,1)",
+   "--tertiaryButtonBackgroundColor": "hsla(0,0%,0%,1)",
+   "--tertiaryButtonTextColor": "hsla(57.86,100%,49.41%,1)",
+   "--text-highlight-color": "hsla(0,0%,0%,1)",
+   "--text-highlight-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-background-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-background-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-button-background-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-button-text-color": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-button-text-color-on-background": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-caption-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-caption-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-description-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-description-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-accent-color": "hsla(188.28,47.03%,63.73%,1)",
+   "--tweak-form-block-field-accent-color-on-background": "hsla(60,4.35%,95.49%,1)",
+   "--tweak-form-block-field-accessory-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-accessory-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-border-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-border-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-field-fill-color": "hsla(0,0%,100%,1)",
+   "--tweak-form-block-field-fill-color-on-background": "hsla(188.28,47.03%,63.73%,1)",
+   "--tweak-form-block-field-input-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-field-input-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-option-color": "hsla(0,0%,0%,1)",
+   "--tweak-form-block-option-color-on-background": "hsla(57.86,100%,49.41%,1)",
+   "--tweak-form-block-stroke-color": "hsla(188.28,47.03%,63.73%,1)"
+  }
+ },
+ "header": {
+  "logo": {
+   "src": "/media/karida-new-logo-white.png",
+   "alt": "Kardia United Methodist Church",
+   "width": 712,
+   "height": 175
+  },
+  "logoHeight": "102.984px",
+  "menu": [
+   {
+    "title": "Home",
+    "href": "/",
+    "newWindow": false
+   },
+   {
+    "title": "About us",
+    "href": "/team-2",
+    "newWindow": false
+   },
+   {
+    "title": "Ministry",
+    "href": null,
+    "items": [
+     {
+      "title": "Ministries",
+      "href": "/ministries",
+      "newWindow": false
+     },
+     {
+      "title": "Men's Ministery",
+      "href": "/mens-ministery",
+      "newWindow": false
+     },
+     {
+      "title": "WISE Women's Ministry",
+      "href": "/wise-womens-ministry",
+      "newWindow": false
+     },
+     {
+      "title": "Children's Ministry",
+      "href": "/children",
+      "newWindow": false
+     }
+    ]
+   },
+   {
+    "title": "Outreach",
+    "href": null,
+    "items": [
+     {
+      "title": "Outreach",
+      "href": "/education-for-teachers",
+      "newWindow": false
+     },
+     {
+      "title": "TASSEL",
+      "href": "/tassel",
+      "newWindow": false
+     }
+    ]
+   },
+   {
+    "title": "Photos",
+    "href": "/photos",
+    "newWindow": false
+   },
+   {
+    "title": "Sermons",
+    "href": "https://www.youtube.com/@kardiachurchla/featured",
+    "newWindow": true
+   },
+   {
+    "title": "Contact Us",
+    "href": "/contact",
+    "newWindow": false
+   }
+  ],
+  "cta": {
+   "text": "Donate",
+   "href": "https://secure.myvanco.com/L-Z48A/home",
+   "newWindow": true
+  },
+  "_navStyle": {
+   "font-size": "22.32px",
+   "color": "rgb(255, 255, 255)",
+   "font-weight": "400",
+   "letter-spacing": "normal"
+  },
+  "_ctaStyle": {
+   "font-size": "18px",
+   "background-color": "rgb(252, 243, 0)",
+   "color": "rgb(0, 0, 0)",
+   "padding-top": "19.8px",
+   "padding-left": "33.066px",
+   "border-radius": "0px"
+  },
+  "_height": 143,
+  "_innerStyle": {
+   "padding-top": "0px",
+   "padding-bottom": "0px",
+   "padding-left": "0px",
+   "padding-right": "0px"
+  },
+  "_classes": [
+   "black",
+   "header",
+   "theme-col--primary"
+  ]
+ },
+ "footer": {
+  "sections": [
+   {
+    "id": "63b2259fae92f31b0308544d",
+    "type": "grid",
+    "theme": "bright",
+    "height": "small",
+    "contentWidth": "wide",
+    "alignH": "center",
+    "alignV": "middle",
+    "backgroundWidth": "full-bleed",
+    "grid": {
+     "rows": {
+      "mobile": 15,
+      "desktop": 8
+     }
+    },
+    "blocks": [
+     {
+      "id": "7501abd9f9c522656110",
+      "type": "text",
+      "layout": {
+       "desktop": {
+        "row": [
+         1,
+         3
+        ],
+        "col": [
+         2,
+         9
+        ],
+        "z": 0
+       },
+       "mobile": {
+        "row": [
+         1,
+         3
+        ],
+        "col": [
+         2,
+         10
+        ],
+        "z": 0
+       }
+      },
+      "html": "<h4>Kardia Church</h4>"
+     },
+     {
+      "id": "8534d9039d262a2198bf",
+      "type": "text",
+      "layout": {
+       "desktop": {
+        "row": [
+         3,
+         7
+        ],
+        "col": [
+         2,
+         9
+        ],
+        "z": 1
+       },
+       "mobile": {
+        "row": [
+         3,
+         7
+        ],
+        "col": [
+         2,
+         10
+        ],
+        "z": 1
+       }
+      },
+      "html": "<p>1637 Butler Avenue<br>Los Angeles, CA 90025<br><a href=\"mailto:info@kardiachurch.org\">info@kardiachurch.org</a><br>310-473-1285</p>"
+     },
+     {
+      "id": "yui_3_17_2_1_1700022302565_32277",
+      "type": "social",
+      "layout": {
+       "desktop": {
+        "row": [
+         7,
+         9
+        ],
+        "col": [
+         2,
+         9
+        ],
+        "z": 4
+       },
+       "mobile": {
+        "row": [
+         8,
+         10
+        ],
+        "col": [
+         2,
+         10
+        ],
+        "z": 4
+       }
+      },
+      "_classes": [
+       "sqs-svg-icon--list"
+      ],
+      "_icon": {
+       "width": "32px",
+       "height": "32px",
+       "fill": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)"
+      },
+      "_wrap": {
+       "width": "32px",
+       "height": "32px",
+       "background-color": "rgba(0, 0, 0, 0)",
+       "border-radius": "0px",
+       "margin-right": "0px"
+      }
+     },
+     {
+      "id": "fa8f6ef682c962ac8e06",
+      "type": "text",
+      "layout": {
+       "desktop": {
+        "row": [
+         3,
+         5
+        ],
+        "col": [
+         14,
+         26
+        ],
+        "z": 1
+       },
+       "mobile": {
+        "row": [
+         11,
+         14
+        ],
+        "col": [
+         2,
+         10
+        ],
+        "z": 1
+       }
+      },
+      "html": "<p><a href=\"/home\">Home</a>   <a href=\"/team-2\">About Us</a>  <a href=\"/ministries\">Ministries</a>  <a href=\"https://www.youtube.com/@kardiachurchla/featured\" target=\"_blank\">Sermons</a>  <a href=\"/photos\">Photos</a>  <a href=\"/contact\">Contact Us</a>  <a href=\"https://secure.myvanco.com/L-Z48A/home\" target=\"_blank\">Donate</a>  <br></p>"
+     },
+     {
+      "id": "yui_3_17_2_1_1700022302565_14355",
+      "type": "text",
+      "layout": {
+       "desktop": {
+        "row": [
+         7,
+         8
+        ],
+        "col": [
+         14,
+         26
+        ],
+        "z": 3
+       },
+       "mobile": {
+        "row": [
+         14,
+         16
+        ],
+        "col": [
+         2,
+         10
+        ],
+        "z": 3
+       }
+      },
+      "html": "<p class=\"t-small\">© 2025 by Kardia Church. All rights reserved.</p>"
+     }
+    ]
+   }
+  ]
+ }
+}

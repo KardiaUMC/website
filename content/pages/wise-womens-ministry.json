@@ -1,0 +1,607 @@
+{
+ "slug": "wise-womens-ministry",
+ "path": "/wise-womens-ministry",
+ "title": "WISE Women's Ministry",
+ "seo": {
+  "title": "WISE Women's Ministry | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/img-2436-2.jpg"
+ },
+ "sections": [
+  {
+   "id": "69c5fb8d40f95001e041dc62",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 0,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "none",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 0
+    },
+    "stroke": {
+     "style": "solid",
+     "color": {
+      "type": "THEME_COLOR"
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 1
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 26,
+     "desktop": 21
+    },
+    "gap": 0.0
+   },
+   "blocks": [
+    {
+     "id": "595ae4b750078a5e1de2",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        22
+       ],
+       "col": [
+        14,
+        27
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        14
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/img-2436-2.jpg",
+      "alt": "",
+      "width": 4032,
+      "height": 3024
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "5e572aacbe0ad73473b2",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        8
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        15,
+        22
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h1>WISE Women’s Ministry</h1>"
+    },
+    {
+     "id": "03a3cf9b42d7676cadfd",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        13,
+        18
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 3
+      },
+      "mobile": {
+       "row": [
+        22,
+        25
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p class=\"t-large\">Kardia's women’s group, <strong>WISE</strong><br><strong><em>(Women Inspired by God to Serve and Edify)</em></strong> is a supportive community where women come together to grow in faith, build meaningful relationships, and serve others.</p>"
+    }
+   ]
+  },
+  {
+   "id": "69c5fb8d40f95001e041dc65",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 1,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "divider": {
+    "type": "none",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 0
+    },
+    "stroke": {
+     "style": "solid",
+     "color": {
+      "type": "THEME_COLOR"
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 1
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 3,
+     "desktop": 3
+    }
+   },
+   "blocks": [
+    {
+     "id": "6e09dd29556b14fc6fa0",
+     "type": "marquee",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        4
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        4
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "items": [
+      "Women Growing in Grace Together",
+      "✳︎",
+      "Encouraged. Equipped. Empowered.",
+      "✳︎",
+      "Walking in Faith Together",
+      "✳︎",
+      "Women of Faith. Women of Purpose.",
+      "✳︎",
+      "Sisters in Christ. United in Love."
+     ],
+     "textStyle": "heading-1",
+     "speed": 0.5,
+     "direction": "left",
+     "waveFrequency": 4,
+     "waveIntensity": 0,
+     "pauseOnHover": false,
+     "link": null,
+     "_settings": {
+      "marquee-items": [
+       {
+        "text": "Women Growing in Grace Together"
+       },
+       {
+        "text": "✳︎"
+       },
+       {
+        "text": "Encouraged. Equipped. Empowered."
+       },
+       {
+        "text": "✳︎"
+       },
+       {
+        "text": "Walking in Faith Together"
+       },
+       {
+        "text": "✳︎"
+       },
+       {
+        "text": "Women of Faith. Women of Purpose."
+       },
+       {
+        "text": "✳︎"
+       },
+       {
+        "text": "Sisters in Christ. United in Love."
+       }
+      ],
+      "link-to": "",
+      "new-window": false,
+      "text-style": "heading-1",
+      "container-styles": {
+       "backgroundEnabled": false,
+       "borderRadii": {
+        "topLeft": {
+         "unit": "px",
+         "value": 0
+        },
+        "topRight": {
+         "unit": "px",
+         "value": 0
+        },
+        "bottomLeft": {
+         "unit": "px",
+         "value": 0
+        },
+        "bottomRight": {
+         "unit": "px",
+         "value": 0
+        }
+       },
+       "padding": {
+        "top": {
+         "unit": "%",
+         "value": 3
+        },
+        "right": {
+         "unit": "%",
+         "value": 0
+        },
+        "bottom": {
+         "unit": "%",
+         "value": 3
+        },
+        "left": {
+         "unit": "%",
+         "value": 0
+        }
+       },
+       "stretchedToFill": false,
+       "backgroundColor": {
+        "type": "THEME_COLOR"
+       },
+       "stroke": {
+        "style": "none",
+        "color": {
+         "type": "THEME_COLOR"
+        },
+        "thickness": {
+         "unit": "px",
+         "value": 6
+        },
+        "dashLength": {
+         "unit": "px",
+         "value": 5
+        },
+        "gapLength": {
+         "unit": "px",
+         "value": 15
+        },
+        "linecap": "square"
+       },
+       "blendMode": "normal",
+       "blur": {
+        "enabled": false,
+        "filterType": "backdrop",
+        "blurRadius": {
+         "unit": "px",
+         "value": 15
+        }
+       }
+      },
+      "block-id": "6e09dd29556b14fc6fa0",
+      "animation-speed": 0.5,
+      "animation-direction": "left",
+      "wave-frequency": 4,
+      "wave-intensity": 0,
+      "paused-on-hover": false,
+      "bpo": "",
+      "breakpoints": [
+       {
+        "id": "system_desktop",
+        "name": "Desktop"
+       },
+       {
+        "id": "system_mobile",
+        "name": "Mobile",
+        "maxWidth": "767px"
+       }
+      ],
+      "ready": true
+     },
+     "_rendered": {
+      "viewBox": null,
+      "width": 1440,
+      "height": 86,
+      "paths": [
+       "M-550,56.932  L-550,56.932 S-183.15,56.932 0,56.932 S366.85,56.932 550,56.932 S916.85,56.932 1100,56.932 S1466.85,56.932 1650,56.932 S2016.85,56.932 2200,56.932",
+       "M-550,56.932  L-550,56.932 S-183.15,56.932 0,56.932 S366.85,56.932 550,56.932 S916.85,56.932 1100,56.932 S1466.85,56.932 1650,56.932 S2016.85,56.932 2200,56.932",
+       "\n      M-550,86\n       L-550,77.4 S-183.15,77.4 0,77.4 S366.85,77.4 550,77.4 S916.85,77.4 1100,77.4 S1466.85,77.4 1650,77.4 S2016.85,77.4 2200,77.4\n      M-550,8.6\n       L-550,8.6 S-183.15,8.6 0,8.6 S366.85,8.6 550,8.6 S916.85,8.6 1100,8.6 S1466.85,8.6 1650,8.6 S2016.85,8.6 2200,8.6\n    "
+      ],
+      "textStyle": {
+       "font-size": "61.2px",
+       "font-weight": "700",
+       "fill": "rgb(0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "letter-spacing": "normal",
+       "text-transform": "capitalize"
+      }
+     },
+     "_text": {
+      "font-size": "61.2px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "letter-spacing": "normal",
+      "text-transform": "capitalize"
+     },
+     "fontSize": 3.5,
+     "itemGap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "69c5fb8d40f95001e041dc6e",
+   "type": "grid",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 39,
+     "desktop": 18
+    }
+   },
+   "blocks": [
+    {
+     "id": "2013976fa164a634eedd",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        4
+       ],
+       "col": [
+        2,
+        12
+       ],
+       "z": 0
+      },
+      "mobile": {
+       "row": [
+        2,
+        3
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0
+      }
+     },
+     "html": "<h2>Get In Touch</h2>"
+    },
+    {
+     "id": "yui_3_17_2_1_1774635700086_2758",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        4,
+        12
+       ],
+       "col": [
+        2,
+        8
+       ],
+       "z": 3,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        3,
+        9
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/women-s-ministrhy-group.jpg",
+      "alt": "",
+      "width": 1200,
+      "height": 960
+     },
+     "fit": "contain"
+    },
+    {
+     "id": "255622e562d22722aed1",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        13,
+        19
+       ],
+       "col": [
+        2,
+        9
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        9,
+        13
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<p>If you're interested in working with us, complete the form with a few details about your project. We'll review your message and get back to you within 48 hours.</p>"
+    },
+    {
+     "id": "2bcdd19edc71d9f548a4",
+     "type": "form",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        14
+       ],
+       "col": [
+        14,
+        26
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        14,
+        39
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "form": {
+      "name": "New Form 2 2 3",
+      "fields": [
+       {
+        "id": "name-yui_3_17_2_1_1553888888520_3744",
+        "type": "name",
+        "label": "Name",
+        "required": true,
+        "parts": [
+         {
+          "key": "first",
+          "label": "First Name"
+         },
+         {
+          "key": "last",
+          "label": "Last Name"
+         }
+        ]
+       },
+       {
+        "id": "email-yui_3_17_2_1_1553888888520_3745",
+        "type": "email",
+        "label": "Email",
+        "required": true
+       },
+       {
+        "id": "phone-1177ca6d-9b5b-478c-9a64-3ea832435b41",
+        "type": "phone",
+        "label": "Phone",
+        "required": true
+       },
+       {
+        "id": "textarea-b0a05581-763b-452a-b15f-c8cd88c2385c",
+        "type": "textarea",
+        "label": "Tell us a little about yourself so we can help you get connected.",
+        "required": false
+       }
+      ],
+      "submitLabel": "Submit",
+      "successMessage": "Thank you!",
+      "heading": null,
+      "description": null
+     }
+    }
+   ]
+  }
+ ]
+}

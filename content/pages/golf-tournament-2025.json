@@ -1,0 +1,175 @@
+{
+ "slug": "golf-tournament-2025",
+ "path": "/golf-tournament-2025",
+ "title": "Men's Golf Tournament 2025",
+ "seo": {
+  "title": "Men's Golf Tournament 2025 | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/img-3614-3.jpg"
+ },
+ "sections": [
+  {
+   "id": "67b02984000b0715d903f0a1",
+   "type": "grid",
+   "theme": "white",
+   "height": "custom",
+   "customHeight": 0,
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 14,
+     "desktop": 17
+    }
+   },
+   "blocks": [
+    {
+     "id": "abc8fb8bc47cf9766f77",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        5,
+        18
+       ],
+       "col": [
+        1,
+        27
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        4,
+        15
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/img-3614-3.jpg",
+      "alt": "",
+      "width": 3505,
+      "height": 2629
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "77671989779af11da1dc",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        2,
+        5
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        2,
+        6
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<h1 style=\"text-align:center\">KARDIA MEN’S GOLF TOURNAMENT 2025</h1>"
+    }
+   ]
+  },
+  {
+   "id": "67b028c529ab1059a05a58e2",
+   "type": "gallery",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "gallery": {
+    "layout": "grid",
+    "aspectRatio": "four-three",
+    "columns": 2,
+    "gutter": 50,
+    "width": "inset",
+    "lightbox": false,
+    "animation": "site-default",
+    "showCaptions": false,
+    "images": [
+     {
+      "src": "/media/img-3605-2.jpg",
+      "alt": "IMG_3605.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-3606.jpg",
+      "alt": "IMG_3606.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-3608.jpg",
+      "alt": "IMG_3608.jpeg",
+      "width": 3024,
+      "height": 4032
+     },
+     {
+      "src": "/media/img-3613.jpg",
+      "alt": "IMG_3613.jpeg",
+      "width": 2795,
+      "height": 2441
+     },
+     {
+      "src": "/media/img-3610.jpg",
+      "alt": "IMG_3610.jpeg",
+      "width": 4032,
+      "height": 3024
+     },
+     {
+      "src": "/media/img-7112.jpg",
+      "alt": "IMG_7112.jpeg",
+      "width": 5712,
+      "height": 4284
+     },
+     {
+      "src": "/media/img-7110.jpg",
+      "alt": "IMG_7110.jpeg",
+      "width": 4284,
+      "height": 5712
+     },
+     {
+      "src": "/media/img-3614.jpg",
+      "alt": "IMG_3614.jpg",
+      "width": 2500,
+      "height": 1666
+     },
+     {
+      "src": "/media/img-7108.jpg",
+      "alt": "IMG_7108.jpeg",
+      "width": 4284,
+      "height": 5712
+     }
+    ]
+   }
+  }
+ ]
+}

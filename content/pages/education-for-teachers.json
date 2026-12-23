@@ -1,0 +1,620 @@
+{
+ "slug": "education-for-teachers",
+ "path": "/education-for-teachers",
+ "title": "Outreach",
+ "seo": {
+  "title": "Outreach | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/img-0053-2.jpg"
+ },
+ "sections": [
+  {
+   "id": "63b2263ecbfa827ad0e36fd6",
+   "type": "grid",
+   "theme": "dark",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "image": {
+     "src": "/media/img-0053-2.jpg",
+     "alt": "",
+     "width": 2049,
+     "height": 1366,
+     "focal": [
+      0.7538,
+      0.6721
+     ]
+    },
+    "overlayOpacity": 0.15
+   },
+   "grid": {
+    "rows": {
+     "mobile": 1,
+     "desktop": 6
+    }
+   },
+   "blocks": []
+  },
+  {
+   "id": "63b2263ecbfa827ad0e36fd9",
+   "type": "grid",
+   "theme": "white",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 21,
+     "desktop": 6
+    }
+   },
+   "blocks": [
+    {
+     "id": "976b0c4d55469c0fce92",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        5
+       ],
+       "col": [
+        3,
+        13
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        5,
+        8
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<h2>Kardia Outreach Programs</h2>"
+    },
+    {
+     "id": "976b0c4d55469c0fce92-1",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        7
+       ],
+       "col": [
+        15,
+        23
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        9,
+        19
+       ],
+       "col": [
+        2,
+        8
+       ],
+       "z": 2
+      }
+     },
+     "html": "<p>Kardia's Outreach Program serves the community by providing sack lunches to the homeless, supporting veterans through the VA, and delivering backpacks filled with school supplies to under-resourced schools. Our mission is to offer nourishment, care, and essential support, reflecting our commitment to making a positive impact in the lives of those in need.</p>"
+    }
+   ]
+  },
+  {
+   "id": "6786de32235fc370cfea72a4",
+   "type": "grid",
+   "theme": "white",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 16,
+     "desktop": 13
+    }
+   },
+   "blocks": [
+    {
+     "id": "d77953aeaa9fc56395c4",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        14
+       ],
+       "col": [
+        3,
+        13
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        1,
+        9
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/kardia-church-community-outreach-christian-church-in-los-angeles-20230820-0043.jpg",
+      "alt": "",
+      "width": 2500,
+      "height": 1667
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "47f3cbc6701dae50c62d",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        4,
+        9
+       ],
+       "col": [
+        16,
+        24
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        10,
+        12
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<h2><strong>Backpacks filled with school supplies</strong></h2>"
+    },
+    {
+     "id": "e57f0ca09964f6053dd5",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        9,
+        11
+       ],
+       "col": [
+        16,
+        24
+       ],
+       "z": 3
+      },
+      "mobile": {
+       "row": [
+        12,
+        17
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 3
+      }
+     },
+     "html": "<p>Kardia delivering backpacks filled with school supplies to under-resourced schools.</p>"
+    }
+   ]
+  },
+  {
+   "id": "6786e01187a41942f182673d",
+   "type": "grid",
+   "theme": "white",
+   "height": "small",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "grid": {
+    "rows": {
+     "mobile": 31,
+     "desktop": 23
+    }
+   },
+   "blocks": [
+    {
+     "id": "7e6441f0d222415d990e",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        1,
+        4
+       ],
+       "col": [
+        2,
+        20
+       ],
+       "z": 1
+      },
+      "mobile": {
+       "row": [
+        3,
+        7
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 1
+      }
+     },
+     "html": "<h1>Homeless and VA Outreach</h1>"
+    },
+    {
+     "id": "c73ce5a3d314c4c27feb",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        8,
+        23
+       ],
+       "col": [
+        2,
+        14
+       ],
+       "z": 3,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        10,
+        21
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 1,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/screenshot-2025-01-13-at-5-24-31-pm.png",
+      "alt": "",
+      "width": 2380,
+      "height": 1822
+     },
+     "fit": "cover"
+    },
+    {
+     "id": "a3679de76ac416db7a68",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        4,
+        7
+       ],
+       "col": [
+        2,
+        11
+       ],
+       "z": 2
+      },
+      "mobile": {
+       "row": [
+        7,
+        11
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 2
+      }
+     },
+     "html": "<p>Kardia's Outreach Program serves the community by providing sack lunches to the homeless and offering support to veterans through the VA.</p>"
+    },
+    {
+     "id": "83f7ddf08351db43fbb9",
+     "type": "image",
+     "layout": {
+      "desktop": {
+       "row": [
+        8,
+        23
+       ],
+       "col": [
+        14,
+        26
+       ],
+       "z": 4,
+       "valign": "middle",
+       "halign": "center"
+      },
+      "mobile": {
+       "row": [
+        21,
+        32
+       ],
+       "col": [
+        1,
+        11
+       ],
+       "z": 2,
+       "valign": "middle",
+       "halign": "center"
+      }
+     },
+     "image": {
+      "src": "/media/img-3562.jpg",
+      "alt": "",
+      "width": 4032,
+      "height": 3024
+     },
+     "fit": "cover"
+    }
+   ]
+  },
+  {
+   "id": "6786e5caf0900c49aa13a34f",
+   "type": "list",
+   "theme": "white",
+   "list": {
+    "layout": "carousel",
+    "title": null,
+    "titleAlign": null,
+    "columns": null,
+    "contentOrder": "media-first",
+    "verticalAlign": "top",
+    "gap": null,
+    "padding": {
+     "top": "10vmax",
+     "bottom": "10vmax"
+    },
+    "fontSizes": {
+     "title": 1.2,
+     "body": 0.9,
+     "button": 0.8
+    },
+    "options": {
+     "maxColumns": 3,
+     "isCardEnabled": false,
+     "isMediaEnabled": true,
+     "isTitleEnabled": true,
+     "isBodyEnabled": false,
+     "isButtonEnabled": false,
+     "isShowAdjacentSlides": true,
+     "isInfiniteEnabled": true,
+     "isAutoplayEnabled": false,
+     "slideDurationMs": 1000,
+     "mediaAspectRatio": "1:1",
+     "layoutWidth": "full",
+     "mediaWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "mediaAlignment": "left",
+     "contentWidth": {
+      "value": 75,
+      "unit": "%"
+     },
+     "titleAlignment": "left",
+     "bodyAlignment": "left",
+     "buttonAlignment": "left",
+     "titlePlacement": "left",
+     "bodyPlacement": "left",
+     "buttonPlacement": "left",
+     "cardVerticalAlignment": "top",
+     "contentOrder": "media-first",
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 1.2,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 0.9,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 0.8,
+       "unit": "rem"
+      }
+     },
+     "verticalPaddingTop": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "spaceBetweenSlides": {
+      "value": 20,
+      "unit": "px"
+     },
+     "spaceBetweenContentAndMedia": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowTitle": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingRight": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingBottom": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingLeft": {
+      "value": 20,
+      "unit": "px"
+     },
+     "navigationOffset": {
+      "value": 5,
+      "unit": "vw"
+     },
+     "navigationControls": "arrows",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "spaceAboveNavigation": {
+      "value": 30,
+      "unit": "px"
+     },
+     "progressIndicators": "bars"
+    },
+    "items": [
+     {
+      "title": "Compassion",
+      "description": null,
+      "image": {
+       "src": "/media/kardia-church-distribute-lunch-christian-church-in-los-angeles-20230521-0033.jpg",
+       "alt": "",
+       "width": 4032,
+       "height": 3024
+      },
+      "button": null
+     },
+     {
+      "title": "Service",
+      "description": null,
+      "image": {
+       "src": "/media/img-0048.jpg",
+       "alt": "",
+       "width": 1536,
+       "height": 1024
+      },
+      "button": null
+     },
+     {
+      "title": "Hope",
+      "description": null,
+      "image": {
+       "src": "/media/kardia-christian-church-20221217-community-outreach-0017.jpg",
+       "alt": "",
+       "width": 1200,
+       "height": 800
+      },
+      "button": null
+     },
+     {
+      "title": "Impact",
+      "description": null,
+      "image": {
+       "src": "/media/kardia-christian-church-20221217-community-outreach-0021.jpg",
+       "alt": "",
+       "width": 2500,
+       "height": 1934
+      },
+      "button": null
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "false",
+     "spaceBelowSectionTitleValue": "70",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "full"
+    },
+    "_dataset": {
+     "controller": "UserItemsListCarousel",
+     "maxColumns": "3",
+     "showAdjacentSlides": "true",
+     "spaceBetweenSlidesValue": "20",
+     "spaceBetweenSlidesUnit": "px",
+     "mediaAspectRatio": "1:1",
+     "isInfiniteEnabled": "true",
+     "navigationControls": "arrows",
+     "navigationPlacement": "center",
+     "navigationAlignment": "center",
+     "alignmentVertical": "top",
+     "sectionId": "6786e5caf0900c49aa13a34f",
+     "currentContext": null,
+     "mediaAlignment": "left",
+     "titleAlignment": "left",
+     "bodyAlignment": "left",
+     "buttonAlignment": "left",
+     "titlePlacement": "left",
+     "bodyPlacement": "left",
+     "buttonPlacement": "left",
+     "layoutWidth": "full",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "isMediaEnabled": "true",
+     "isCardEnabled": "false",
+     "mediaWidthValue": "100",
+     "mediaWidthUnit": "%",
+     "contentOrder": "media-first",
+     "spaceBetweenColumns": "",
+     "verticalPaddingTopValue": "10",
+     "verticalPaddingBottomValue": "10",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListCarousel"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-radius": "0px",
+      "padding-top": "0px",
+      "padding-left": "0px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "21.456px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "24.1536px",
+      "text-align": "left"
+     },
+     "descStyle": null,
+     "buttonStyle": null,
+     "sectionTitleStyle": null
+    }
+   }
+  }
+ ]
+}

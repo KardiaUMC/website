@@ -1,0 +1,593 @@
+{
+ "slug": "ministries",
+ "path": "/ministries",
+ "title": "Ministries",
+ "seo": {
+  "title": "Ministries | Kardia United Methodist Church",
+  "description": null,
+  "image": "/media/img-3259-2.jpg"
+ },
+ "sections": [
+  {
+   "id": "67816fa465d53e22a778713a",
+   "type": "grid",
+   "theme": "black",
+   "height": "medium",
+   "contentWidth": "wide",
+   "alignH": "center",
+   "alignV": "middle",
+   "backgroundWidth": "full-bleed",
+   "background": {
+    "image": {
+     "src": "/media/img-3259-2.jpg",
+     "alt": "",
+     "width": 4032,
+     "height": 3024
+    },
+    "overlayOpacity": 0.15
+   },
+   "divider": {
+    "type": "rounded",
+    "width": {
+     "unit": "vw",
+     "value": 100
+    },
+    "height": {
+     "unit": "vw",
+     "value": 6
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "unit": "px",
+     "value": 0
+    },
+    "stroke": {
+     "style": "none",
+     "color": {
+      "type": "THEME_COLOR"
+     },
+     "thickness": {
+      "unit": "px",
+      "value": 6
+     },
+     "dashLength": {
+      "unit": "px",
+      "value": 5
+     },
+     "gapLength": {
+      "unit": "px",
+      "value": 15
+     },
+     "linecap": "square"
+    }
+   },
+   "grid": {
+    "rows": {
+     "mobile": 4,
+     "desktop": 12
+    }
+   },
+   "blocks": [
+    {
+     "id": "9c23a85bf16e3df156f6",
+     "type": "text",
+     "layout": {
+      "desktop": {
+       "row": [
+        3,
+        13
+       ],
+       "col": [
+        2,
+        26
+       ],
+       "z": 0
+      },
+      "mobile": {
+       "row": [
+        1,
+        5
+       ],
+       "col": [
+        2,
+        10
+       ],
+       "z": 0
+      }
+     },
+     "html": "<h2 style=\"text-align:center\" class=\"fit\"> Ministries</h2>",
+     "fit": true
+    }
+   ]
+  },
+  {
+   "id": "6785feab9859960fe2aa700d",
+   "type": "list",
+   "theme": "dark",
+   "list": {
+    "layout": "simple",
+    "title": "<p>Our Ministries</p>",
+    "titleAlign": null,
+    "columns": 3,
+    "contentOrder": "media-first",
+    "verticalAlign": "top",
+    "gap": [
+     100,
+     100
+    ],
+    "padding": {
+     "top": "10vmax",
+     "bottom": "10vmax"
+    },
+    "fontSizes": {
+     "title": 1.2,
+     "body": 0.9,
+     "button": 0.8
+    },
+    "options": {
+     "maxColumns": 3,
+     "isCardEnabled": false,
+     "isMediaEnabled": true,
+     "isTitleEnabled": true,
+     "isBodyEnabled": true,
+     "isButtonEnabled": true,
+     "mediaAspectRatio": "4:3",
+     "layoutWidth": "inset",
+     "mediaWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "mediaAlignment": "center",
+     "contentWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "cardVerticalAlignment": "top",
+     "contentOrder": "media-first",
+     "verticalPaddingTop": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "spaceBetweenColumns": {
+      "value": 100,
+      "unit": "px"
+     },
+     "spaceBetweenRows": {
+      "value": 100,
+      "unit": "px"
+     },
+     "spaceBetweenContentAndMedia": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowTitle": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingRight": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingBottom": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingLeft": {
+      "value": 20,
+      "unit": "px"
+     },
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 1.2,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 0.9,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 0.8,
+       "unit": "rem"
+      }
+     }
+    },
+    "items": [
+     {
+      "title": "Outreach",
+      "description": "<p>Kardia's Outreach Program serves the community by providing sack lunches to the homeless, supporting veterans through the VA, and delivering backpacks filled with school supplies to under-resourced schools. Our mission is to offer nourishment, care, and essential support, reflecting our commitment to making a positive impact in the lives of those in need.</p>",
+      "image": {
+       "src": "/media/screenshot-2025-01-13-at-5-24-31-pm.png",
+       "alt": "",
+       "width": 2380,
+       "height": 1822
+      },
+      "button": null
+     },
+     {
+      "title": "Children's Ministry",
+      "description": "<p>Kardia's Children's Ministry is dedicated to nurturing the spiritual growth of children through engaging lessons, fun activities, and a supportive community. We aim to help children build a strong foundation of faith, love, and kindness as they grow in their relationship with God</p>",
+      "image": {
+       "src": "/media/children-s-ministry.jpg",
+       "alt": "",
+       "width": 700,
+       "height": 394
+      },
+      "button": {
+       "text": "Go to page",
+       "href": "/children",
+       "newWindow": false
+      }
+     },
+     {
+      "title": "Worship Ministry",
+      "description": "<p>Kardia's Worship Ministry is devoted to creating a meaningful and spirit-filled worship experience that brings our community closer to God. Through music, prayer, and praise, we seek to inspire hearts, uplift souls, and glorify God together.</p>",
+      "image": {
+       "src": "/media/hands-lifted.jpg",
+       "alt": "",
+       "width": 1024,
+       "height": 683
+      },
+      "button": null
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "true",
+     "spaceBelowSectionTitleValue": "70",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "inset"
+    },
+    "_dataset": {
+     "controller": "UserItemsListSimple",
+     "numColumns": "3",
+     "contentOrder": "media-first",
+     "alignmentVertical": "top",
+     "sectionId": "6785feab9859960fe2aa700d",
+     "currentContext": null,
+     "mediaAlignment": "center",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "layoutWidth": "inset",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "spaceBetweenRows": "100px",
+     "spaceBetweenColumns": "100px",
+     "verticalPaddingTopValue": "10",
+     "verticalPaddingBottomValue": "10",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListSimple"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-radius": "0px",
+      "padding-top": "0px",
+      "padding-left": "0px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "21.456px",
+      "font-weight": "700",
+      "color": "rgb(255, 255, 255)",
+      "line-height": "24.1536px",
+      "text-align": "center"
+     },
+     "descStyle": {
+      "font-size": "16.2px",
+      "color": "rgb(255, 255, 255)",
+      "line-height": "37.944px",
+      "text-align": "center"
+     },
+     "buttonStyle": {
+      "font-size": "14.4px",
+      "background-color": "rgb(252, 243, 0)",
+      "color": "rgb(0, 0, 0)",
+      "padding-top": "15.84px",
+      "padding-left": "26.4528px",
+      "border-radius": "0px"
+     },
+     "sectionTitleStyle": {
+      "font-size": "67.0752px",
+      "font-weight": "700",
+      "color": "rgb(255, 255, 255)",
+      "text-align": "center",
+      "line-height": "85.1855px"
+     }
+    }
+   }
+  },
+  {
+   "id": "6785ba4eba72957b49e39da7",
+   "type": "list",
+   "theme": "white",
+   "divider": {
+    "type": "wavy",
+    "width": {
+     "value": 100,
+     "unit": "vw"
+    },
+    "height": {
+     "value": 6,
+     "unit": "vw"
+    },
+    "isFlipX": false,
+    "isFlipY": false,
+    "offset": {
+     "value": 0,
+     "unit": "px"
+    },
+    "stroke": {
+     "style": "solid",
+     "color": {
+      "type": "THEME_COLOR"
+     },
+     "thickness": {
+      "value": 6,
+      "unit": "px"
+     },
+     "dashLength": {
+      "value": 5,
+      "unit": "px"
+     },
+     "gapLength": {
+      "value": 15,
+      "unit": "px"
+     },
+     "linecap": "square"
+    }
+   },
+   "list": {
+    "layout": "simple",
+    "title": null,
+    "titleAlign": null,
+    "columns": 3,
+    "contentOrder": "media-first",
+    "verticalAlign": "top",
+    "gap": [
+     100,
+     100
+    ],
+    "padding": {
+     "top": "10vmax",
+     "bottom": "10vmax"
+    },
+    "fontSizes": {
+     "title": 1.2,
+     "body": 0.9,
+     "button": 0.8
+    },
+    "options": {
+     "maxColumns": 3,
+     "isCardEnabled": false,
+     "isMediaEnabled": true,
+     "isTitleEnabled": true,
+     "isBodyEnabled": true,
+     "isButtonEnabled": true,
+     "mediaAspectRatio": "4:3",
+     "layoutWidth": "inset",
+     "mediaWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "mediaAlignment": "center",
+     "contentWidth": {
+      "value": 100,
+      "unit": "%"
+     },
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "cardVerticalAlignment": "top",
+     "contentOrder": "media-first",
+     "verticalPaddingTop": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "verticalPaddingBottom": {
+      "value": 10,
+      "unit": "vmax"
+     },
+     "spaceBetweenColumns": {
+      "value": 100,
+      "unit": "px"
+     },
+     "spaceBetweenRows": {
+      "value": 100,
+      "unit": "px"
+     },
+     "spaceBetweenContentAndMedia": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowTitle": {
+      "value": 6,
+      "unit": "%"
+     },
+     "spaceBelowBody": {
+      "value": 6,
+      "unit": "%"
+     },
+     "cardPaddingTop": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingRight": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingBottom": {
+      "value": 20,
+      "unit": "px"
+     },
+     "cardPaddingLeft": {
+      "value": 20,
+      "unit": "px"
+     },
+     "titleFontSize": "heading-2",
+     "bodyFontSize": "paragraph-2",
+     "buttonFontSize": "button-medium",
+     "customOptions": {
+      "customTitleFontSize": {
+       "value": 1.2,
+       "unit": "rem"
+      },
+      "customBodyFontSize": {
+       "value": 0.9,
+       "unit": "rem"
+      },
+      "customButtonFontSize": {
+       "value": 0.8,
+       "unit": "rem"
+      }
+     }
+    },
+    "items": [
+     {
+      "title": "Men's Ministry",
+      "description": "<p>The Men’s Ministry at Kardia United Methodist Church is a community of men committed to growing in faith, building strong relationships, and serving others. Through fellowship, mentorship, and service, the ministry encourages men to lead with integrity, strengthen their spiritual walk, and make a positive impact in their families, church, and community.</p>",
+      "image": {
+       "src": "/media/img-6345.jpg",
+       "alt": "",
+       "width": 4032,
+       "height": 3024
+      },
+      "button": {
+       "text": "Go to page",
+       "href": "/mens-ministery",
+       "newWindow": false
+      }
+     },
+     {
+      "title": "WISE Women's Group",
+      "description": "<p>Kardia's women’s group, <strong>WISE</strong> <br><strong><em>(Women Inspired by God to Serve and Edify)</em></strong> is a supportive <br>community where women come together to grow in faith, build meaningful relationships, and serve others.</p>",
+      "image": {
+       "src": "/media/img-2436.jpg",
+       "alt": "",
+       "width": 2105,
+       "height": 1578
+      },
+      "button": {
+       "text": "Go to page",
+       "href": "/wise-womens-ministry",
+       "newWindow": false
+      }
+     },
+     {
+      "title": "Home Groups",
+      "description": "<p>Kardia currently offers two home groups that meet once a month—one in <strong>Manhattan Beach</strong>, reaching members across the Westside, and another in <strong>Palos Verdes</strong>. We’ve also added a new <strong>L.A. Home Group</strong>, connecting with members throughout Los Angeles and the Valley area.</p>",
+      "image": {
+       "src": "/media/img-3134.jpg",
+       "alt": "",
+       "width": 4032,
+       "height": 3024
+      },
+      "button": null
+     }
+    ],
+    "_wrapDataset": {
+     "cardTheme": "",
+     "sectionId": "user-items-list",
+     "sectionTitleEnabled": "true",
+     "spaceBelowSectionTitleValue": "70",
+     "spaceBelowSectionTitleUnit": "px",
+     "layoutWidth": "inset"
+    },
+    "_dataset": {
+     "controller": "UserItemsListSimple",
+     "numColumns": "3",
+     "contentOrder": "media-first",
+     "alignmentVertical": "top",
+     "sectionId": "6785ba4eba72957b49e39da7",
+     "currentContext": null,
+     "mediaAlignment": "center",
+     "titleAlignment": "center",
+     "bodyAlignment": "center",
+     "buttonAlignment": "center",
+     "titlePlacement": "center",
+     "bodyPlacement": "center",
+     "buttonPlacement": "center",
+     "layoutWidth": "inset",
+     "titleFontUnit": "rem",
+     "descriptionFontUnit": "rem",
+     "buttonFontUnit": "rem",
+     "spaceBetweenRows": "100px",
+     "spaceBetweenColumns": "100px",
+     "verticalPaddingTopValue": "10",
+     "verticalPaddingBottomValue": "10",
+     "verticalPaddingTopUnit": "vmax",
+     "verticalPaddingBottomUnit": "vmax",
+     "controllersBound": "UserItemsListSimple"
+    },
+    "_styles": {
+     "cardStyle": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-radius": "0px",
+      "padding-top": "0px",
+      "padding-left": "0px",
+      "box-shadow": "none"
+     },
+     "titleStyle": {
+      "font-size": "21.456px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "24.1536px",
+      "text-align": "center"
+     },
+     "descStyle": {
+      "font-size": "16.2px",
+      "color": "rgb(0, 0, 0)",
+      "line-height": "37.944px",
+      "text-align": "center"
+     },
+     "buttonStyle": {
+      "font-size": "14.4px",
+      "background-color": "rgb(252, 243, 0)",
+      "color": "rgb(0, 0, 0)",
+      "padding-top": "15.84px",
+      "padding-left": "26.4528px",
+      "border-radius": "0px"
+     },
+     "sectionTitleStyle": {
+      "font-size": "67.0752px",
+      "font-weight": "700",
+      "color": "rgb(0, 0, 0)",
+      "text-align": "center",
+      "line-height": "85.1855px"
+     }
+    }
+   }
+  }
+ ]
+}
