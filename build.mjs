@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderPage } from './src/render/page.js';
+import { generatedCss } from './src/render/css.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 // Accepts --key=value, --key value, and bare --flag.
@@ -23,39 +24,6 @@ const base = args.base || (preview ? '/website/' : '/');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
 const origin = (args.origin || (preview ? 'https://kardiaumc.github.io' : site.url)).replace(/\/$/, '');
 const OUT = path.resolve(ROOT, args.out || '_site');
-
-// ---------- generated CSS: palette, section themes, type scale ----------
-const lineHeight = (v) => `${(1.27 * (1 + (1 - v) / 25)).toFixed(4)}em`;
-const fsMobile = (v) => `calc((${v} - 1) * .012 * min(100vh, 900px) + 1rem)`;
-const fsDesktop = (v) => `min(calc((${v} - 1) * 1.2vw + 1rem), max(calc((${v} - 1) * .012 * 1800px + 1rem), calc(${v} * 1rem)))`;
-
-const generatedCss = () => {
-  const t = site.typography;
-  const sizes = { ...t.sizes };
-  const btn = { 'btn-primary': t.buttons.primary, 'btn-secondary': t.buttons.secondary, 'btn-tertiary': t.buttons.tertiary };
-  const all = { ...sizes, ...btn };
-  const vars = (fn) => Object.entries(all).map(([k, v]) => `--fs-${k}: ${fn(v)};`).join('\n  ');
-  const lh = ['h1', 'h2', 'h3', 'h4'].map((h) => `--lh-${h}: ${lineHeight(sizes[h])};`).join(' ');
-  const palette = Object.entries(site.colors).map(([k, v]) => `--${k}: ${v};`).join(' ');
-  const themes = Object.entries(site.themes)
-    .map(([name, v]) => `[data-theme="${name}"] {\n  ${Object.entries(v).map(([k, x]) => `${k}: ${x};`).join('\n  ')}\n}`)
-    .join('\n');
-  const root = Object.entries(site.themes.white).map(([k, x]) => `${k}: ${x};`).join(' ');
-  return `/* generated from content/site.json by build.mjs */
-:root { ${palette} }
-:root { ${root} }
-:root {
-  ${vars(fsMobile)}
-  ${lh}
-}
-@media screen and (min-width: 768px), screen and (orientation: landscape) {
-  :root {
-  ${vars(fsDesktop)}
-  }
-}
-${themes}
-`;
-};
 
 // ---------- helpers ----------
 const write = (rel, data) => {
@@ -102,7 +70,7 @@ const t0 = Date.now();
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-const css = generatedCss() + fs.readFileSync(path.join(ROOT, 'src/styles/site.css'), 'utf8');
+const css = generatedCss(site) + fs.readFileSync(path.join(ROOT, 'src/styles/site.css'), 'utf8');
 const js = fs.readFileSync(path.join(ROOT, 'src/scripts/site.js'), 'utf8');
 const assetVersion = crypto.createHash('sha1').update(css).update(js).digest('hex').slice(0, 10);
 write('assets/site.css', css);

@@ -6,6 +6,9 @@ import { button } from './blocks.js';
 
 const abs = (ctx, path) => (isExternal(path) ? path : `${ctx.origin}${url(ctx, path)}`);
 
+// The editor's live preview loads the stylesheet, script and font from the editor itself.
+const asset = (ctx, path) => (ctx.assetBase ? `${ctx.assetBase.replace(/\/$/, '')}${path}` : url(ctx, path));
+
 // The canonical address always points at the real domain, even on the preview copy.
 const canonical = (ctx, page) => `${ctx.site.url}${page.path === '/' ? '/' : page.path}`;
 
@@ -50,10 +53,10 @@ ${ctx.preview ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta 
 <meta property="og:url" content="${esc(canonical(ctx, page))}">
 <meta property="og:type" content="website">
 ${desc ? `<meta property="og:description" content="${esc(desc)}">\n` : ''}${image ? `<meta property="og:image" content="${esc(abs(ctx, image))}">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta name="twitter:title" content="${esc(title)}">
-${desc ? `<meta name="twitter:description" content="${esc(desc)}">\n` : ''}${s.favicon ? `<link rel="icon" href="${esc(url(ctx, s.favicon))}">\n` : ''}<script>(function(d){var c=d.documentElement.classList;c.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('anim');setTimeout(function(){if(!c.contains('js-ready')){c.remove('js');c.remove('anim')}},4000)})(document)</script>
-<link rel="preload" href="${url(ctx, '/assets/fonts/dm-sans-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${url(ctx, `/assets/site.css?v=${v}`)}">
-<script src="${url(ctx, `/assets/site.js?v=${v}`)}" defer></script>
+${desc ? `<meta name="twitter:description" content="${esc(desc)}">\n` : ''}${s.favicon ? `<link rel="icon" href="${esc(url(ctx, s.favicon))}">\n` : ''}${ctx.editor ? "<script>document.documentElement.classList.add('js')</script>" : `<script>(function(d){var c=d.documentElement.classList;c.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('anim');setTimeout(function(){if(!c.contains('js-ready')){c.remove('js');c.remove('anim')}},4000)})(document)</script>`}
+<link rel="preload" href="${asset(ctx, '/assets/fonts/dm-sans-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${asset(ctx, `/assets/site.css?v=${v}`)}">
+<script src="${asset(ctx, `/assets/site.js?v=${v}`)}" defer></script>
 ${page.slug === 'home' ? structuredData(ctx) : ''}
 ${ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(ga)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(ga)}');</script>` : ''}

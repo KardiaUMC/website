@@ -28,6 +28,15 @@ https://kardiaumc.github.io/website/, hidden from search engines and without ana
 domain moves over, set the repository variable `SITE_LIVE` to `true` (Settings > Secrets and
 variables > Actions > Variables) and run the workflow again.
 
+## Editor
+
+`editor/` holds the private website editor: invited volunteers sign in with Google, change text
+and photos on the real page, see a full-size preview of their draft, and press Publish. Publishing
+commits the page (and any new photos) to this repo through a GitHub App, and the workflow above
+puts it live. Every earlier version of a page can be shown and restored from the editor's
+History. It runs free on Cloudflare. See [editor/SETUP.md](editor/SETUP.md) for the one-time
+setup and for trying it on your own computer.
+
 ## Where things live
 
 | Path | What it is |
@@ -38,6 +47,7 @@ variables > Actions > Variables) and run the workflow again.
 | `src/render/` | Turns the JSON into HTML |
 | `src/styles/site.css` | All the styles |
 | `src/scripts/site.js` | Menus, slideshows, carousels, the photo viewer, forms and other interactive parts |
+| `editor/` | The website editor (see above) |
 | `build.mjs` | Writes every page, the sitemap, `robots.txt` and the 404 page into `_site/` |
 
 ## Layout grid

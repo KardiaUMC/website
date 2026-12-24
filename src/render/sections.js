@@ -93,13 +93,16 @@ const gridSection = (ctx, s, i) => {
 
 // ---------- list (cards) ----------
 
+// In the editor's preview, each card says which item it is, so a click can find it in the page data.
+const edItem = (ctx, n) => (ctx.editor ? ` data-ed-item="${n}"` : '');
+
 const ratio = (r) => {
   if (!r || r === 'original') return null;
   const [a, b] = String(r).split(':').map(Number);
   return a && b ? `${a}/${b}` : null;
 };
 
-const listItem = (ctx, L, it) => {
+const listItem = (ctx, L, it, n) => {
   const o = L.options;
   const media = o.isMediaEnabled && it.image
     ? `<div class="li-media${ratio(o.mediaAspectRatio) ? ' li-media--ar' : ''}">${img(ctx, it.image, { cls: 'li-img', sizes: `(min-width: 768px) ${Math.round(100 / (o.maxColumns || 1))}vw, 100vw` })}</div>`
@@ -110,7 +113,7 @@ const listItem = (ctx, L, it) => {
     ? `<div class="li-btn">${button(ctx, { ...it.button, variant: 'list', size: 'medium' })}</div>`
     : '';
   const content = title || desc || btn ? `<div class="li-content">${title}${desc}${btn}</div>` : '';
-  return `<li class="li${o.isCardEnabled ? ' li--card' : ''}">${o.contentOrder === 'media-last' ? content + media : media + content}</li>`;
+  return `<li class="li${o.isCardEnabled ? ' li--card' : ''}"${edItem(ctx, n)}>${o.contentOrder === 'media-last' ? content + media : media + content}</li>`;
 };
 
 // Where a narrowed piece sits inside the card: left, center or right.
@@ -151,12 +154,12 @@ const listVars = (L) => {
   };
 };
 
-const listTitle = (ctx, L) => (L.title ? `<div class="list-title"${L.titleAlign ? ` style="text-align:${esc(L.titleAlign)}"` : ''}>${richText(ctx, L.title)}</div>` : '');
+const listTitle = (ctx, L) => (L.title ? `<div class="list-title"${ctx.editor ? ' data-ed="list-title"' : ''}${L.titleAlign ? ` style="text-align:${esc(L.titleAlign)}"` : ''}>${richText(ctx, L.title)}</div>` : '');
 
 const simpleList = (ctx, s, i) => {
   const L = s.list;
   const head = open(ctx, s, i, 'list', listVars(L), `list--simple lw-${L.options.layoutWidth || 'inset'}`);
-  return `${head}${background(ctx, s, i === 0)}<div class="sec-content list-wrap">${listTitle(ctx, L)}<ul class="list-grid">${L.items.map((it) => listItem(ctx, L, it)).join('')}</ul></div></section>`;
+  return `${head}${background(ctx, s, i === 0)}<div class="sec-content list-wrap">${listTitle(ctx, L)}<ul class="list-grid">${L.items.map((it, n) => listItem(ctx, L, it, n)).join('')}</ul></div></section>`;
 };
 
 // The old site's arrow icons: a long arrow on wide screens, a short one in a solid circle on phones.
@@ -172,7 +175,7 @@ const carouselList = (ctx, s, i) => {
   const arrows = o.navigationControls === 'arrows' && L.items.length > 1
     ? `<div class="car-nav">${carArrow('prev', 'Previous')}${carArrow('next', 'Next')}</div>`
     : '';
-  return `${head}${background(ctx, s, i === 0)}<div class="sec-content list-wrap">${listTitle(ctx, L)}<div class="car"${attrs({ 'data-loop': o.isInfiniteEnabled ? 'true' : null, 'data-cols': o.maxColumns || 1 })}><ul class="car-track">${L.items.map((it) => listItem(ctx, L, it)).join('')}</ul>${arrows}</div></div></section>`;
+  return `${head}${background(ctx, s, i === 0)}<div class="sec-content list-wrap">${listTitle(ctx, L)}<div class="car"${attrs({ 'data-loop': o.isInfiniteEnabled ? 'true' : null, 'data-cols': o.maxColumns || 1 })}><ul class="car-track">${L.items.map((it, n) => listItem(ctx, L, it, n)).join('')}</ul>${arrows}</div></div></section>`;
 };
 
 const bannerList = (ctx, s, i) => {
@@ -191,7 +194,7 @@ const bannerList = (ctx, s, i) => {
       const title = o.isTitleEnabled && it.title ? `<h2 class="bn-title">${esc(it.title)}</h2>` : '';
       const desc = o.isBodyEnabled && it.description ? `<div class="bn-desc">${richText(ctx, it.description)}</div>` : '';
       const btn = o.isButtonEnabled && it.button && it.button.href ? `<div class="bn-btn">${button(ctx, { ...it.button, variant: 'banner', size: 'medium' })}</div>` : '';
-      return `<li class="bn-slide${n === 0 ? ' is-active' : ''}"><div class="bn-media">${bgImg}<div class="sec-overlay" style="opacity:${(s.background && s.background.overlayOpacity) || 0}"></div></div><div class="bn-content">${title}${desc}${btn}</div></li>`;
+      return `<li class="bn-slide${n === 0 ? ' is-active' : ''}"${edItem(ctx, n)}><div class="bn-media">${bgImg}<div class="sec-overlay" style="opacity:${(s.background && s.background.overlayOpacity) || 0}"></div></div><div class="bn-content">${title}${desc}${btn}</div></li>`;
     })
     .join('');
   const arrows = o.navigationControls === 'arrows' && L.items.length > 1
@@ -217,7 +220,7 @@ const gallerySection = (ctx, s, i) => {
     .map((im, n) => {
       const pic = img(ctx, im, { cls: 'g-img', sizes: `(min-width: 768px) ${Math.round(100 / (g.columns || 3))}vw, 50vw`, lazy: n > 5 });
       const inner = g.lightbox ? `<a class="g-link" href="${esc(url(ctx, im.src))}" data-lightbox>${pic}</a>` : pic;
-      return `<li class="g-item">${inner}</li>`;
+      return `<li class="g-item"${ctx.editor ? ` data-ed-img="${n}"` : ''}>${inner}</li>`;
     })
     .join('');
   return `${head}<div class="sec-bg"></div><div class="sec-content g-wrap"><ul class="g-grid${g.animation && g.animation !== 'none' ? ' g-anim' : ''}${g.lightbox ? '' : ' g-plain'}"${g.lightbox ? ' data-lightbox-group' : ''}>${items}</ul></div></section>`;

@@ -1,0 +1,25 @@
+{
+  "name": "kardia-site-editor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Invite-only editor for the Kardia UMC website: a Cloudflare Worker plus a browser app.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev && wrangler dev --port 8787",
+    "mock-github": "node dev/mock-github.mjs",
+    "db:local": "wrangler d1 migrations apply kardia-editor --local",
+    "db:remote": "wrangler d1 migrations apply kardia-editor --remote",
+    "deploy": "node build.mjs && wrangler deploy",
+    "test": "node --test test/*.test.mjs",
+    "test:servers": "zsh dev/test-servers.sh",
+    "test:e2e": "uv run --quiet --with playwright python -I test/e2e.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

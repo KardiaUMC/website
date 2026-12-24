@@ -1,0 +1,10 @@
+# Settings for trying the editor on this computer. Copy this file to .dev.vars (never committed).
+# They point the editor at the mock GitHub server (dev/mock-github.mjs), so nothing real changes.
+DEV_LOGIN=true
+GITHUB_API=http://localhost:8799
+GITHUB_TOKEN=dev
+MEDIA_ORIGIN=http://localhost:8799/raw
+GOOGLE_JWKS_URL=http://localhost:8799/__test/jwks
+GOOGLE_CLIENT_ID=mock-client.apps.googleusercontent.com
+BOOTSTRAP_ADMINS=admin@example.test
+SITE_URL=http://localhost:8790

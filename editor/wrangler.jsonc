@@ -1,0 +1,32 @@
+// Cloudflare settings for the Kardia site editor. See SETUP.md for the one-time setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kardia-editor",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // The editor's screens. The Worker answers /api/* and /preview-media/* itself.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/preview-media/*"]
+  },
+  // Editor list, invitations, sessions, drafts, page locks and activity.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kardia-editor", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Photos uploaded but not yet published.
+  "kv_namespaces": [
+    { "binding": "MEDIA", "id": "00000000000000000000000000000000" }
+  ],
+  // Settings that are safe to be public. Secrets (the GitHub App key, the first admin's address)
+  // are set with `wrangler secret put`, never written here.
+  "vars": {
+    "GITHUB_OWNER": "KardiaUMC",
+    "GITHUB_REPO": "website",
+    "GITHUB_BRANCH": "main",
+    "GITHUB_APP_ID": "",
+    "GOOGLE_CLIENT_ID": "",
+    "SITE_URL": "https://kardiaumc.github.io/website"
+  },
+  "observability": { "enabled": true }
+}

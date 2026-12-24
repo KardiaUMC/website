@@ -942,7 +942,7 @@
     "fontSizes": {
      "title": 2.2,
      "body": 1.2,
-     "button": 1.0
+     "button": 1
     },
     "options": {
      "maxColumns": 1,
@@ -1666,8 +1666,8 @@
       "letter-spacing": "normal",
       "text-transform": "capitalize"
      },
-     "fontSize": 8.0,
-     "itemGap": 1.0
+     "fontSize": 8,
+     "itemGap": 1
     }
    ]
   }

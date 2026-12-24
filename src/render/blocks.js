@@ -144,7 +144,7 @@ const galleryBlock = (ctx, b) => {
       // Only the first photo loads with the page; site.js loads the others as the slideshow reaches them.
       let pic = img(ctx, im, { cls: 'gs-img', sizes: '100vw', lazy: false });
       if (i > 0) pic = pic.replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="');
-      return `<figure class="gs-slide${i === 0 ? ' is-active' : ''}">${pic}</figure>`;
+      return `<figure class="gs-slide${i === 0 ? ' is-active' : ''}"${ctx.editor ? ` data-ed-img="${i}"` : ''}>${pic}</figure>`;
     })
     .join('');
   const thumbs = b.thumbnails
