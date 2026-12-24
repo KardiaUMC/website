@@ -235,3 +235,33 @@ textarea.inp { resize: vertical; min-height: 70px; }
   .invite-row { grid-template-columns: 1fr; }
   .stage.is-phone .frames { inset: 0; width: auto; margin: 0; border: 0; border-radius: 0; }
 }
+
+/* ---------- layout tools (Phase 2) ---------- */
+
+.sr-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+label.btn { position: relative; }
+label.btn:focus-within { outline: 3px solid #8fb0ff; outline-offset: 1px; }
+label.btn.is-disabled { opacity: .45; pointer-events: none; }
+.btn--bad { color: var(--bad); }
+.btn--bad:hover:not(:disabled) { background: var(--bad-bg); border-color: #f3b8b2; }
+.swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.swatch { display: flex; align-items: center; gap: 8px; padding: 6px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: pointer; text-align: left; }
+.swatch:hover { border-color: #b9c0cc; }
+.swatch.is-on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.swatch-chip { display: grid; place-items: center; width: 34px; height: 28px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, .15); font-weight: 700; font-size: 13px; }
+.range { width: 100%; accent-color: var(--accent); }
+.lbl--row { display: flex; justify-content: space-between; gap: 8px; }
+.range-val { font-weight: 400; color: var(--ink-3); }
+.seg--panel { display: flex; }
+.seg--panel .seg-btn { flex: 1; border-right: 1px solid var(--line); }
+.seg--panel .seg-btn:last-child { border-right: 0; }
+.poster { width: 100%; max-height: 180px; object-fit: cover; border-radius: 6px; display: block; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+.pick { display: grid; align-content: start; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+button.pick:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pick--files { cursor: default; }
+.pick-name { font-size: 15px; }
+.pick-about { font-size: 13px; color: var(--ink-3); }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.toast-btn { border: 0; background: transparent; color: #fff; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; white-space: nowrap; }
+.arrange .row { margin: 8px 0; }

@@ -3,6 +3,9 @@
 
 import { readRich, readPlain, ensureBlocks, cleanPaste, plainToHtml } from './text.js';
 import { toast } from './dom.js';
+import { Layout, LAYOUT_CSS, CONTROLS } from './layout.js';
+import { blockPlacement } from '../render/blocks.js';
+import { style } from '../render/util.js';
 
 // Outlines and editing cues drawn inside the preview.
 const FRAME_CSS = `
@@ -18,10 +21,7 @@ html.ed img { -webkit-user-drag: none; user-select: none; }
 html.ed .ed-editing a { cursor: text; }
 `;
 
-export const frameHead = () => `<style>${FRAME_CSS}</style>`;
-
-// The site's own controls (slideshow arrows, menu folders) keep working in the preview.
-const CONTROLS = '.car-prev, .car-next, .bn-prev, .bn-next, .gs-prev, .gs-next, .gs-thumb, .nav-folder-title, .burger, [data-folder], [data-back]';
+export const frameHead = () => `<style>${FRAME_CSS}${LAYOUT_CSS}</style>`;
 
 const sectionsOf = (doc) => [...doc.querySelectorAll('main > section.sec')];
 
@@ -90,6 +90,7 @@ export class Frames {
     this.active = null;
     this.token = 0;
     this.hoverEl = null;
+    this.layout = new Layout(E);
   }
 
   get el() { return this.active; }
@@ -132,6 +133,7 @@ export class Frames {
     const el = elementFor(doc, this.E.S.sel);
     if (el) el.classList.add('ed-sel');
     doc.documentElement.classList.toggle('ed-ro', !this.E.canEdit());
+    this.layout.draw();
   }
 
   scrollToSelection() {
@@ -155,6 +157,42 @@ export class Frames {
     return true;
   }
 
+  // After a block moves, resizes or changes its stacking order: sets each block's place in a
+  // section from the data, the same way the site's render code writes it.
+  applyPlaces(s, section) {
+    const doc = this.doc;
+    const secEl = doc && sectionsOf(doc)[s];
+    const fe = secEl && secEl.querySelector('.fe');
+    if (!fe || !section || !section.grid) return false;
+    const els = section.blocks.map((b) => [b, fe.querySelector(`:scope > .fe-block[data-id="${CSS.escape(b.id)}"]`)]);
+    if (els.some(([, el]) => !el) || fe.querySelectorAll(':scope > .fe-block').length !== els.length) return false;
+    for (const [b, el] of els) el.setAttribute('style', style(blockPlacement(b.layout)));
+    fe.style.setProperty('--rows-m', String(section.grid.rows.mobile));
+    fe.style.setProperty('--rows-d', String(section.grid.rows.desktop));
+    this.relayout();
+    this.drawSelection();
+    return true;
+  }
+
+  // Starts typing in a text block, for example one just added.
+  editBlockText(s, id, { selectAll = false } = {}) {
+    const doc = this.doc;
+    const secEl = doc && sectionsOf(doc)[s];
+    const el = secEl && secEl.querySelector(`.fe-block[data-id="${CSS.escape(id)}"] .txt`);
+    if (!el || !this.E.canEdit()) return;
+    this.active.focus();
+    this.startEdit({ el, kind: 'rich', owner: { kind: 'block', s, id }, field: ['html'] });
+    el.focus();
+    if (selectAll) {
+      const r = doc.createRange();
+      r.selectNodeContents(el);
+      const ws = doc.defaultView.getSelection();
+      ws.removeAllRanges();
+      ws.addRange(r);
+    }
+    this.E.toolbar.place();
+  }
+
   setHover(el) {
     if (this.hoverEl === el) return;
     if (this.hoverEl) this.hoverEl.removeAttribute('data-ed-hover');
@@ -167,6 +205,8 @@ export class Frames {
   wire(win, doc) {
     const E = this.E;
     doc.documentElement.classList.add('ed');
+    // The layout layer listens first, so a drag on a handle never starts typing.
+    this.layout.attach(win, doc);
     this.hoverEl = null;
     this.drawSelection();
 
@@ -214,6 +254,7 @@ export class Frames {
         if (mod && e.key.toLowerCase() === 'k' && ed.kind === 'rich') { e.preventDefault(); E.toolbar.link(); }
         return;
       }
+      if (this.layout.key(e)) return;
       if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) E.redo(); else E.undo(); }
       else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); E.redo(); }
       else if (e.key === 'Escape') E.select(null);

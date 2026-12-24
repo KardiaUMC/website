@@ -10,10 +10,13 @@ const RICH_KEYS = new Set(['html', 'description']);
 const PLAIN_KEYS = new Set(['title', 'text', 'alt', 'label', 'submitLabel', 'heading', 'name']);
 export const MEDIA_RE = /^\/media\/(?:video\/)?[a-z0-9][a-z0-9._-]{0,120}$/i;
 export const MEDIA_NAME_RE = /^[a-z0-9][a-z0-9-]{0,80}\.(?:jpg|png)$/;
+export const VIDEO_NAME_RE = /^[a-z0-9][a-z0-9-]{0,80}\.mp4$/;
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 const MAX_CHARS = 50_000;
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isGap = (v) => v === undefined || v === null || isNum(v) || /^\d{1,3}(?:\.\d+)?$/.test(String(v));
 
 const gridLine = (v, max) => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 1 && n <= max) && v[0] < v[1];
 
@@ -23,6 +26,8 @@ const checkLayout = (layout, where, errors) => {
     const l = layout[bp];
     if (!l) continue;
     if (!gridLine(l.col, cols) || !gridLine(l.row, 500)) errors.push(`${where}: its ${bp} position is off the grid`);
+    // These go straight into the page's styles, so they must be plain numbers.
+    if (l.z !== undefined && !Number.isInteger(l.z)) errors.push(`${where}: its ${bp} stacking order is not a number`);
   }
 };
 
@@ -30,6 +35,9 @@ const checkLayout = (layout, where, errors) => {
 const clean = (node, path, errors) => {
   if (Array.isArray(node)) { node.forEach((v, i) => clean(v, `${path}[${i}]`, errors)); return; }
   if (!isObj(node)) return;
+  if (typeof node.src === 'string') {
+    for (const k of ['width', 'height']) if (node[k] != null && !isNum(node[k])) errors.push(`${path}.${k}: is not a number`);
+  }
   for (const [k, v] of Object.entries(node)) {
     if (typeof v === 'string') {
       if (v.length > MAX_CHARS) errors.push(`${path}.${k}: is too long`);
@@ -55,12 +63,27 @@ export const checkPage = (page, slug) => {
   page.sections.forEach((s, i) => {
     const where = `Section ${i + 1}`;
     if (!isObj(s) || !SECTION_TYPES.has(s.type)) { errors.push(`${where}: unknown kind of section`); return; }
+    if (isObj(s.background) && s.background.overlayOpacity != null) {
+      const o = s.background.overlayOpacity;
+      if (!(isNum(o) && o >= 0 && o <= 1)) errors.push(`${where}: its background shade is not a number from 0 to 1`);
+    }
     if (s.type === 'grid') {
+      const r = isObj(s.grid) && s.grid.rows;
+      if (!isObj(r) || ![r.mobile, r.desktop].every((n) => Number.isInteger(n) && n >= 1 && n < 500)) errors.push(`${where}: its number of rows is missing`);
+      const gap = isObj(s.grid) ? s.grid.gap : undefined;
+      if (!(Array.isArray(gap) ? gap.every(isGap) : isGap(gap))) errors.push(`${where}: its spacing is not a number`);
       if (!Array.isArray(s.blocks)) errors.push(`${where}: has no blocks`);
-      else s.blocks.forEach((b, j) => {
-        if (!isObj(b) || !BLOCK_TYPES.has(b.type)) errors.push(`${where}, block ${j + 1}: unknown kind of block`);
-        else checkLayout(b.layout, `${where}, block ${j + 1}`, errors);
-      });
+      else {
+        s.blocks.forEach((b, j) => {
+          if (!isObj(b) || !BLOCK_TYPES.has(b.type)) errors.push(`${where}, block ${j + 1}: unknown kind of block`);
+          else {
+            checkLayout(b.layout, `${where}, block ${j + 1}`, errors);
+            if (b.thumbnailHeight != null && !isNum(b.thumbnailHeight)) errors.push(`${where}, block ${j + 1}: its thumbnail size is not a number`);
+          }
+        });
+        const ids = s.blocks.map((b) => b && b.id);
+        if (ids.some((id) => typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) || new Set(ids).size !== ids.length) errors.push(`${where}: two blocks have the same name`);
+      }
     }
     if (s.type === 'list' && !(isObj(s.list) && Array.isArray(s.list.items))) errors.push(`${where}: its list is missing`);
     if (s.type === 'gallery' && !(isObj(s.gallery) && Array.isArray(s.gallery.images))) errors.push(`${where}: its photos are missing`);
@@ -92,7 +115,7 @@ export const mediaUsed = (page) => {
 
 // New photos need a description for screen readers before they go live.
 export const missingAlt = (page, names) => {
-  const wanted = new Set(names.map((n) => `/media/${n}`));
+  const wanted = new Set(names.filter((n) => !n.startsWith('video/')).map((n) => `/media/${n}`));
   let count = 0;
   const walk = (n) => {
     if (Array.isArray(n)) n.forEach(walk);

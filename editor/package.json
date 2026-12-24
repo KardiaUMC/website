@@ -17,7 +17,7 @@
     "deploy": "node build.mjs && wrangler deploy",
     "test": "node --test test/*.test.mjs",
     "test:servers": "zsh dev/test-servers.sh",
-    "test:e2e": "uv run --quiet --with playwright python -I test/e2e.py"
+    "test:e2e": "uv run --quiet --with playwright python -I test/e2e.py && uv run --quiet --with playwright python -I test/layout_e2e.py"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

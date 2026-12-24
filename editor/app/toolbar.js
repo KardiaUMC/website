@@ -102,8 +102,10 @@ export const createToolbar = (E) => {
     const k = f.width / (E.frames.el.offsetWidth || f.width);
     const tw = el.offsetWidth;
     const th = el.offsetHeight;
-    // Above the text, or below it when there is no room; always inside the preview.
-    let top = f.top + r.top * k - th - 10;
+    // Above the text (and above the block's Move tab), or below it when there is no room;
+    // always inside the preview.
+    const tab = E.frames.layout.tabTop();
+    let top = f.top + Math.min(r.top, tab ?? r.top) * k - th - 10;
     if (top < f.top + 6) top = f.top + r.bottom * k + 10;
     top = Math.min(Math.max(top, f.top + 6), f.bottom - th - 6);
     const left = Math.max(f.left + 6, Math.min(f.left + r.left * k, f.right - tw - 6));

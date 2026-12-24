@@ -13,12 +13,15 @@ address, which Cloudflare only gives you after the first deploy.
 | --- | --- | --- |
 | Cloudflare Workers | Serves the editor, signs people in, saves drafts, publishes | 100,000 requests a day; the editor's own files are free and unlimited |
 | Cloudflare D1 | Editor list, sessions, drafts, page locks, activity log | 5 million rows read and 100,000 written a day; 500 MB |
-| Cloudflare KV | New photos waiting to be published | 1,000 writes a day (each photo is 3 writes, so about 330 photos a day) |
+| Cloudflare KV | New photos and videos waiting to be published | 1,000 writes a day (each photo is 3 writes, so about 330 photos a day; each video is 1) |
 | GitHub App | Saves published pages and photos to this repo | 5,000 requests an hour |
 | Google sign-in | Checks who is signing in | Free |
 
-A page can be published with at most 12 new photos at a time, because a free Worker can make
-50 outside requests per visit. The editor says so if someone goes over.
+A page can be published with at most 12 new photos or videos at a time, because a free Worker
+can make 50 outside requests per visit. The editor says so if someone goes over. A free Worker
+also has 10 ms of computing time per visit (waiting for storage or GitHub does not count), so
+the editor checks uploads with the runtime's own base64 decoder and keeps videos as they are,
+which took about a millisecond for the 12 MB homepage video when tested on a Mac.
 
 ## 1. Install
 
@@ -139,9 +142,14 @@ Open http://127.0.0.1:8787 and use the test sign-in with `admin@example.test`. T
 GitHub works on a copy of the content in `../.mock-work/`. With the servers running:
 
 ```sh
-npm test            # content checks and the text cleaner
+npm test            # content checks, the text cleaner, and new blocks and sections
 npm run test:e2e    # drives the editor in a browser (needs uv); screenshots in test/shots/
 ```
+
+`test:e2e` runs `test/e2e.py` (text, photos, publishing, people) and then `test/layout_e2e.py`
+(moving, resizing, adding, section settings, tablet and phone). The layout test plays the
+background video in Google Chrome when it is installed. Both expect fresh servers: restart
+`npm run test:servers` before running them again.
 
 ## How it fits together
 

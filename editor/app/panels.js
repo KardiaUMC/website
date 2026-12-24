@@ -2,6 +2,8 @@
 
 import { h, clear, dateTime } from './dom.js';
 import { linkFields } from './links.js';
+import { newDivider } from './blueprints.js';
+import { MAX_VIDEO_MB } from './photos.js';
 
 const BLOCK_NAMES = { text: 'Text', image: 'Photo', button: 'Button', form: 'Form', marquee: 'Scrolling text', instagram: 'Instagram', social: 'Social links', gallery: 'Photo slideshow' };
 
@@ -14,6 +16,17 @@ export const thumbSrc = (src, big = false) => {
   const name = src.replace(/^\/media\//, '');
   return `/preview-media/media/${big || /\//.test(name) ? '' : 'w1000/'}${name}`;
 };
+
+const button = (label, onclick, { cls = 'btn', disabled = false } = {}) => h('button', { type: 'button', class: cls, onclick, disabled }, label);
+
+// A button that opens the file chooser (a label, so the chooser opens straight from the click).
+const fileButton = (label, accept, onFile, { cls = 'btn', disabled = false } = {}) => {
+  const input = h('input', { type: 'file', accept, class: 'sr-input', disabled });
+  input.addEventListener('change', () => { const f = input.files[0]; input.value = ''; if (f) onFile(f); });
+  return h('label', { class: `${cls}${disabled ? ' is-disabled' : ''}` }, label, input);
+};
+
+const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif';
 
 const field = (label, input, hint) => {
   const id = `f${Math.random().toString(36).slice(2, 8)}`;
@@ -133,13 +146,18 @@ const pagePanel = (E) => {
   if (S.staleDraft) {
     parts.push(h('div', { class: 'callout callout--warn' }, h('p', {}, 'Someone published this page after this draft was started. Publishing the draft will replace their version, so check the page first.')));
   }
+  const lay = E.bigScreen();
   parts.push(h('h3', { class: 'sub' }, 'How to edit'),
     h('ul', { class: 'tips' },
       h('li', {}, 'Click any words on the page to change them. A bar appears above the text for headings, bold, links and lists.'),
       h('li', {}, 'Click a photo to replace it, or drop a photo file onto it.'),
       h('li', {}, 'Click a button to change its words or where it goes.'),
-      h('li', {}, 'Use Preview to see the draft full size, then Publish to make it live.')));
-  return parts;
+      lay ? h('li', {}, 'Drag a block to move it, and drag its corners or sides to resize it. Text blocks move by the Move tab above them.') : null,
+      lay ? h('li', {}, 'To add a section, point at the line between two sections and press Add section. Click the background of a section for its colors, height and edge.') : null,
+      lay ? h('li', {}, 'Desktop and Phone each have their own layout. Arrange each one in its own view.') : null,
+      h('li', {}, 'Use Preview to see the draft full size, then Publish to make it live.')),
+    lay ? null : note('Moving blocks and changing layouts works on a computer or tablet. On a phone you can change words and photos.'));
+  return parts.filter(Boolean);
 };
 
 const blockPanel = (E, sel) => {
@@ -164,7 +182,29 @@ const blockPanel = (E, sel) => {
     out.push(note('Click a photo below to replace it or change its description.'), galleryGrid(E, sel, b.images || []));
   } else if (b.type === 'instagram') out.push(note('Shows the church\'s latest Instagram posts.'), later('Instagram settings'));
   else if (b.type === 'social') out.push(note('These links come from the site settings.'), later('Site settings'));
+  out.push(arrange(E, sel, b));
   return out;
+};
+
+// Moving, stacking, copying and removing a block.
+const arrange = (E, sel, b) => {
+  if (!E.canEdit()) return null;
+  if (!E.bigScreen()) return note('Moving, resizing and adding blocks works on a computer or tablet.');
+  if (!E.canLayout()) return null;
+  const place = E.stackPlace(sel);
+  const phone = E.layoutName() === 'phone';
+  return h('div', { class: 'arrange' },
+    h('h3', { class: 'sub' }, 'Arrange'),
+    h('p', { class: 'hint' }, b.type === 'text' ? 'Drag the Move tab above the block to move it.' : 'Drag the block to move it.', ' Drag a corner or side to resize it. The arrow keys move it one step.'),
+    h('p', { class: 'hint' }, phone
+      ? 'You are arranging the phone layout. The desktop layout stays as it is.'
+      : 'You are arranging the desktop layout. Phones have a layout of their own: switch to Phone to arrange it.'),
+    h('div', { class: 'row' },
+      button('Bring forward', () => E.restackBlock(sel, 1), { disabled: !place || place.at === place.of }),
+      button('Send back', () => E.restackBlock(sel, -1), { disabled: !place || place.at === 1 })),
+    h('div', { class: 'row' },
+      button('Copy', () => E.duplicateBlock(sel)),
+      button('Remove', () => E.removeBlock(sel), { cls: 'btn btn--bad' })));
 };
 
 const galleryGrid = (E, sel, images) => h('div', { class: 'thumbs' }, images.map((im, n) => h('button', {
@@ -199,18 +239,184 @@ const itemPanel = (E, sel) => {
   return out;
 };
 
+const THEME_NAMES = { white: 'White', black: 'Black', dark: 'Dark', bright: 'Bright' };
+const HEIGHTS = [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large'], ['custom', 'Custom']];
+const LINE_COLORS = [['theme', 'Same as the words'], ['accent', 'Accent'], ['darkAccent', 'Dark accent'], ['lightAccent', 'Light accent'], ['black', 'Black'], ['white', 'White']];
+
+const selectField = (label, options, value, onChange, hint) => {
+  const sel = h('select', { class: 'inp' }, options.map(([v, t]) => h('option', { value: v, selected: v === value }, t)));
+  sel.addEventListener('change', () => onChange(sel.value));
+  return field(label, sel, hint);
+};
+
+const checkField = (label, checked, onChange) => {
+  const box = h('input', { type: 'checkbox', checked });
+  box.addEventListener('change', () => onChange(box.checked));
+  return h('label', { class: 'check' }, box, label);
+};
+
+// A slider. onInput runs while it moves; onDone once it is let go.
+const rangeField = (label, { min, max, step = 1, value, unit = '' }, onInput, onDone) => {
+  const out = h('output', { class: 'range-val' }, `${value}${unit}`);
+  const r = h('input', { type: 'range', class: 'range', min: String(min), max: String(max), step: String(step), value: String(value) });
+  r.addEventListener('input', () => { out.textContent = `${r.value}${unit}`; onInput(Number(r.value)); });
+  r.addEventListener('change', () => onDone(Number(r.value)));
+  const id = `f${Math.random().toString(36).slice(2, 8)}`;
+  r.id = id;
+  return h('div', { class: 'fld' }, h('label', { class: 'lbl lbl--row', for: id }, h('span', {}, label), out), r);
+};
+
+const segment = (label, options, value, onPick) => h('div', { class: 'fld' },
+  h('span', { class: 'lbl' }, label),
+  h('div', { class: 'seg seg--panel', role: 'group', 'aria-label': label }, options.map(([v, t]) => h('button', {
+    type: 'button', class: 'seg-btn', 'aria-pressed': String(v === value), onclick: () => onPick(v),
+  }, t))));
+
+const secEl = (E, s) => (E.frames.doc ? E.frames.doc.querySelectorAll('main > section.sec')[s] : null);
+
+const themeFields = (E, sel, s) => {
+  const themes = E.S.site.themes || {};
+  const cur = s.theme || 'white';
+  return h('div', {},
+    h('h3', { class: 'sub' }, 'Colors'),
+    h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Section colors' }, Object.keys(themes).map((name) => {
+      const t = themes[name];
+      return h('button', {
+        type: 'button', role: 'radio', 'aria-checked': String(name === cur), class: `swatch${name === cur ? ' is-on' : ''}`,
+        onclick: () => { E.updateSection(sel.s, (sec) => { sec.theme = name; }); E.renderPanel(); },
+      }, h('span', { class: 'swatch-chip', style: { background: t['--siteBackgroundColor'], color: t['--headingLargeColor'] || t['--paragraphMediumColor'] } }, 'Aa'),
+      h('span', {}, THEME_NAMES[name] || name));
+    })));
+};
+
+const heightFields = (E, sel, s) => {
+  const height = HEIGHTS.some(([v]) => v === s.height) ? s.height : 'custom';
+  const parts = [h('h3', { class: 'sub' }, 'Height'),
+    selectField('Section height', HEIGHTS, height, (v) => {
+      E.updateSection(sel.s, (sec) => { sec.height = v; if (v === 'custom' && typeof sec.customHeight !== 'number') sec.customHeight = 0; });
+      E.renderPanel();
+    }, 'Small, Medium and Large fill a third, two thirds or all of the screen. A section always grows to fit what is in it.')];
+  if (height === 'custom') {
+    parts.push(rangeField('Least height', { min: 0, max: 100, value: s.customHeight || 0, unit: '% of the screen' },
+      (v) => E.updateSection(sel.s, (sec) => { sec.customHeight = v; }, { key: 'height', refresh: 'none' }),
+      () => E.redraw()));
+  }
+  parts.push(segment('Content sits at the', [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], s.alignV || 'middle', (v) => {
+    E.updateSection(sel.s, (sec) => { sec.alignV = v; });
+    E.renderPanel();
+  }));
+  return h('div', {}, parts);
+};
+
+// The shade over a background photo (and over banner slides) that keeps words readable.
+const shadeField = (E, sel, s, label) => rangeField(label, { min: 0, max: 90, step: 5, value: Math.round(((s.background && s.background.overlayOpacity) || 0) * 100), unit: '%' },
+  (v) => {
+    E.updateSection(sel.s, (sec) => { sec.background = { ...(sec.background || {}), overlayOpacity: v / 100 }; }, { key: 'shade', refresh: 'none' });
+    const el = secEl(E, sel.s);
+    if (el) el.querySelectorAll('.sec-overlay').forEach((o) => { o.style.opacity = String(v / 100); });
+  },
+  () => E.redraw());
+
+const backgroundFields = (E, sel, s, lay) => {
+  if (s.type === 'gallery') return null;
+  if (s.type === 'list' && s.list.layout === 'banner-slideshow') {
+    return lay ? h('div', {}, h('h3', { class: 'sub' }, 'Background'), shadeField(E, sel, s, 'Darken the slides')) : null;
+  }
+  const bg = s.background || {};
+  if (bg.image && !bg.video) {
+    return h('div', {},
+      photoBox(E, ['sections', sel.s, 'background', 'image'], { heading: 'Background photo' }),
+      lay ? shadeField(E, sel, s, 'Darken the photo') : null,
+      lay ? h('div', { class: 'row' }, button('Remove the background photo', () => E.removeBackground(sel.s), { cls: 'btn btn--quiet' })) : null);
+  }
+  if (bg.video) {
+    return h('div', {},
+      h('h3', { class: 'sub' }, 'Background video'),
+      bg.video.poster ? h('img', { class: 'poster', src: thumbSrc(bg.video.poster), alt: '' }) : null,
+      note('The video plays without sound and starts over when it ends.'),
+      lay ? h('div', { class: 'row' },
+        fileButton('Replace the video', 'video/mp4', (f) => E.setBackgroundVideo(sel.s, f)),
+        button('Remove it', () => E.removeBackground(sel.s), { cls: 'btn btn--quiet' })) : null,
+      lay ? h('p', { class: 'hint' }, `An MP4 file of at most ${MAX_VIDEO_MB} MB.`) : null);
+  }
+  if (!lay) return null;
+  return h('div', {},
+    h('h3', { class: 'sub' }, 'Background'),
+    h('div', { class: 'row' },
+      fileButton('Add a photo', PHOTO_ACCEPT, (f) => E.setBackgroundPhoto(sel.s, f)),
+      fileButton('Add a video', 'video/mp4', (f) => E.setBackgroundVideo(sel.s, f))),
+    h('p', { class: 'hint' }, `A video must be an MP4 file of at most ${MAX_VIDEO_MB} MB. Short, calm clips work best.`));
+};
+
+const edgeFields = (E, sel, s) => {
+  const d = s.divider;
+  const type = d && d.type !== 'none' ? d.type : 'none';
+  const set = (fn, opts) => E.updateSection(sel.s, (sec) => fn(sec.divider), opts);
+  const parts = [h('h3', { class: 'sub' }, 'Bottom edge'),
+    selectField('Shape', [['none', 'Straight'], ['wavy', 'Wavy'], ['rounded', 'Rounded']], type, (v) => {
+      E.updateSection(sel.s, (sec) => {
+        if (v === 'none') delete sec.divider;
+        else if (!sec.divider || sec.divider.type === 'none') sec.divider = newDivider(v);
+        else sec.divider.type = v;
+      });
+      E.renderPanel();
+    })];
+  if (type === 'none') return h('div', {}, parts);
+  const st = d.stroke || {};
+  const line = st.style && st.style !== 'none' ? st.style : 'none';
+  parts.push(rangeField('Size', { min: 1, max: 20, value: (d.height && d.height.value) || 6 }, (v) => set((x) => { x.height = { unit: 'vw', value: v }; }, { key: 'edge-h', refresh: 'none' }), () => E.redraw()),
+    checkField('Flip it sideways', !!d.isFlipX, (v) => set((x) => { x.isFlipX = v; })),
+    type === 'rounded' ? checkField('Curve the other way', !!d.isFlipY, (v) => set((x) => { x.isFlipY = v; })) : null,
+    selectField('Line along the edge', [['none', 'No line'], ['solid', 'Solid'], ['dashed', 'Dashed']], line, (v) => {
+      set((x) => { x.stroke = { ...newDivider(x.type).stroke, ...(x.stroke || {}), style: v }; });
+      E.renderPanel();
+    }));
+  if (line !== 'none') {
+    const c = st.color || {};
+    const colorName = c.type === 'SITE_PALETTE_COLOR' && c.sitePaletteColor ? c.sitePaletteColor.colorName : 'theme';
+    parts.push(selectField('Line color', LINE_COLORS, colorName, (v) => set((x) => {
+      x.stroke.color = v === 'theme' ? { type: 'THEME_COLOR' } : { type: 'SITE_PALETTE_COLOR', sitePaletteColor: { colorName: v, alphaModifier: 1 } };
+    })),
+    rangeField('Line thickness', { min: 1, max: 30, value: (st.thickness && st.thickness.value) || 1, unit: ' px' },
+      (v) => set((x) => { x.stroke.thickness = { unit: 'px', value: v }; }, { key: 'edge-t', refresh: 'none' }), () => E.redraw()));
+  }
+  return h('div', {}, parts);
+};
+
+const sectionActions = (E, sel, n) => h('div', {},
+  h('h3', { class: 'sub' }, 'Section'),
+  h('div', { class: 'row' },
+    button('Move up', () => E.moveSection(sel.s, -1), { disabled: sel.s === 0 }),
+    button('Move down', () => E.moveSection(sel.s, 1), { disabled: sel.s === n - 1 })),
+  h('div', { class: 'row' },
+    button('Copy', () => E.duplicateSection(sel.s)),
+    button('Remove', () => E.removeSection(sel.s), { cls: 'btn btn--bad' })),
+  h('div', { class: 'row' },
+    button('Add a section above', () => E.addSection(sel.s), { cls: 'btn btn--quiet' }),
+    button('Add a section below', () => E.addSection(sel.s + 1), { cls: 'btn btn--quiet' })));
+
+const SECTION_NAMES = { 'banner-slideshow': 'Banner slideshow', carousel: 'Carousel', simple: 'Card list' };
+
 const sectionPanel = (E, sel) => {
   const s = E.at(['sections', sel.s]);
   if (!s) return [head(E, 'Section'), note('This section is no longer on the page.')];
-  const kind = s.type === 'list' ? (s.list.layout === 'banner-slideshow' ? 'Banner slideshow' : s.list.layout === 'carousel' ? 'Carousel' : 'Card list') : s.type === 'gallery' ? 'Photo grid' : 'Section';
-  const out = [head(E, kind, `Section ${sel.s + 1} of ${E.S.page.sections.length}`)];
-  const bg = s.background;
-  if (bg && bg.image && !bg.video) out.push(photoBox(E, ['sections', sel.s, 'background', 'image'], { heading: 'Background photo' }));
-  else if (bg && bg.video) out.push(note('This section has a background video.'), later('Changing background videos'));
-  else if (s.type === 'list') out.push(note('Click a card on the page to change its photo or button.'));
+  let kind = 'Section';
+  if (s.type === 'list') kind = SECTION_NAMES[s.list.layout] || 'Card list';
+  else if (s.type === 'gallery') kind = 'Photo grid';
+  const n = E.S.page.sections.length;
+  const lay = E.canLayout();
+  const out = [head(E, kind, `Section ${sel.s + 1} of ${n}`)];
+  if (s.type === 'list') out.push(note('Click a card on the page to change its words, photo or button.'));
   else if (s.type === 'gallery') out.push(note('Click a photo on the page to replace it.'));
-  else out.push(note('Click a block inside the section to change it.'));
-  out.push(later('Section colors, heights and backgrounds'));
+  else out.push(note(lay ? 'Click a block to change it. To add one, click an empty spot in the section, then press Add block.' : 'Click a block inside the section to change it.'));
+  if (s.type === 'grid' && lay) out.push(h('div', { class: 'row' }, button('Add a block', () => E.addBlock(sel.s), { cls: 'btn btn--primary' })));
+  out.push(backgroundFields(E, sel, s, lay));
+  if (!E.canEdit()) return out;
+  if (!E.bigScreen()) { out.push(note('Colors, heights, backgrounds and edges can be changed on a computer or tablet.')); return out; }
+  if (!lay) return out;
+  out.push(themeFields(E, sel, s));
+  if (s.type === 'grid') out.push(heightFields(E, sel, s));
+  out.push(edgeFields(E, sel, s), sectionActions(E, sel, n));
   return out;
 };
 

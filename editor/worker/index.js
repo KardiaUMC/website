@@ -4,14 +4,15 @@
 import { HttpError, json, readJson, now } from './http.js';
 import { verifyGoogleToken, startSession, sessionCookie, clearCookie, currentUser, endSession, devSignInAllowed, logActivity } from './auth.js';
 import { GitHub } from './github.js';
-import { checkPage, mediaUsed, missingAlt, pageFileText, MEDIA_NAME_RE, SLUG_RE } from './content.js';
+import { checkPage, mediaUsed, missingAlt, pageFileText, MEDIA_NAME_RE, VIDEO_NAME_RE, SLUG_RE } from './content.js';
 
 const PAGES_DIR = 'content/pages';
 const LOCK_MS = 90_000;
 const MAX_NEW_PHOTOS = 12;
 const MAX_PHOTO_BASE64 = 12_000_000; // about 9 MB of photo
+// Videos are kept in KV as they are (a KV value holds at most 25 MiB), not as base64 text.
+const MAX_VIDEO_BYTES = 15_000_000;
 const VARIANTS = ['full', 'w1000', 'w300'];
-const B64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
 
 const firstWord = (s) => String(s || '').trim().split(/\s+/)[0] || '';
 const shownName = (u) => u.firstName || firstWord(u.name) || 'Website editor';
@@ -233,10 +234,67 @@ route('PUT', '/api/media/:name/:variant', async (req, env, p, user) => {
   const len = Number(req.headers.get('Content-Length') || 0);
   if (!len || len > MAX_PHOTO_BASE64) throw new HttpError(413, 'That photo is too large. Please choose a smaller one.');
   const text = await req.text();
-  if (text.length > MAX_PHOTO_BASE64 || !B64_RE.test(text)) throw new HttpError(400, 'That photo could not be read.');
+  if (text.length > MAX_PHOTO_BASE64 || !isB64(text)) throw new HttpError(400, 'That photo could not be read.');
   await env.MEDIA.put(`${variant}/${name}`, text);
   return json({ ok: true });
 });
+
+// Background videos: one MP4 file, sent as base64 text like the photos. Its name is stored as
+// video/<name> because videos live in media/video/ on the site.
+route('POST', '/api/videos', async (req, env, p, user) => {
+  requireUser(user);
+  const b = await readJson(req, 2_000);
+  const name = String(b.name || '');
+  if (!VIDEO_NAME_RE.test(name)) throw new HttpError(400, 'That video name cannot be used.');
+  const w = Number(b.width);
+  const h = Number(b.height);
+  if (!(Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w <= 4096 && h <= 4096)) throw new HttpError(400, 'That video size cannot be used.');
+  const key = `video/${name}`;
+  const taken = await env.DB.prepare('SELECT name FROM media WHERE name = ?').bind(key).first();
+  if (taken) throw new HttpError(409, 'A video with that name already exists.');
+  await env.DB.prepare('INSERT INTO media (name, content_type, width, height, uploaded_by, uploaded_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(key, 'video/mp4', w, h, user.email, now()).run();
+  return json({ ok: true });
+});
+
+route('PUT', '/api/videos/:name', async (req, env, p, user) => {
+  requireUser(user);
+  const { name } = p;
+  if (!VIDEO_NAME_RE.test(name)) throw new HttpError(400, 'That video cannot be saved.');
+  const key = `video/${name}`;
+  const m = await env.DB.prepare('SELECT uploaded_by, published_at FROM media WHERE name = ?').bind(key).first();
+  if (!m || m.uploaded_by !== user.email || m.published_at) throw new HttpError(403, 'That video cannot be changed.');
+  const len = Number(req.headers.get('Content-Length') || 0);
+  if (!len || len > MAX_VIDEO_BYTES) throw new HttpError(413, 'That video is too large.');
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (bytes.length > MAX_VIDEO_BYTES || !isMp4(bytes)) throw new HttpError(400, 'That file is not an MP4 video.');
+  await env.MEDIA.put(key, bytes);
+  return json({ ok: true });
+});
+
+// An MP4 file starts with a box named "ftyp" four bytes in.
+const isMp4 = (b) => b.length > 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70;
+
+// Where each new file waits in KV and where it goes in the repo.
+const filesFor = (name) => (name.startsWith('video/')
+  ? [[name, `media/${name}`]]
+  : VARIANTS.map((v) => [`${v}/${name}`, v === 'full' ? `media/${name}` : `media/${v}/${name}`]));
+
+// Base64 is checked with the runtime's own decoder: a regular expression over a large photo
+// takes longer than the 10 ms of work a free Worker may do for one request. The decoder refuses
+// quotes and backslashes, and line breaks are refused here, so the text can go straight into the
+// JSON that is sent to GitHub.
+const isB64 = (text) => {
+  if (!text || text.includes('\n') || text.includes('\r') || text.includes('\t') || text.includes('\f')) return false;
+  try { decodeB64(text); return true; } catch { return false; }
+};
+
+const encodeB64 = (bytes) => {
+  if (typeof bytes.toBase64 === 'function') return bytes.toBase64();
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
 
 const decodeB64 = (text) => {
   if (typeof Uint8Array.fromBase64 === 'function') return Uint8Array.fromBase64(text);
@@ -248,12 +306,29 @@ const decodeB64 = (text) => {
 
 // Photos for the editor's preview. A photo still waiting to be published comes from KV;
 // anything else is already in the repo, so the browser is sent there.
-route('GET', '/preview-media/media/:a', (req, env, p, user) => previewMedia(env, user, [p.a]));
-route('GET', '/preview-media/media/:a/:b', (req, env, p, user) => previewMedia(env, user, [p.a, p.b]));
+route('GET', '/preview-media/media/:a', (req, env, p, user) => previewMedia(req, env, user, [p.a]));
+route('GET', '/preview-media/media/:a/:b', (req, env, p, user) => previewMedia(req, env, user, [p.a, p.b]));
 
-const previewMedia = async (env, user, parts) => {
+// A video still waiting to be published, with byte ranges, which Safari needs to play a video.
+const videoResponse = (req, bytes) => {
+  const total = bytes.length;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  const head = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' };
+  if (!m || (!m[1] && !m[2])) return new Response(bytes, { headers: head });
+  let start = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+  let end = m[1] && m[2] ? Number(m[2]) : total - 1;
+  end = Math.min(end, total - 1);
+  if (start > end || start >= total) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${total}` } });
+  return new Response(bytes.subarray(start, end + 1), { status: 206, headers: { ...head, 'Content-Range': `bytes ${start}-${end}/${total}` } });
+};
+
+const previewMedia = async (req, env, user, parts) => {
   requireUser(user);
   const name = parts.at(-1);
+  if (parts.length === 2 && parts[0] === 'video' && VIDEO_NAME_RE.test(name)) {
+    const bytes = await env.MEDIA.get(`video/${name}`, 'arrayBuffer');
+    if (bytes) return videoResponse(req, new Uint8Array(bytes));
+  }
   const variant = parts.length === 2 && (parts[0] === 'w1000' || parts[0] === 'w300') ? parts[0] : parts.length === 1 ? 'full' : null;
   if (variant && MEDIA_NAME_RE.test(name)) {
     const text = await env.MEDIA.get(`${variant}/${name}`);
@@ -291,15 +366,25 @@ route('POST', '/api/publish/:slug', async (req, env, p, user) => {
     const marks = used.map(() => '?').join(',');
     ({ results: pending } = await env.DB.prepare(`SELECT name FROM media WHERE published_at IS NULL AND name IN (${marks})`).bind(...used).all());
   }
-  if (pending.length > MAX_NEW_PHOTOS) throw new HttpError(400, `Publish at most ${MAX_NEW_PHOTOS} new photos at a time. Remove a few, publish, then add the rest.`);
+  if (pending.length > MAX_NEW_PHOTOS) throw new HttpError(400, `Publish at most ${MAX_NEW_PHOTOS} new photos or videos at a time. Remove a few, publish, then add the rest.`);
   const noAlt = missingAlt(page, pending.map((m) => m.name));
   if (noAlt) throw new HttpError(400, 'This page has problems that need fixing before it can be published.', { problems: [`${noAlt === 1 ? 'A new photo needs' : `${noAlt} new photos need`} a description.`] });
   const files = [{ path, text: pageFileText(page) }];
   for (const { name } of pending) {
-    for (const v of VARIANTS) {
-      const text = await env.MEDIA.get(`${v}/${name}`);
-      if (!text || !B64_RE.test(text)) throw new HttpError(400, `The photo ${name} did not finish uploading. Replace it and try again.`);
-      files.push({ path: v === 'full' ? `media/${name}` : `media/${v}/${name}`, base64: text });
+    const what = name.startsWith('video/') ? 'video' : 'photo';
+    for (const [key, path] of filesFor(name)) {
+      // Read from KV only when GitHub is sent the file. Nothing is committed if one is missing.
+      files.push({ path, load: async () => {
+        const missing = () => new HttpError(400, `The ${what} ${name} did not finish uploading. Replace it and try again.`);
+        if (what === 'video') {
+          const bytes = await env.MEDIA.get(key, 'arrayBuffer');
+          if (!bytes) throw missing();
+          return encodeB64(new Uint8Array(bytes));
+        }
+        const text = await env.MEDIA.get(key);
+        if (!isB64(text)) throw missing();
+        return text;
+      } });
     }
   }
   const message = `${shownName(user)}: ${page.title} page\n\nPublished with the Kardia site editor.`;
@@ -311,7 +396,7 @@ route('POST', '/api/publish/:slug', async (req, env, p, user) => {
     ...pending.map(({ name }) => env.DB.prepare('UPDATE media SET published_at = ? WHERE name = ?').bind(now(), name)),
   ];
   await env.DB.batch(stmts);
-  for (const { name } of pending) for (const v of VARIANTS) await env.MEDIA.delete(`${v}/${name}`);
+  for (const { name } of pending) for (const [key] of filesFor(name)) await env.MEDIA.delete(key);
   await logActivity(env, user.email, 'publish', `${slug} ${sha.slice(0, 7)}`);
   return json({ ok: true, sha });
 });

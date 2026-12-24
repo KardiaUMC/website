@@ -80,7 +80,7 @@ export const preparePhoto = async (file) => {
 const blobToBase64 = (blob) => new Promise((ok, fail) => {
   const r = new FileReader();
   r.onload = () => ok(String(r.result).split(',')[1] || '');
-  r.onerror = () => fail(new Error('The photo could not be read.'));
+  r.onerror = () => fail(new Error('The file could not be read. Please try again.'));
   r.readAsDataURL(blob);
 });
 
@@ -92,4 +92,51 @@ export const uploadPhoto = async (photo, onStep = () => {}) => {
     await api('PUT', `/api/media/${photo.name}/${key}`, await blobToBase64(photo.variants[key].blob), { raw: true });
   }
   return { src: `/media/${photo.name}`, alt: '', width: photo.width, height: photo.height };
+};
+
+// ---------- background videos ----------
+
+// Workers KV holds files up to 25 MiB, and the upload is base64 text, a third larger than the file.
+export const MAX_VIDEO_MB = 15;
+
+const once = (el, ok, bad) => new Promise((resolve, reject) => {
+  el.addEventListener(ok, resolve, { once: true });
+  el.addEventListener(bad, () => reject(new Error('This video cannot be played in the browser. Please choose an MP4 video.')), { once: true });
+});
+
+// Checks the video and takes a still picture from it, shown while the video loads.
+export const prepareVideo = async (file) => {
+  if (file.type !== 'video/mp4' && !/\.mp4$/i.test(file.name)) throw new Error('Please choose an MP4 video.');
+  if (file.size > MAX_VIDEO_MB * 1_000_000) throw new Error(`Background videos can be at most ${MAX_VIDEO_MB} MB. Please choose a shorter clip.`);
+  const src = URL.createObjectURL(file);
+  try {
+    const v = document.createElement('video');
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    const loaded = once(v, 'loadeddata', 'error');
+    v.src = src;
+    await loaded;
+    const seeked = once(v, 'seeked', 'error');
+    v.currentTime = Math.min(0.5, (Number.isFinite(v.duration) ? v.duration : 1) / 2);
+    await seeked;
+    const width = v.videoWidth;
+    const height = v.videoHeight;
+    if (!width || !height) throw new Error('This video cannot be played in the browser. Please choose an MP4 video.');
+    const c = canvasFor(width, height);
+    c.getContext('2d').drawImage(v, 0, 0, width, height);
+    const base = slugify(file.name.replace(/\.[^.]+$/, ''));
+    const poster = new File([await toBlob(c, 'image/jpeg')], `${base}-poster.jpg`, { type: 'image/jpeg' });
+    const duration = Number.isFinite(v.duration) ? Math.round(v.duration * 1000) / 1000 : null;
+    return { name: `${base}-${randomHex(6)}.mp4`, file, width, height, duration, poster };
+  } finally {
+    URL.revokeObjectURL(src);
+  }
+};
+
+export const uploadVideo = async (video) => {
+  await api('POST', '/api/videos', { name: video.name, width: video.width, height: video.height });
+  // The file goes as it is: turning 15 MB into text would take the Worker too long.
+  await api('PUT', `/api/videos/${video.name}`, video.file, { raw: true, type: 'video/mp4' });
+  return { src: `/media/video/${video.name}`, playbackSpeed: 1, duration: video.duration };
 };

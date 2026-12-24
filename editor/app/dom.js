@@ -24,7 +24,10 @@ export const clear = (el) => { while (el.firstChild) el.firstChild.remove(); ret
 export const toast = (message, { kind = 'info', ms = 5000, action } = {}) => {
   let box = document.querySelector('.toasts');
   if (!box) { box = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' }); document.body.append(box); }
-  const t = h('div', { class: `toast toast--${kind}` }, h('span', {}, message), action ? h('a', { href: action.href, target: '_blank', rel: 'noopener' }, action.label) : null);
+  let act = null;
+  if (action && action.href) act = h('a', { href: action.href, target: '_blank', rel: 'noopener' }, action.label);
+  else if (action) act = h('button', { type: 'button', class: 'toast-btn', onclick: () => { t.remove(); action.onClick(); } }, action.label);
+  const t = h('div', { class: `toast toast--${kind}` }, h('span', {}, message), act);
   box.append(t);
   setTimeout(() => t.remove(), ms);
   return t;

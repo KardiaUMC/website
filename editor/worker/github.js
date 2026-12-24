@@ -113,13 +113,16 @@ export class GitHub {
     return Array.isArray(list) ? list : [];
   }
 
-  // Saves files as one commit on the branch. Each file is { path, text } or { path, base64 }.
+  // Saves files as one commit on the branch. Each file is { path, text }, { path, base64 }, or
+  // { path, load }, where load() gives the base64 text only when it is sent. Videos are large, so
+  // the Worker holds one file at a time instead of every new photo and video at once.
   async commit(files, message) {
     const blobs = [];
     for (const f of files) {
-      if (f.base64 === undefined) continue;
+      if (f.text !== undefined) continue;
+      const base64 = f.base64 !== undefined ? f.base64 : await f.load();
       // The body is built by hand so a large photo is not parsed and re-encoded on the way through.
-      const b = await this.req('POST', '/git/blobs', `{"encoding":"base64","content":"${f.base64}"}`);
+      const b = await this.req('POST', '/git/blobs', `{"encoding":"base64","content":"${base64}"}`);
       blobs.push([f.path, b.sha]);
     }
     const blobSha = Object.fromEntries(blobs);
@@ -129,7 +132,7 @@ export class GitHub {
       const base = await this.req('GET', `/git/commits/${head}`);
       const tree = await this.req('POST', '/git/trees', {
         base_tree: base.tree.sha,
-        tree: files.map((f) => (f.base64 === undefined
+        tree: files.map((f) => (f.text !== undefined
           ? { path: f.path, mode: '100644', type: 'blob', content: f.text }
           : { path: f.path, mode: '100644', type: 'blob', sha: blobSha[f.path] })),
       });

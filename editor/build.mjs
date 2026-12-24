@@ -40,7 +40,7 @@ const csp = [
   `script-src 'self' https://accounts.google.com/gsi/client ${hashes.join(' ')}`,
   "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   `img-src 'self' data: blob: https:${local}`,
-  `media-src 'self' https:${local}`,
+  `media-src 'self' blob: https:${local}`,
   "font-src 'self'",
   "connect-src 'self' https://accounts.google.com/gsi/",
   "frame-src 'self' https://accounts.google.com/gsi/",

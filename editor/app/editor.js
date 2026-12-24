@@ -7,8 +7,10 @@ import { Frames, frameHead } from './frame.js';
 import { createToolbar } from './toolbar.js';
 import { renderPanel } from './panels.js';
 import { pageHtml, blockHtml } from './render-frame.js';
-import { preparePhoto, uploadPhoto } from './photos.js';
+import { preparePhoto, uploadPhoto, prepareVideo, uploadVideo } from './photos.js';
 import { openPeople } from './people.js';
+import { placeNewBlock, copyBlock, restack, stackOrder, newSection, copySection, GRID, MAX_ROW_LINE } from './blueprints.js';
+import { pickBlock, pickSection, MAX_PHOTOS_AT_ONCE } from './pickers.js';
 
 const SAVE_DELAY = 1200;
 const LOCK_BEAT = 30_000;
@@ -55,6 +57,7 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
     undo: [], redo: [], lastKey: null, lastAt: 0,
     dirty: false, saving: null, saveAgain: false, saveTimer: null, saveState: 'clean', saveError: null,
     sel: null, editing: null, viewing: null, device: 'desktop', publishing: false,
+    addPoint: null, busy: false,
   };
   const E = { S };
 
@@ -148,17 +151,24 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
   };
   const pageOptions = () => S.pages.map((p) => ({ path: p.path, title: p.title }));
   const canEdit = () => !!S.page && !S.readOnly && !S.viewing && !S.publishing;
+  // Moving, resizing and adding need a computer or tablet; on a phone, editors fix words and photos.
+  const bigScreen = () => Math.min(window.screen.width, window.screen.height) >= 600;
+  const canLayout = () => canEdit() && !S.busy && bigScreen();
   const isNewPhoto = (src) => !S.publishedMedia.has(src);
+  const layoutName = () => (frames.layout.bp() === 'mobile' ? 'phone' : 'desktop');
 
-  Object.assign(E, { at, pathFor, galleryPath, photoPathFor, refreshFor, pageOptions, canEdit, canEditPage: () => !S.readOnly, isNewPhoto, renderPanel: () => renderPanel(E) });
+  Object.assign(E, { at, pathFor, galleryPath, photoPathFor, refreshFor, pageOptions, canEdit, canLayout, bigScreen, layoutName, canEditPage: () => !S.readOnly, isNewPhoto, renderPanel: () => renderPanel(E) });
 
   // ---------- drawing ----------
 
   const renderFrame = ({ keepScroll = true } = {}) => {
     const page = S.viewing ? S.viewing.page : S.page;
     if (!page) return Promise.resolve();
-    return frames.show(pageHtml(S.site, page, { editor: true, head: frameHead() }), { keepScroll });
+    E.frameReady = frames.show(pageHtml(S.site, page, { editor: true, head: frameHead() }), { keepScroll });
+    return E.frameReady;
   };
+  E.frameReady = Promise.resolve();
+  E.redraw = () => renderFrame();
 
   const renderList = () => {
     clear(ui.list).append(...S.pages.map((p) => h('li', {},
@@ -252,6 +262,7 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
 
   const setDevice = (d) => {
     S.device = d;
+    S.addPoint = null;
     ui.stage.classList.toggle('is-phone', d === 'phone');
     ui.desk.setAttribute('aria-pressed', String(d === 'desktop'));
     ui.phone.setAttribute('aria-pressed', String(d === 'phone'));
@@ -278,7 +289,9 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
 
   const applyRefresh = (refresh) => {
     if (refresh === 'frame') renderFrame();
-    else if (refresh && refresh.block) {
+    else if (refresh && refresh.places !== undefined) {
+      if (!frames.applyPlaces(refresh.places, S.page.sections[refresh.places])) renderFrame();
+    } else if (refresh && refresh.block) {
       const b = at(pathFor({ kind: 'block', ...refresh.block }));
       if (!b || !frames.replaceBlock(refresh.block.s, blockHtml(S.site, S.page, b), b.id)) renderFrame();
     }
@@ -351,6 +364,245 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
   const breakUndo = () => { S.lastKey = null; };
 
   Object.assign(E, { select, change, syncEdit, commitEdit, undo, redo, breakUndo });
+
+  // ---------- layout: blocks ----------
+
+  const blockAt = (sel, page = S.page) => {
+    const sec = page.sections[sel.s];
+    return sec && sec.blocks ? sec.blocks.find((b) => b.id === sel.id) : null;
+  };
+  const afterFrame = async (sel) => {
+    await E.frameReady;
+    if (sel) { select(sel); frames.scrollToSelection(); }
+  };
+
+  // Arrow keys: one column or row at a time, staying on the grid.
+  const nudge = (dx, dy, bp) => {
+    const sel = S.sel;
+    const b = sel && sel.kind === 'block' ? blockAt(sel) : null;
+    const l = b && b.layout[bp];
+    if (!l || !canLayout()) return;
+    const sc = l.col[1] - l.col[0];
+    const sr = l.row[1] - l.row[0];
+    const c0 = Math.max(1, Math.min(GRID[bp].lines - sc, l.col[0] + dx));
+    const r0 = Math.max(1, Math.min(MAX_ROW_LINE - sr, l.row[0] + dy));
+    if (c0 === l.col[0] && r0 === l.row[0]) return;
+    change((page) => {
+      const bb = blockAt(sel, page);
+      bb.layout[bp] = { ...bb.layout[bp], col: [c0, c0 + sc], row: [r0, r0 + sr] };
+      const rows = page.sections[sel.s].grid.rows;
+      rows[bp] = Math.max(rows[bp], r0 + sr - 1);
+    }, { key: `nudge:${sel.id}:${bp}`, refresh: { places: sel.s } });
+  };
+
+  const removeBlock = (sel) => {
+    if (!canLayout() || !sel || sel.kind !== 'block' || !blockAt(sel)) return;
+    select(null);
+    breakUndo();
+    change((page) => {
+      const blocks = page.sections[sel.s].blocks;
+      blocks.splice(blocks.findIndex((b) => b.id === sel.id), 1);
+    });
+    toast('The block was removed.', { action: { label: 'Undo', onClick: () => undo() }, ms: 8000 });
+  };
+
+  const duplicateBlock = (sel) => {
+    if (!canLayout() || !blockAt(sel)) return;
+    let made = null;
+    breakUndo();
+    change((page) => { const sec = page.sections[sel.s]; made = copyBlock(sec, blockAt(sel, page)); });
+    afterFrame({ kind: 'block', s: sel.s, id: made.id });
+    toast('Copied. The copy is just below the original.');
+  };
+
+  // Bring Forward (step 1) and Send Back (step -1), on the layout being shown.
+  const restackBlock = (sel, step) => {
+    if (!canLayout() || !blockAt(sel)) return;
+    const bp = frames.layout.bp();
+    breakUndo();
+    change((page) => { const sec = page.sections[sel.s]; restack(sec, blockAt(sel, page), bp, step); }, { refresh: { places: sel.s } });
+    renderPanel(E);
+  };
+  // Where a block is in the stacking order: { at, of } with at 1 for the back.
+  const stackPlace = (sel) => {
+    const sec = S.page.sections[sel.s];
+    const b = blockAt(sel);
+    if (!sec || !b) return null;
+    const order = stackOrder(sec, frames.layout.bp());
+    return { at: order.indexOf(b) + 1, of: order.length };
+  };
+
+  // Photos chosen in a picker, prepared and uploaded one by one.
+  const uploadFiles = async (files) => {
+    if (files.length > MAX_PHOTOS_AT_ONCE) {
+      toast(`Choose at most ${MAX_PHOTOS_AT_ONCE} photos at a time.`, { kind: 'error', ms: 8000 });
+      return null;
+    }
+    const note = toast('Preparing the photos…', { ms: 600_000 });
+    const say = (t) => { note.firstChild.textContent = t; };
+    S.busy = true;
+    try {
+      const out = [];
+      for (const [i, f] of files.entries()) {
+        say(files.length > 1 ? `Preparing photo ${i + 1} of ${files.length}…` : 'Preparing the photo…');
+        const photo = await preparePhoto(f);
+        say(files.length > 1 ? `Uploading photo ${i + 1} of ${files.length}…` : 'Uploading the photo…');
+        out.push(await uploadPhoto(photo));
+      }
+      return out;
+    } catch (e) {
+      if (e.status === 401) { signedOut(); return null; }
+      toast(e.message, { kind: 'error', ms: 9000 });
+      return null;
+    } finally {
+      S.busy = false;
+      note.remove();
+    }
+  };
+
+  const addBlock = async (s) => {
+    if (!canLayout()) return;
+    const sec0 = S.page.sections[s];
+    if (!sec0 || sec0.type !== 'grid') return;
+    const secId = sec0.id;
+    const ap = S.addPoint && S.addPoint.s === s ? S.addPoint : null;
+    const choice = await pickBlock();
+    if (!choice || !canLayout()) return;
+    const extra = {};
+    if (choice.files) {
+      const imgs = await uploadFiles(choice.files);
+      if (!imgs) return;
+      if (choice.type === 'image') extra.image = imgs[0];
+      else extra.images = imgs;
+    }
+    const at = S.page.sections.findIndex((x) => x.id === secId);
+    if (at < 0 || !canLayout()) return;
+    const g = frames.layout.measureSection(at);
+    const bp = frames.layout.bp();
+    const pitch = { desktop: 1.4, mobile: 1.2 };
+    if (g) pitch[bp] = g.pitch;
+    let made = null;
+    breakUndo();
+    change((page) => { made = placeNewBlock(page.sections[at], choice.type, extra, ap ? { bp: ap.bp, col: ap.col, row: ap.row } : null, pitch); });
+    S.addPoint = null;
+    await afterFrame({ kind: 'block', s: at, id: made.id });
+    if (choice.type === 'text') frames.editBlockText(at, made.id, { selectAll: true });
+    if (extra.image || extra.images) toast('Added. Please give each new photo a short description.');
+  };
+
+  Object.assign(E, { nudge, removeBlock, duplicateBlock, restackBlock, stackPlace, addBlock });
+
+  // ---------- layout: sections ----------
+
+  const addSection = async (i) => {
+    if (!canLayout()) return;
+    const choice = await pickSection();
+    if (!choice || !canLayout()) return;
+    let images = [];
+    if (choice.files && choice.files.length) {
+      images = await uploadFiles(choice.files);
+      if (!images) return;
+    }
+    const sec = newSection(choice.kind, images);
+    const at = Math.max(0, Math.min(i, S.page.sections.length));
+    breakUndo();
+    change((page) => { page.sections.splice(at, 0, sec); });
+    S.addPoint = null;
+    await afterFrame({ kind: 'section', s: at });
+    if (images.length) toast('Added. Please give each new photo a short description.');
+  };
+
+  const moveSection = (s, step) => {
+    const to = s + step;
+    if (!canLayout() || to < 0 || to >= S.page.sections.length) return;
+    breakUndo();
+    change((page) => { const [x] = page.sections.splice(s, 1); page.sections.splice(to, 0, x); });
+    S.addPoint = null;
+    afterFrame({ kind: 'section', s: to });
+  };
+
+  const duplicateSection = (s) => {
+    if (!canLayout() || !S.page.sections[s]) return;
+    breakUndo();
+    change((page) => { page.sections.splice(s + 1, 0, copySection(page.sections[s])); });
+    afterFrame({ kind: 'section', s: s + 1 });
+    toast('Copied. The copy is just below the original.');
+  };
+
+  const removeSection = async (s) => {
+    if (!canLayout() || !S.page.sections[s]) return;
+    const ok = await dialog({
+      title: 'Remove this section?',
+      body: h('p', {}, 'The section and everything in it leave the page. Undo brings it back, and so does History after publishing.'),
+      buttons: [{ label: 'Cancel', value: false }, { label: 'Remove the section', value: true, danger: true }],
+    });
+    if (!ok || !canLayout()) return;
+    select(null);
+    breakUndo();
+    change((page) => { page.sections.splice(s, 1); });
+    S.addPoint = null;
+    toast('The section was removed.', { action: { label: 'Undo', onClick: () => undo() }, ms: 8000 });
+  };
+
+  // A setting of the selected section. Settings typed or slid in quick steps share one Undo step.
+  const updateSection = (s, fn, { key = null, refresh = 'frame' } = {}) => {
+    if (!canLayout() || !S.page.sections[s]) return false;
+    return change((page) => fn(page.sections[s]), { key: key && `sec:${s}:${key}`, refresh });
+  };
+
+  const setBackgroundPhoto = async (s, file) => {
+    const secId = S.page.sections[s] && S.page.sections[s].id;
+    const imgs = await uploadFiles([file]);
+    const at = S.page.sections.findIndex((x) => x.id === secId);
+    if (!imgs || at < 0) return;
+    breakUndo();
+    updateSection(at, (sec) => {
+      const old = sec.background || {};
+      sec.background = { image: imgs[0], overlayOpacity: old.overlayOpacity ?? 0.3 };
+    });
+    renderPanel(E);
+    toast('Background added. Please add a short description of the photo.');
+  };
+
+  const setBackgroundVideo = async (s, file) => {
+    const secId = S.page.sections[s] && S.page.sections[s].id;
+    if (!canLayout()) return;
+    const note = toast('Preparing the video…', { ms: 600_000 });
+    S.busy = true;
+    renderPanel(E);
+    let video = null;
+    try {
+      const prepared = await prepareVideo(file);
+      note.firstChild.textContent = 'Uploading the still picture…';
+      const poster = await uploadPhoto(await preparePhoto(prepared.poster));
+      note.firstChild.textContent = 'Uploading the video (this can take a minute)…';
+      video = { ...(await uploadVideo(prepared)), poster: poster.src };
+    } catch (e) {
+      if (e.status === 401) { signedOut(); return; }
+      toast(e.message, { kind: 'error', ms: 10_000 });
+    } finally {
+      S.busy = false;
+      note.remove();
+    }
+    const at = S.page.sections.findIndex((x) => x.id === secId);
+    if (video && at >= 0) {
+      breakUndo();
+      updateSection(at, (sec) => {
+        const old = sec.background || {};
+        sec.background = { video, overlayOpacity: old.overlayOpacity ?? 0 };
+      });
+      toast('Background video added.');
+    }
+    renderPanel(E);
+  };
+
+  const removeBackground = (s) => {
+    breakUndo();
+    updateSection(s, (sec) => { delete sec.background; });
+    renderPanel(E);
+  };
+
+  Object.assign(E, { addSection, moveSection, duplicateSection, removeSection, updateSection, setBackgroundPhoto, setBackgroundVideo, removeBackground });
 
   // ---------- saving ----------
 
@@ -784,6 +1036,7 @@ export const startEditor = (root, { me, config, site, onSignedOut }) => {
     const t = e.target;
     if (t && (t.closest('input, textarea, select, [contenteditable], dialog'))) return;
     const mod = e.metaKey || e.ctrlKey;
+    if (frames.layout.key(e)) return;
     if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
     else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
     else if (e.key === 'Escape' && S.sel) select(null);
