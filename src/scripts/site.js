@@ -14,8 +14,15 @@
       const span = box.firstElementChild;
       const w = box.clientWidth;
       if (!w) continue;
-      span.style.fontSize = '100px';
-      const natural = span.getBoundingClientRect().width;
+      // Measure a hidden copy taken out of the page flow. Growing the line itself to 100px for a
+      // moment stretched the grid on phones, the page got shorter, and the browser moved the
+      // scroll position up to fit.
+      const probe = span.cloneNode(true);
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;font-size:100px';
+      box.appendChild(probe);
+      const natural = probe.getBoundingClientRect().width;
+      probe.remove();
       if (natural) span.style.fontSize = `${Math.floor((100 * w) / natural * 10) / 10}px`;
       span.classList.add('is-fit');
     }
@@ -34,11 +41,18 @@
     return `M 0,${r2(h * 0.99)} c ${r2(w / 8)},${r2(-h * 0.0275)} ${r2(w / 4)},${r2(-h * 0.085)} ${r2(w / 2)},${r2(-h * 0.11)} c ${r2(w / 4)},${r2(-h * 0.025)} ${r2(w * 0.38)},0 ${r2(w / 2)},${r2(h * 0.01)} c ${r2(w * 0.024)},${r2(h * 0.002)} ${r2(-w * 0.019)},${r2(h * 0.0285)} ${r2(-w * 0.02)},${r2(h * 0.03)}`;
   };
 
+  // A highlighted phrase draws once, when all of it is on screen, and then stays drawn, as on the
+  // old site. The shapes are rebuilt when the layout changes (fonts arriving, a wider window), but
+  // a phrase that has been drawn is not drawn again.
+  const canDraw = 'IntersectionObserver' in window && !reduceMotion;
+  const drawn = new WeakSet();
   const highlights = () => {
     $$('.hl-layer').forEach((l) => l.remove());
     for (const el of $$('.hl[data-highlight]')) {
       let opt;
       try { opt = JSON.parse(el.dataset.highlight); } catch { continue; }
+      const animate = opt.animate && canDraw && !drawn.has(el);
+      const paths = [];
       const host = el.closest('.blk') || el.parentElement;
       const hostRect = host.getBoundingClientRect();
       let layer = host.querySelector(`:scope > .hl-layer${opt.front ? '.is-front' : ':not(.is-front)'}`);
@@ -67,29 +81,39 @@
         svg.appendChild(path);
         node.appendChild(svg);
         layer.appendChild(node);
-        if (opt.animate && !reduceMotion) {
+        if (animate) {
           const len = Math.ceil(path.getTotalLength());
           path.style.strokeDasharray = `${len}`;
           path.style.strokeDashoffset = `${len}`;
-          path.dataset.len = len;
-          path.dataset.dur = opt.duration || 0.5;
-          drawObserver.observe(node);
+          paths.push(path);
         }
+      }
+      if (animate) {
+        el.hlPaths = paths;
+        el.hlDuration = opt.duration || 0.5;
+        drawObserver.observe(el);
       }
     }
   };
 
-  const drawObserver = 'IntersectionObserver' in window
+  // Every line of a phrase draws at the same time, fast at first and slowing at the end.
+  const drawPhrase = (el) => {
+    drawn.add(el);
+    drawObserver.unobserve(el);
+    for (const p of el.hlPaths || []) {
+      p.style.transition = `stroke-dashoffset ${el.hlDuration}s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+      requestAnimationFrame(() => { p.style.strokeDashoffset = '0'; });
+    }
+  };
+  // Starts when the whole phrase is in view (or half the screen of a phrase taller than that).
+  const drawObserver = canDraw
     ? new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const p = e.target.querySelector('path');
-        p.style.transition = `stroke-dashoffset ${p.dataset.dur}s ease`;
-        requestAnimationFrame(() => { p.style.strokeDashoffset = '0'; });
-        drawObserver.unobserve(e.target);
+        const vh = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+        if (e.intersectionRatio >= 0.99 || e.intersectionRect.height >= vh / 2) drawPhrase(e.target);
       }
-    }, { threshold: 0.5 })
-    : { observe: () => {}, unobserve: () => {} };
+    }, { threshold: [0, 0.25, 0.5, 0.75, 0.99, 1] })
+    : null;
 
   // ---------- section dividers (wavy / rounded edges with an optional stroke) ----------
   const wavePath = (d, W, H, D, flip) => {
@@ -564,17 +588,24 @@
     initInstagram();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     window.addEventListener('load', layout);
+    // A phone's address bar slides in and out while scrolling, which changes the window's height.
+    // The layout depends on the width, so only a change of width redoes it.
     let rt;
+    let lastWidth = window.innerWidth;
     window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
       clearTimeout(rt);
       rt = setTimeout(layout, 120);
     });
+    // Sections that change height (a taller window, a photo arriving) get their edges and
+    // highlights placed again.
     if ('ResizeObserver' in window) {
       let pending = false;
       new ResizeObserver(() => {
         if (pending) return;
         pending = true;
-        requestAnimationFrame(() => { pending = false; dividers(); });
+        requestAnimationFrame(() => { pending = false; dividers(); highlights(); });
       }).observe(document.querySelector('main') || document.body);
     }
   };
