@@ -33,12 +33,59 @@
   const shapePath = (shape, w, h) => {
     if (shape === 'underline') return `M0,${r2(h * 0.9)} L${r2(w)},${r2(h * 0.9)}`;
     if (shape === 'circle') {
-      const X = (f) => r2(f * w);
-      const Y = (f) => r2(f * h);
-      return `M${X(0.3262)},${Y(1.1052)} C ${X(0.5626)},${Y(1.1643)} ${X(1.0794)},${Y(1.0917)} ${X(1.0794)},${Y(0.5269)} C ${X(1.0794)},${Y(0.0495)} ${X(0.7387)},0 ${X(0.4954)},0 S ${X(-0.0678)},${Y(0.0495)} ${X(-0.0678)},${Y(0.5108)} S ${X(0.1999)},${Y(1.2249)} ${X(0.7781)},${Y(1.1643)}`;
+      // The circle reaches past the text by up to 10px at the sides and 5px above and below.
+      const ex = Math.min(w * 0.2, 10);
+      const ey = Math.min(h * 0.25, 5);
+      const X = (f) => r2(-ex + (w + ex * 2) * f);
+      const Y = (f) => r2(-ey + (h + ey * 2) * f);
+      return `M${X(0.35)},${Y(0.95)} C ${X(0.554)},${Y(0.994)} ${X(1)},${Y(0.94)} ${X(1)},${Y(0.52)} C ${X(1)},${Y(0.165)} ${X(0.706)},0 ${X(0.496)},0 S ${X(0.01)},${Y(0.165)} ${X(0.01)},${Y(0.508)} S ${X(0.241)},${Y(1.039)} ${X(0.74)},${Y(0.994)}`;
     }
     // underlineCurve
     return `M 0,${r2(h * 0.99)} c ${r2(w / 8)},${r2(-h * 0.0275)} ${r2(w / 4)},${r2(-h * 0.085)} ${r2(w / 2)},${r2(-h * 0.11)} c ${r2(w / 4)},${r2(-h * 0.025)} ${r2(w * 0.38)},0 ${r2(w / 2)},${r2(h * 0.01)} c ${r2(w * 0.024)},${r2(h * 0.002)} ${r2(-w * 0.019)},${r2(h * 0.0285)} ${r2(-w * 0.02)},${r2(h * 0.03)}`;
+  };
+
+  // One box per line of a highlighted phrase, worked out the way the old site did. The browser can
+  // split a line into several pieces (a space left hanging at the end of a line is a piece of its
+  // own), so the pieces on one line are joined, and a space hanging at the end is left out. Drawing
+  // each piece by itself put a tiny extra shape at the end of every line.
+  const lineBoxes = (el) => {
+    const texts = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) texts.push(n);
+    if (!texts.length) return [];
+    const box = (r) => ({ x: r.x, y: r.y, right: r.right, width: Math.max(0, Math.round(r.width)), height: Math.max(0, Math.round(r.height)) });
+    const range = document.createRange();
+    const spaces = [];
+    for (const t of texts) {
+      for (const m of t.textContent.matchAll(/ /g)) {
+        range.setStart(t, m.index);
+        range.setEnd(t, m.index + 1);
+        spaces.push(box(range.getBoundingClientRect()));
+      }
+    }
+    range.setStart(texts[0], 0);
+    const last = texts[texts.length - 1];
+    range.setEnd(last, last.length);
+    const rows = [];
+    for (const r of Array.from(range.getClientRects(), box)) {
+      let row = rows[rows.length - 1];
+      if (!row || (row.y !== r.y && (row.y < r.y || row.y + row.height > r.y + r.height) && Math.abs(row.endX - r.x) > 1)) {
+        row = { x: r.x, endX: r.x, y: r.y, width: 0, height: r.height };
+        rows.push(row);
+      }
+      row.endX = Math.max(row.endX, r.right);
+      row.width = Math.max(0, row.endX - row.x);
+    }
+    rows.sort((a, b) => b.width - a.width).sort((a, b) => b.y - a.y);
+    const out = [];
+    for (const row of rows) {
+      const prev = out[out.length - 1];
+      if (prev && row.y === prev.y && (row.x === prev.x || row.endX === prev.endX)) continue;
+      const space = spaces.find((s) => s.right === row.endX && s.y === row.y);
+      if (space) row.width -= space.width;
+      out.push(row);
+    }
+    return out.reverse().filter((row) => row.width >= 1);
   };
 
   // A highlighted phrase draws once, when all of it is on screen, and then stays drawn, as on the
@@ -63,17 +110,19 @@
         host.appendChild(layer);
       }
       const fs = Math.floor(parseFloat(getComputedStyle(el).fontSize));
-      for (const r of el.getClientRects()) {
-        if (r.width < 1) continue;
-        let x = r.left - hostRect.left;
-        let w = r.width;
-        if (opt.shape === 'underline') { x -= 0.075 * fs; w += 0.15 * fs; }
-        if (opt.shape === 'circle') { x -= 0.0125 * w; w *= 1.025; }
-        x = Math.round(x); w = Math.round(w);
+      // As on the old site, each box grows by a quarter of the font size less the line thickness,
+      // half on each side (with the usual 0.1em line, 0.15em in all).
+      const t = /^([\d.]+)(px|em)?$/.exec(String(opt.thickness || '0.1em').trim());
+      let thick = fs * 0.1;
+      if (t) thick = t[2] === 'px' ? parseFloat(t[1]) : fs * parseFloat(t[1]);
+      const pad = thick - fs * 0.25;
+      for (const r of lineBoxes(el)) {
+        const x = Math.round(r.x - hostRect.x + pad * 0.5);
+        const w = Math.round(r.width - pad);
         const h = Math.round(r.height);
         const node = document.createElement('div');
         node.className = 'hl-shape';
-        node.style.cssText = `font-size:${fs}px;left:${x}px;top:${Math.round(r.top - hostRect.top)}px;width:${w}px;height:${h}px;${opt.color ? `--hl-color:${opt.color};` : ''}`;
+        node.style.cssText = `font-size:${fs}px;left:${x}px;top:${Math.round(r.y - hostRect.y)}px;width:${w}px;height:${h}px;${opt.color ? `--hl-color:${opt.color};` : ''}`;
         const svg = document.createElementNS(SVG, 'svg');
         const path = document.createElementNS(SVG, 'path');
         path.setAttribute('d', shapePath(opt.shape, w, h));
