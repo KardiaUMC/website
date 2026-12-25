@@ -301,11 +301,38 @@
   };
 
   // ---------- layout pass (runs on load, font load and resize) ----------
+  // ---------- Instagram without posts ----------
+  // The Instagram block starts one grid row above the end of the heading over it, so the pictures
+  // tuck under the heading as on the old site. With no posts the block holds only a link to the
+  // profile, which is moved down to sit just below the heading's words at any width.
+  const igLink = () => {
+    for (const box of $$('.ig.is-empty')) {
+      const fe = box.closest('.fe');
+      const block = box.closest('.fe-block');
+      if (!fe || !block) continue;
+      box.style.paddingTop = '';
+      const r = box.getBoundingClientRect();
+      let bottom = r.top;
+      for (const other of fe.children) {
+        if (other === block) continue;
+        const o = other.getBoundingClientRect();
+        if (o.top >= r.top || o.bottom <= r.top || o.right <= r.left || o.left >= r.right) continue;
+        const range = document.createRange();
+        range.selectNodeContents(other);
+        for (const line of range.getClientRects()) {
+          if (line.width && line.top < r.top + 1) bottom = Math.max(bottom, line.bottom);
+        }
+      }
+      if (bottom > r.top) box.style.paddingTop = `${Math.ceil(bottom - r.top)}px`;
+    }
+  };
+
   const layout = () => {
     // The first section starts below the header, which grows when its links wrap.
     const hdr = document.querySelector('.hdr');
     if (hdr) document.documentElement.style.setProperty('--hdr-h', `${hdr.offsetHeight}px`);
     fitText();
+    igLink();
     $$('.marquee').forEach(buildMarquee);
     highlights();
     dividers();

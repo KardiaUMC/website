@@ -385,9 +385,9 @@ body.menu-open { overflow: hidden; }
 /* ---------- Instagram ---------- */
 /* Six square posts in a row, two on phones, 20px apart with 20px under the last row, as on the old site. */
 .ig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-/* With no posts, the link to the profile sits in the middle of the block's area, clear of the heading above. */
-.fe-instagram .blk:has(> .ig.is-empty) { flex: 1; display: flex; flex-direction: column; }
-.ig.is-empty { flex: 1; align-content: center; }
+/* With no posts, the block is a link to the profile. site.js moves it below the heading over it; */
+/* the margin is the space between the heading and the link, in step with the link's size. */
+.ig.is-empty .ig-fallback { margin-top: .6em; }
 .ig:not(.is-empty) { padding-bottom: 20px; }
 .ig-post { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
 .ig-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
