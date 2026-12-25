@@ -71,7 +71,13 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const css = generatedCss(site) + fs.readFileSync(path.join(ROOT, 'src/styles/site.css'), 'utf8');
-const js = fs.readFileSync(path.join(ROOT, 'src/scripts/site.js'), 'utf8');
+// One line in the browser console says where the page came from, so the new site is easy to tell
+// from the old Squarespace one, and so is the commit being served (GitHub Actions sets GITHUB_SHA).
+const commit = /^[0-9a-f]{7,40}$/.test(process.env.GITHUB_SHA || '') ? process.env.GITHUB_SHA.slice(0, 7) : '';
+const banner = commit
+  ? `console.log('Kardia Church website: served by GitHub Pages from KardiaUMC/website, commit ${commit}.');\n`
+  : "console.log('Kardia Church website: local build, not GitHub Pages.');\n";
+const js = banner + fs.readFileSync(path.join(ROOT, 'src/scripts/site.js'), 'utf8');
 const assetVersion = crypto.createHash('sha1').update(css).update(js).digest('hex').slice(0, 10);
 write('assets/site.css', css);
 write('assets/site.js', js);
