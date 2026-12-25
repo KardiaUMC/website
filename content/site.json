@@ -68,6 +68,7 @@
   "accessKey": "49d2f1e9-477a-40da-8065-de468225967f"
  },
  "seoImage": null,
+ "favicon": "/media/favicon.png",
  "typography": {
   "baseFontSize": 18,
   "maxPageWidth": 1800,
