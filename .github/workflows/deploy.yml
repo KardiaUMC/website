@@ -1,9 +1,12 @@
-# Builds the site and publishes it with GitHub Pages on every push to main.
+# Builds the site and publishes it with GitHub Pages on every push to main, and once a day so
+# new Instagram posts appear (Behold's free plan refreshes the feed once a day).
 #
-# Until kardiachurch.org points here, the site is built as a preview for
-# https://kardiaumc.github.io/website/ (hidden from search engines, no analytics).
-# On the day the domain moves over, set the repository variable SITE_LIVE to true
-# (Settings > Secrets and variables > Actions > Variables) and the next build is the real site.
+# The repository variable SITE_LIVE (Settings > Secrets and variables > Actions > Variables) is
+# true, so this builds the real site for www.kardiachurch.org. Without it, the build is a preview
+# that search engines are told to skip, with no analytics.
+#
+# GitHub turns off the daily run in a public repository after 60 days with no activity. Publishing
+# from the editor counts as a commit; if the daily run does stop, turn it back on under Actions.
 
 name: Deploy site
 
@@ -11,6 +14,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * *' # 6:17 AM in Los Angeles in winter, 7:17 AM in summer
 
 permissions:
   contents: read

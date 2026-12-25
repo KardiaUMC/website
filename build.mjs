@@ -84,7 +84,40 @@ write('assets/site.js', js);
 copyDir(path.join(ROOT, 'src/fonts'), path.join(OUT, 'assets/fonts'));
 copyDir(path.join(ROOT, 'media'), path.join(OUT, 'media'));
 
-const ctx = { base, origin, preview, site, assetVersion };
+// Instagram posts are read from the Behold.so feed once per build and written into the page, so
+// visitors never call Behold: its free plan allows 1,200 feed reads a month. The deploy workflow
+// also builds once a day, which picks up new posts. If the feed can't be read, the page shows a
+// link to the profile instead and the build carries on.
+const instagramPosts = async (feedUrl) => {
+  if (!feedUrl) return [];
+  try {
+    const res = await fetch(feedUrl, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`the feed answered ${res.status}`);
+    const data = await res.json();
+    const https = (u) => (typeof u === 'string' && u.startsWith('https://') ? u : '');
+    return (Array.isArray(data) ? data : data.posts || []).map((p) => {
+      const sizes = p.sizes || {};
+      const size = (k) => (https(sizes[k]?.mediaUrl) ? sizes[k] : null);
+      const small = size('small');
+      const medium = size('medium');
+      const srcset = [small, medium].filter(Boolean).map((s) => `${s.mediaUrl} ${s.width}w`).join(', ');
+      return {
+        href: https(p.permalink),
+        // A video's mediaUrl is the video itself, so it falls back to its still picture.
+        src: (medium || small)?.mediaUrl || https(p.thumbnailUrl) || (p.mediaType === 'VIDEO' ? '' : https(p.mediaUrl)),
+        srcset: srcset.includes(',') ? srcset : '',
+        alt: String(p.altText || p.prunedCaption || p.caption || 'Instagram post').slice(0, 120),
+        video: p.mediaType === 'VIDEO',
+      };
+    }).filter((p) => p.href && p.src);
+  } catch (e) {
+    console.warn(`Instagram: could not read the feed (${e.message}), so the page links to the profile instead.`);
+    return [];
+  }
+};
+const instagram = await instagramPosts(site.instagram?.feedUrl);
+
+const ctx = { base, origin, preview, site, assetVersion, instagram };
 const pages = fs.readdirSync(path.join(ROOT, 'content/pages'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/pages', f), 'utf8')))
@@ -109,4 +142,4 @@ write('.nojekyll', '');
 if (args.cname) write('CNAME', `${String(args.cname)}\n`);
 
 const shown = OUT.startsWith(ROOT + path.sep) ? path.relative(ROOT, OUT) : OUT;
-console.log(`Built ${pages.length} pages into ${shown}/ (${preview ? 'preview' : 'production'}, base ${base}) in ${Date.now() - t0} ms`);
+console.log(`Built ${pages.length} pages${instagram.length ? ` with ${instagram.length} Instagram posts` : ''} into ${shown}/ (${preview ? 'preview' : 'production'}, base ${base}) in ${Date.now() - t0} ms`);

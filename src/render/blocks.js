@@ -116,13 +116,19 @@ const marquee = (ctx, b) => {
 };
 
 // ---------- Instagram ----------
-// Squarespace drew this from a connected account. Here it reads a Behold.so feed (free) when
-// site.json has instagram.feedUrl; otherwise it shows a plain link to the profile.
+// Squarespace drew this from a connected account. Here build.mjs reads the Behold.so feed named in
+// site.json (instagram.feedUrl) and passes the posts in as ctx.instagram. Without posts, the block
+// is a plain link to the profile.
 
 const instagram = (ctx, b) => {
-  const feed = ctx.site.instagram && ctx.site.instagram.feedUrl;
   const handle = b.handle || 'kardiachurch';
-  return `<div class="ig is-empty"${attrs({ 'data-feed': feed || null, 'data-count': 6 })}><a class="ig-fallback" href="https://www.instagram.com/${esc(handle)}/" target="_blank" rel="noopener">@${esc(handle)} on Instagram</a></div>`;
+  const posts = (ctx.instagram || []).slice(0, 6);
+  if (!posts.length) {
+    return `<div class="ig is-empty"><a class="ig-fallback" href="https://www.instagram.com/${esc(handle)}/" target="_blank" rel="noopener">@${esc(handle)} on Instagram</a></div>`;
+  }
+  // Six squares in a row (two on phones); a video gets the old site's play button.
+  const sizes = '(max-width: 767px) 50vw, 17vw';
+  return `<div class="ig">${posts.map((p) => `<a${attrs({ class: p.video ? 'ig-post is-video' : 'ig-post', href: p.href, target: '_blank', rel: 'noopener' })}><img${attrs({ src: p.src, srcset: p.srcset || null, sizes: p.srcset ? sizes : null, alt: p.alt, loading: 'lazy', decoding: 'async' })}></a>`).join('')}</div>`;
 };
 
 // ---------- social links ----------

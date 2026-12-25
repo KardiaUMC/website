@@ -1,5 +1,5 @@
 // Kardia Church site script: scaled text, highlights, section dividers, scrolling text band,
-// menus, slideshows, lightbox, forms and the Instagram feed. No libraries.
+// menus, slideshows, lightbox and forms. No libraries.
 (() => {
   'use strict';
 
@@ -571,34 +571,6 @@
     }
   };
 
-  // ---------- Instagram (Behold.so JSON feed, when configured) ----------
-  const initInstagram = async () => {
-    for (const box of $$('.ig[data-feed]')) {
-      try {
-        const res = await fetch(box.dataset.feed);
-        const data = await res.json();
-        const posts = (Array.isArray(data) ? data : data.posts || []).slice(0, parseInt(box.dataset.count, 10) || 6);
-        if (!posts.length) continue;
-        box.innerHTML = '';
-        box.classList.remove('is-empty');
-        for (const p of posts) {
-          const src = (p.sizes && (p.sizes.medium || p.sizes.small || {}).mediaUrl) || p.thumbnailUrl || p.mediaUrl;
-          const a = document.createElement('a');
-          a.className = 'ig-post';
-          a.href = p.permalink;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          const img = document.createElement('img');
-          img.src = src;
-          img.alt = (p.prunedCaption || p.caption || 'Instagram post').slice(0, 120);
-          img.loading = 'lazy';
-          a.appendChild(img);
-          box.appendChild(a);
-        }
-      } catch { /* keep the plain link */ }
-    }
-  };
-
   // ---------- reveal on scroll ----------
   const initReveal = () => {
     const html = document.documentElement;
@@ -634,7 +606,6 @@
       el.addEventListener('mouseleave', () => { const m = marquees.find((x) => x.el === el); if (m) m.paused = false; });
     }
     if (!reduceMotion) requestAnimationFrame(tick);
-    initInstagram();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     window.addEventListener('load', layout);
     // A phone's address bar slides in and out while scrolling, which changes the window's height.
