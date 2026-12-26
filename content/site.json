@@ -54,7 +54,8 @@
  "sermonsUrl": "https://www.youtube.com/@kardiachurchla/featured",
  "redirects": {
   "/ministry": "/ministries",
-  "/outreach": "/education-for-teachers"
+  "/outreach": "/education-for-teachers",
+  "/mens-ministery": "/mens-ministry"
  },
  "instagram": {
   "handle": "kardiachurch",
@@ -493,7 +494,7 @@
      },
      {
       "title": "Men's Ministry",
-      "href": "/mens-ministery",
+      "href": "/mens-ministry",
       "newWindow": false
      },
      {
