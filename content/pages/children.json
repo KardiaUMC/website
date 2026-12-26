@@ -558,6 +558,7 @@
      },
      "form": {
       "name": "New Form 2 2 4",
+      "department": "Children's Ministry",
       "fields": [
        {
         "id": "name-yui_3_17_2_1_1553888888520_3744",

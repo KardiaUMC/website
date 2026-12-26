@@ -337,6 +337,7 @@
      },
      "form": {
       "name": "New Form 2",
+      "department": "Contact",
       "fields": [
        {
         "id": "email-yui_3_17_2_1_1553888888520_3745",

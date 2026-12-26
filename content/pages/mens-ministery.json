@@ -1,9 +1,9 @@
 {
  "slug": "mens-ministery",
  "path": "/mens-ministery",
- "title": "Men's Ministery",
+ "title": "Men's Ministry",
  "seo": {
-  "title": "Men's Ministery | Kardia United Methodist Church",
+  "title": "Men's Ministry | Kardia United Methodist Church",
   "description": null,
   "image": "/media/screenshot-2026-03-27-at-9-44-49-am.png"
  },
@@ -567,6 +567,7 @@
      },
      "form": {
       "name": "New Form 2 2",
+      "department": "Men's Ministry",
       "fields": [
        {
         "id": "name-yui_3_17_2_1_1553888888520_3744",

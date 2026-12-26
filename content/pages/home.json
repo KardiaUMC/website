@@ -1248,6 +1248,7 @@
      },
      "form": {
       "name": "Email Newsletter Form",
+      "department": "Newsletter",
       "inbox": "Newsletter",
       "fields": [
        {

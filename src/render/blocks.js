@@ -82,6 +82,11 @@ const field = (f, i) => {
 
 // Squarespace named most forms "New Form 2 2 4" and so on; those names mean nothing in an inbox,
 // so the email subject uses the page title for them.
+// The first line of every message says which form it came from, for example "Inquiry through
+// Children's Ministry form", so whoever reads the email knows where it was sent. The form's
+// "department" names it; without one, the page title does.
+const formSource = (f, page) => `Inquiry through ${f.department || page.title} form`;
+
 const formTitle = (f, page) => (!f.name || /^new form\b/i.test(f.name) ? `${page.title} page` : `${f.name} (${page.title} page)`);
 
 const form = (ctx, b) => {
@@ -94,6 +99,7 @@ const form = (ctx, b) => {
 <input type="hidden" name="subject" value="${esc(`Website form: ${formTitle(f, ctx.page)}`)}">
 <input type="hidden" name="from_name" value="${esc(ctx.site.shortName || ctx.site.name)} website">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="Form" value="${esc(formSource(f, ctx.page))}">
 ${f.heading ? `<h3 class="form-h">${esc(f.heading)}</h3>` : ''}${f.description ? `<div class="form-desc">${f.description}</div>` : ''}
 <div class="flds">${fields}</div>
 <button class="btn btn--primary btn--medium form-submit" type="submit">${esc(f.submitLabel || 'Submit')}</button>
