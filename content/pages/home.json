@@ -1248,6 +1248,7 @@
      },
      "form": {
       "name": "Email Newsletter Form",
+      "inbox": "Newsletter",
       "fields": [
        {
         "id": "name-e5990bd7-58c6-4ac6-8243-3c0d15da3830",

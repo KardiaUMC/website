@@ -55,10 +55,11 @@ const buttonBlock = (ctx, b) =>
   `<div class="btn-wrap" style="${style({ 'justify-content': ALIGN[b.align] || 'flex-start' })}">${button(ctx, b)}</div>`;
 
 // ---------- form ----------
-// Forms post to Web3Forms (free tier). Every form uses the one access key in site.json
-// (forms.accessKey). Which address receives the messages is set in the Web3Forms dashboard, so the
-// address never appears in the site, only the key. Until a key is set the form shows its fields but
-// tells the visitor to email the church instead.
+// Forms post to Web3Forms (free tier). A form uses the access key in site.json forms.accessKey (the
+// "Kardia Church" form in Web3Forms), unless it names another one with "inbox", which is looked up
+// in forms.inboxes (the homepage newsletter form uses "Newsletter"). Which address receives each
+// form's messages is set in the Web3Forms dashboard, so addresses never appear in the site, only
+// keys. Until a key is set the form shows its fields but tells the visitor to email the church.
 
 const field = (f, i) => {
   const id = `f-${i}-${f.id.replace(/[^a-z0-9-]/gi, '').slice(0, 40)}`;
@@ -85,7 +86,8 @@ const formTitle = (f, page) => (!f.name || /^new form\b/i.test(f.name) ? `${page
 
 const form = (ctx, b) => {
   const f = b.form;
-  const key = ctx.site.forms && ctx.site.forms.accessKey;
+  const forms = ctx.site.forms || {};
+  const key = (f.inbox && forms.inboxes?.[f.inbox]) || forms.accessKey;
   const fields = f.fields.filter((x) => x.label && x.type !== 'honeypot').map(field).join('');
   return `<form class="form" method="post" action="https://api.web3forms.com/submit"${attrs({ 'data-ready': key ? 'true' : null })}>
 <input type="hidden" name="access_key" value="${esc(key || '')}">
